@@ -1,0 +1,33 @@
+# SAMPLE — copy into each per-project image folder when the .php conversion
+# bulk-applies. Path: images/projects/<slug>/.htaccess
+#
+# Goal (per §11): block "casual direct-fetch" of project image folders so
+# someone who copies the image URL out of a gated page can't share it.
+# Deep lockdown isn't the goal — a determined viewer with valid cookies
+# still gets the bytes through the normal page request.
+#
+# How it works: hero.jpg is the card-grid thumbnail and stays public
+# (it's referenced from projects/index.html for non-logged-in viewers).
+# The numbered gallery images (01-*.jpg, 02-*.jpg, ...) require the
+# daveo_access cookie to be present.
+#
+# This intentionally only checks for cookie *presence*, not validity.
+# Apache mod_rewrite can't introspect the SQLite DB to confirm the token
+# is unrevoked / unexpired — that's PHP's job, and PHP already does that
+# in gate.php. The cookie check here is the "casual fetch" defense.
+
+RewriteEngine On
+
+# Allow hero.jpg and any hero-*.jpg unconditionally (the public card
+# thumbnails referenced from index.html / projects/index.html). Most
+# projects only have hero.jpg; a few (e.g. 825-elm with the separate
+# Leasing Office card) ship hero-<variant>.jpg to give the All Projects
+# grid a different card image for a second card pointing at the same
+# project page.
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^hero(-[a-z0-9-]+)?\.jpg$ - [L]
+
+# For everything else in this folder: require the access cookie.
+# 48 hex chars matches the token shape from generate_token().
+RewriteCond %{HTTP_COOKIE} !daveo_access=[a-f0-9]{48}(;|$)
+RewriteRule ^.+\.(jpg|jpeg|png|webp|gif|svg)$ - [F,L]

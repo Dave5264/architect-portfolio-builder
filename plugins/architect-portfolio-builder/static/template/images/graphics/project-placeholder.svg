@@ -1,0 +1,76 @@
+<?xml version="1.0"?>
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" font-family="Inter, Helvetica Neue, Arial, sans-serif">
+  <rect width="400" height="300" fill="#1d1f23"></rect>
+
+  
+  <rect x="16" y="16" width="368" height="268" fill="none" stroke="#34363a" stroke-width="0.6"></rect>
+  <rect x="22" y="22" width="356" height="256" fill="none" stroke="#34363a" stroke-width="0.4" opacity="0.5"></rect>
+
+  
+  <g stroke="#26282c" stroke-width="0.4">
+    <line x1="16" y1="80" x2="384" y2="80"></line>
+    <line x1="16" y1="140" x2="384" y2="140"></line>
+    <line x1="16" y1="200" x2="384" y2="200"></line>
+    <line x1="16" y1="240" x2="384" y2="240"></line>
+    <line x1="120" y1="16" x2="120" y2="284"></line>
+    <line x1="200" y1="16" x2="200" y2="284"></line>
+    <line x1="280" y1="16" x2="280" y2="284"></line>
+  </g>
+
+  
+  <g stroke="#5a5d63" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    
+    <line x1="40" y1="240" x2="360" y2="240" stroke="#82827d" stroke-width="0.9"></line>
+
+    
+    <rect x="60" y="120" width="110" height="120"></rect>
+    
+    <path d="M 170 145 L 200 145 L 200 100 L 280 100 L 280 240"></path>
+    
+    <rect x="280" y="80" width="60" height="160"></rect>
+
+    
+    <g opacity="0.7">
+      <line x1="60" y1="145" x2="170" y2="145"></line>
+      <line x1="60" y1="170" x2="170" y2="170"></line>
+      <line x1="60" y1="195" x2="170" y2="195"></line>
+      <line x1="60" y1="220" x2="170" y2="220"></line>
+      <line x1="85" y1="120" x2="85" y2="240"></line>
+      <line x1="115" y1="120" x2="115" y2="240"></line>
+      <line x1="145" y1="120" x2="145" y2="240"></line>
+    </g>
+
+    
+    <g opacity="0.7">
+      <line x1="200" y1="125" x2="280" y2="125"></line>
+      <line x1="200" y1="150" x2="280" y2="150"></line>
+      <line x1="200" y1="175" x2="280" y2="175"></line>
+      <line x1="200" y1="200" x2="280" y2="200"></line>
+      <line x1="200" y1="225" x2="280" y2="225"></line>
+      <line x1="240" y1="100" x2="240" y2="240"></line>
+    </g>
+
+    
+    <g opacity="0.7">
+      <line x1="280" y1="105" x2="340" y2="105"></line>
+      <line x1="280" y1="130" x2="340" y2="130"></line>
+      <line x1="280" y1="155" x2="340" y2="155"></line>
+      <line x1="280" y1="180" x2="340" y2="180"></line>
+      <line x1="280" y1="205" x2="340" y2="205"></line>
+      <line x1="310" y1="80" x2="310" y2="240"></line>
+    </g>
+
+    
+    <rect x="105" y="215" width="20" height="25" fill="#c9a35c" fill-opacity="0.18" stroke="#82827d"></rect>
+  </g>
+
+  
+  <g>
+    <rect x="22" y="252" width="356" height="26" fill="#1c1d20" stroke="#34363a" stroke-width="0.4"></rect>
+    <line x1="22" y1="262" x2="378" y2="262" stroke="#34363a" stroke-width="0.3"></line>
+    <text x="32" y="270" fill="#82827d" font-size="9" font-weight="600" letter-spacing="2.4">PROJECT</text>
+    <text x="100" y="270" fill="#56564f" font-size="9" font-weight="500" letter-spacing="1.6">IMAGERY FORTHCOMING</text>
+    <text x="368" y="270" fill="#c9a35c" font-size="9" font-weight="600" letter-spacing="2" text-anchor="end">DO/RA</text>
+  </g>
+</svg>

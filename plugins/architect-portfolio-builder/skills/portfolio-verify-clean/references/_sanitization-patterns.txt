@@ -1,0 +1,19 @@
+# Default sanitization patterns catalog (architect-portfolio-builder)
+#
+# This file lists strings the verify skill greps for in your portfolio site.
+# If the verifier finds any of these in your rendered output, it's almost
+# certainly a leak from the original site author or a fixture left behind
+# during sanitization. Edit this file to add your own catalog entries — any
+# proper name, license number, photographer credit, or distinctive phrase
+# that would uniquely identify the original author when found in someone
+# else's work.
+#
+# RULE: an entry belongs here ONLY if it would uniquely identify the
+# original site author when found inside someone else's content. Generic
+# credentials (LEED AP, AIA), generic years (2024), and generic places
+# (Oakland, CA) do NOT belong here.
+#
+# Lines starting with # are comments. Blank lines are ignored. One pattern
+# per line. Patterns are matched as literal strings, case-sensitive.
+
+# (intentionally empty for the default catalog — add your own entries)

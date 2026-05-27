@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[ARCHITECT_NAME], [ARCHITECT_CREDENTIAL] — [ROLE_TITLE]</title>
+<meta name="description" content="[POSITIONING_LINE] Based in [CITY], [STATE].">
+<link rel="icon" type="image/svg+xml" href="images/graphics/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles-landing.css">
+</head>
+<body class="hero-bleed">
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="wordmark">[ARCHITECT_NAME]<span class="ra">, [ARCHITECT_CREDENTIAL]</span></a>
+    <nav class="primary-nav">
+      <a href="index.html" class="active">Work</a>
+      <a href="about.php">About</a>
+      <a href="skills.php">Skills</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO — full-bleed; image fades under the nav and across to text -->
+<section class="hero-bleed-section" aria-label="[ARCHITECT_NAME] portfolio hero">
+  <div class="hero-bleed-inner">
+    <div class="hero-text">
+      <h1 class="hero-headline">
+        [POSITIONING_LINE]
+      </h1>
+      <p class="hero-sub">
+        [HERO_SUBLINE]
+      </p>
+    </div>
+  </div>
+</section>
+
+<main>
+
+<!-- FEATURED PROJECTS — populated by portfolio-add-project --featured -->
+<section class="section featured">
+  <div class="section-head">
+    <span class="accent-bar"></span>
+    <h2 class="eyebrow" style="font-size: 12px">Featured Project Experience</h2>
+  </div>
+  <div class="card-grid card-grid-4">
+    <!-- featured-projects -->
+    <!-- /featured-projects -->
+  </div>
+</section>
+
+<!-- PRACTICE AREAS — rewritten from identity.json by portfolio-init -->
+<section class="section practice">
+  <div class="section-head">
+    <span class="accent-bar"></span>
+    <h2 class="eyebrow" style="font-size: 12px">Project Experience by Practice Area</h2>
+  </div>
+  <div class="practice-grid">
+    <!-- practice-areas-grid -->
+    <!-- /practice-areas-grid -->
+  </div>
+</section>
+
+<!-- ALL PROJECTS — populated by portfolio-add-project -->
+<section class="section all-projects">
+  <div class="section-head section-head-spread">
+    <div class="head-left">
+      <span class="accent-bar"></span>
+      <h2 class="eyebrow" style="font-size: 12px">All Projects</h2>
+    </div>
+    <a href="projects/index.html" class="head-link">View all projects <span class="arrow">&rarr;</span></a>
+  </div>
+  <div class="card-grid-5">
+    <!-- all-projects-grid -->
+    <!-- /all-projects-grid -->
+  </div>
+</section>
+
+</main>
+
+<script>
+  // Add a backdrop tint to the sticky nav once the user scrolls past the hero.
+  (function () {
+    var hdr = document.querySelector('.site-header');
+    if (!hdr) return;
+    var threshold = 80;  // px scrolled before the nav tints in
+    function onScroll() {
+      if (window.scrollY > threshold) hdr.classList.add('is-scrolled');
+      else hdr.classList.remove('is-scrolled');
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
+
+<!-- FOOTER -->
+<footer id="contact" class="site-footer">
+  <div class="footer-cta">
+    <div class="cta-text">
+      <h2 class="cta-headline">[CTA_HEADLINE]</h2>
+      <p class="cta-sub">[CTA_SUBLINE]</p>
+    </div>
+    <div class="cta-channels">
+      <div class="channel">
+        <span class="channel-label">Contact</span>
+        <a href="contact.html">Send a message &rarr;</a>
+      </div>
+      <div class="channel">
+        <span class="channel-label">LinkedIn</span>
+        <a href="https://linkedin.com/in/[architect-linkedin]" target="_blank" rel="noopener">linkedin.com/in/[architect-linkedin]</a>
+      </div>
+      <div class="channel">
+        <span class="channel-label">Based in</span>
+        <span>[CITY], [STATE]</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <span>[FOOTER_COPYRIGHT]</span>
+    <span class="footer-meta">[CITY], [STATE] &nbsp;&middot;&nbsp; [architect-domain.tld]</span>
+  </div>
+</footer>
+
+</body>
+</html>

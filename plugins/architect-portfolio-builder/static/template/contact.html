@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — [ARCHITECT_NAME], [ARCHITECT_CREDENTIAL]</title>
+<meta name="description" content="Get in touch with [ARCHITECT_NAME] — [ROLE_TITLE], [CITY].">
+<link rel="icon" type="image/svg+xml" href="images/graphics/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles-contact.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="wordmark">[ARCHITECT_NAME]<span class="ra">, [ARCHITECT_CREDENTIAL]</span></a>
+    <nav class="primary-nav">
+      <a href="index.html">Work</a>
+      <a href="about.php">About</a>
+      <a href="skills.php">Skills</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="section contact-section">
+  <div class="contact-grid">
+
+    <!-- LEFT: intro + side info -->
+    <div class="contact-intro">
+      <div class="eyebrow">
+        <span class="tick"></span>
+        <span>Contact</span>
+      </div>
+      <h1>[CONTACT_HEADLINE]</h1>
+      <p class="lede">
+        [CONTACT_LEDE]
+      </p>
+      <div class="contact-side">
+        <div class="row">
+          <span class="label">Based in</span>
+          <span class="v">[CITY], [STATE]</span>
+        </div>
+        <div class="row">
+          <span class="label">Available for</span>
+          <span class="v">[CONTACT_AVAILABLE_FOR]</span>
+        </div>
+        <div class="row">
+          <span class="label">LinkedIn</span>
+          <span class="v"><a href="https://linkedin.com/in/[architect-linkedin]" target="_blank" rel="noopener">linkedin.com/in/[architect-linkedin]</a></span>
+        </div>
+        <div class="row">
+          <span class="label">Response</span>
+          <span class="v">Within 2 business days</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: form -->
+    <div class="contact-form-wrap">
+      <div class="form-head">
+        <span class="l">Contact</span>
+        <span class="r">All replies from a personal address</span>
+      </div>
+
+      <!-- Success state (toggled by JS or by Cloudflare's redirect-back-with-success) -->
+      <div class="state-message success" id="state-success">
+        <span class="heading">Message sent</span>
+        Thanks &mdash; I&rsquo;ve received your note and will reply within a couple of business days. If it&rsquo;s urgent, ping me on LinkedIn as well.
+      </div>
+
+      <!-- Error state (toggled by JS on submission failure) -->
+      <div class="state-message error" id="state-error">
+        <span class="heading">Something went wrong</span>
+        Your message didn&rsquo;t go through. Please try again in a moment, or reach out on LinkedIn at linkedin.com/in/[architect-linkedin].
+      </div>
+
+      <!--
+        Form delivery — Cloudflare Pages Forms (preferred for this site).
+
+        How it routes (no server code needed):
+        1. The form has data-static-form-name="contact". Cloudflare's static-form
+           detector picks that up on deploy and creates a submission inbox in the
+           Pages dashboard. Submissions appear there + can be forwarded to email.
+        2. method="POST" + same-page action keeps the markup portable. If you
+           later swap to Formspree / Web3Forms / Getform, change `action=` only.
+        3. Hidden honeypot (.hp-field) catches naive bots. Real users never see it.
+
+        See setup notes at the bottom of this page.
+      -->
+      <form
+        id="contact-form"
+        method="POST"
+        action="/contact.html"
+        data-static-form-name="contact"
+        novalidate
+      >
+        <div class="form-row">
+          <div class="form-field">
+            <label for="name">Name <span class="req">*</span></label>
+            <input type="text" id="name" name="name" required autocomplete="name" placeholder="First and last">
+          </div>
+          <div class="form-field">
+            <label for="email">Email <span class="req">*</span></label>
+            <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@firm.com">
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" name="subject" autocomplete="off" placeholder="Optional &mdash; what&rsquo;s this about?">
+        </div>
+
+        <div class="form-field">
+          <label for="message">Message <span class="req">*</span></label>
+          <textarea id="message" name="message" required placeholder="A couple of sentences is plenty."></textarea>
+          <span class="hint">No attachments necessary &mdash; we can swap files once you&rsquo;ve heard back from me.</span>
+        </div>
+
+        <!-- Honeypot — left blank by humans, often filled by bots -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="company-url">Don&rsquo;t fill this in</label>
+          <input type="text" id="company-url" name="company-url" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="form-foot">
+          <p class="note">Your message goes to a private inbox. No marketing list, no auto-reply &mdash; just a reply from me.</p>
+          <button type="submit" class="btn-submit" id="submit-btn">
+            <span>Send message</span>
+            <span class="arr">&rarr;</span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-bar">
+    <span>[FOOTER_COPYRIGHT]</span>
+    <span class="footer-meta">[CITY], [STATE] &nbsp;&middot;&nbsp; [architect-domain.tld]</span>
+  </div>
+</footer>
+
+<script>
+  // Form state handling.
+  // Cloudflare Pages Forms responds with a 200 + optional redirect on success.
+  // Two ways to show success here:
+  //   1) Configure Cloudflare to redirect to /contact.html?sent=1 after submit.
+  //      (Recommended — no JS interception needed.)
+  //   2) Intercept the form submission with fetch() (commented below).
+  //
+  // The query-param path is preferred — it's resilient, no-JS-required, and works
+  // out of the box with Cloudflare's static-form handler.
+
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    if (params.has('sent')) {
+      var s = document.getElementById('state-success');
+      if (s) s.classList.add('is-visible');
+      var form = document.getElementById('contact-form');
+      if (form) form.reset();
+      // Scroll into view so the user lands on the confirmation
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    if (params.has('error')) {
+      var e = document.getElementById('state-error');
+      if (e) e.classList.add('is-visible');
+    }
+
+    // Light client-side validation feedback for the submit button.
+    var form = document.getElementById('contact-form');
+    var btn = document.getElementById('submit-btn');
+    if (form && btn) {
+      form.addEventListener('submit', function () {
+        btn.disabled = true;
+        btn.querySelector('span').textContent = 'Sending…';
+      });
+    }
+  })();
+</script>
+
+</body>
+</html>

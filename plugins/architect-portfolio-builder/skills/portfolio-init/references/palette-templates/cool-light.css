@@ -1,0 +1,24 @@
+/* cool-light
+ * Bluish white, cool grays, slate-blue accent.
+ * For practices that read as technical / institutional / civic.
+ */
+:root {
+  /* Surface */
+  --bg:            #f5f7fa;
+  --bg-elevated:   #ecf0f5;
+  --bg-hover:      #e2e7ee;
+  --rule:          #c9d2dc;
+  --rule-strong:   #95a3b3;
+
+  /* Ink */
+  --ink:           #1a2230;
+  --ink-soft:      #44516a;
+  --ink-muted:     #6a7587;
+  --ink-faint:     #98a1b0;
+
+  /* Accent — slate blue */
+  --accent:        #3a6090;
+  --accent-bright: #4f78ad;
+  --accent-soft:   #28466b;
+  --accent-glow:   rgba(58, 96, 144, 0.12);
+}

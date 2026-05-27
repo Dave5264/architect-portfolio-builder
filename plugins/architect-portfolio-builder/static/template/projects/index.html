@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Projects &mdash; [ARCHITECT_NAME], [ARCHITECT_CREDENTIAL]</title>
+<meta name="description" content="Complete project index of [ARCHITECT_NAME].">
+<link rel="icon" type="image/svg+xml" href="../images/graphics/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/styles-all-projects.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="wordmark">[ARCHITECT_NAME]<span class="ra">, [ARCHITECT_CREDENTIAL]</span></a>
+    <nav class="primary-nav">
+      <a href="../index.html" class="active">Work</a>
+      <a href="../about.php">About</a>
+      <a href="../skills.php">Skills</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="projects-header">
+  <div class="projects-header-inner">
+    <div>
+      <div class="eyebrow-pair">
+        <span class="accent-bar"></span>
+        <span class="eyebrow">Project Index</span>
+      </div>
+      <h1 class="projects-title"><span id="js-title-text">All Projects</span> <span class="count" id="js-title-count"></span></h1>
+      <p class="projects-sub">[ALL_PROJECTS_SUBLINE]</p>
+    </div>
+  </div>
+</section>
+
+<!-- init-block:filter-chips -->
+<div class="filter-bar">
+  <div class="filter-bar-inner">
+    <div class="filter-group" role="tablist" aria-label="Filter by practice area">
+      <span class="filter-label">Practice Area</span>
+      <!-- practice-area-filter-chips -->
+      <!-- /practice-area-filter-chips -->
+    </div>
+    <div class="search-wrap">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="5"></circle><line x1="10.6" y1="10.6" x2="14" y2="14"></line></svg>
+      <input type="search" class="search-input" id="js-search" placeholder="Search projects, locations&hellip;" autocomplete="off">
+    </div>
+  </div>
+</div>
+<!-- /init-block:filter-chips -->
+
+<main>
+
+<div class="results-meta">
+  <span class="results-count" id="js-results-count"></span>
+  <button class="clear-link is-hidden" id="js-clear">Clear filters &times;</button>
+</div>
+
+<section class="projects-grid-section">
+  <div class="projects-grid" id="js-grid">
+    <!-- projects-grid:empty -->
+  </div><!-- /projects-grid -->
+
+  <div class="empty-state is-hidden" id="js-empty">
+    <h3>No projects match your filters</h3>
+    <p>Try removing your search terms or selecting a different practice area.</p>
+    <button class="reset-btn" id="js-reset">Reset filters</button>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-bar">
+    <span>[FOOTER_COPYRIGHT]</span>
+    <span class="footer-meta">[CITY], [STATE] &nbsp;&middot;&nbsp; [architect-domain.tld]</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var hdr = document.querySelector('.site-header');
+    if (!hdr) return;
+    function onScroll() {
+      if (window.scrollY > 60) hdr.classList.add('is-scrolled');
+      else hdr.classList.remove('is-scrolled');
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+
+  (function () {
+    var grid       = document.getElementById('js-grid');
+    if (!grid) return;
+    var cards      = Array.prototype.slice.call(grid.querySelectorAll('.project-card'));
+    var chips      = Array.prototype.slice.call(document.querySelectorAll('.filter-chip'));
+    var search     = document.getElementById('js-search');
+    var resultsEl  = document.getElementById('js-results-count');
+    var emptyEl    = document.getElementById('js-empty');
+    var clearBtn   = document.getElementById('js-clear');
+    var resetBtn   = document.getElementById('js-reset');
+    var titleCount = document.getElementById('js-title-count');
+    var titleText  = document.getElementById('js-title-text');
+
+    var state = { filter: 'all', q: '' };
+
+    function applyFilters() {
+      var q = state.q.trim().toLowerCase();
+      var shown = 0;
+      cards.forEach(function (card) {
+        var cat = card.getAttribute('data-category') || '';
+        var cats = cat.split(/\s+/).filter(Boolean);
+        var hay = (card.getAttribute('data-title') || '') + ' ' + cat;
+        var matchesCat = (state.filter === 'all' || cats.indexOf(state.filter) !== -1);
+        var matchesQ   = (!q || hay.indexOf(q) !== -1);
+        var visible = matchesCat && matchesQ;
+        card.classList.toggle('is-hidden', !visible);
+        if (visible) shown++;
+      });
+
+      chips.forEach(function (c) {
+        c.classList.toggle('is-active', c.getAttribute('data-filter') === state.filter);
+      });
+
+      if (resultsEl) {
+        if (q) {
+          resultsEl.textContent = 'Showing ' + shown + ' projects matching "' + state.q + '"';
+        } else if (state.filter === 'all') {
+          resultsEl.textContent = (shown === cards.length)
+            ? 'Showing all ' + shown + ' projects'
+            : 'Showing ' + shown + ' projects';
+        } else {
+          resultsEl.textContent = 'Showing ' + shown + ' projects';
+        }
+      }
+
+      if (emptyEl) emptyEl.classList.toggle('is-hidden', shown !== 0);
+      var hasFilters = (state.filter !== 'all') || !!q;
+      if (clearBtn) clearBtn.classList.toggle('is-hidden', !hasFilters);
+
+      if (titleCount) titleCount.textContent = cards.length ? '(' + shown + ')' : '';
+    }
+
+    function updateURL() {
+      var params = new URLSearchParams();
+      if (state.filter !== 'all') params.set('filter', state.filter);
+      if (state.q) params.set('q', state.q);
+      var qs = params.toString();
+      history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : ''));
+    }
+    function readURL() {
+      var params = new URLSearchParams(window.location.search);
+      var f = (params.get('filter') || 'all').toLowerCase();
+      state.filter = f;
+      state.q = params.get('q') || '';
+      if (search) search.value = state.q;
+    }
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        state.filter = chip.getAttribute('data-filter');
+        updateURL();
+        applyFilters();
+      });
+    });
+
+    if (search) {
+      search.addEventListener('input', function () {
+        state.q = search.value;
+        updateURL();
+        applyFilters();
+      });
+    }
+
+    function clearAll() {
+      state.filter = 'all';
+      state.q = '';
+      if (search) search.value = '';
+      updateURL();
+      applyFilters();
+    }
+    if (clearBtn) clearBtn.addEventListener('click', clearAll);
+    if (resetBtn) resetBtn.addEventListener('click', clearAll);
+
+    readURL();
+    applyFilters();
+  })();
+</script>
+
+</body>
+</html>

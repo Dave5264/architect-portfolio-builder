@@ -1,0 +1,20 @@
+# Admin dashboard is behind HTTP basic auth.
+# Password file lives at /home/daveo_archweb/.htpasswd-admin (outside web root).
+# To rotate the password: SSH in and run
+#   htpasswd -B /home/daveo_archweb/.htpasswd-admin daveo
+# (the -c flag would overwrite the file; omit it to update an existing entry).
+
+<Files "admin.php">
+  AuthType Basic
+  AuthName "[architect-domain.tld] admin"
+  AuthUserFile "/home/daveo_archweb/.htpasswd-admin"
+  Require valid-user
+</Files>
+
+# Don't list directory contents.
+Options -Indexes
+
+# Block direct access to the internal layout helper and DB include.
+<FilesMatch "^(_layout\.php|db\.php)$">
+  Require all denied
+</FilesMatch>

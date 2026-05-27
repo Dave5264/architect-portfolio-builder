@@ -1,0 +1,25 @@
+/* monochrome-light
+ * High-contrast white background, near-black text, single accent.
+ * Drop-in override of the design tokens defined in styles.css :root.
+ * Overrides only color variables; spacing/type/layout tokens are inherited.
+ */
+:root {
+  /* Surface */
+  --bg:            #ffffff;
+  --bg-elevated:   #f6f6f5;
+  --bg-hover:      #eeeeec;
+  --rule:          #dcdcd8;
+  --rule-strong:   #b8b8b3;
+
+  /* Ink */
+  --ink:           #15161a;
+  --ink-soft:      #3a3b40;
+  --ink-muted:     #6b6c70;
+  --ink-faint:     #a4a5a8;
+
+  /* Accent — graphite black, intentionally restrained */
+  --accent:        #15161a;
+  --accent-bright: #000000;
+  --accent-soft:   #4a4b4f;
+  --accent-glow:   rgba(21, 22, 26, 0.10);
+}

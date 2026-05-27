@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "architect-portfolio-builder",
+  "description": "A Claude Code plugin that builds a static portfolio website for licensed architects — driven by a local HTML onboarding wizard.",
+  "version": "1.0.0",
+  "owner": {
+    "name": "Dave O'Black",
+    "github": "dave5264"
+  },
+  "plugins": [
+    {
+      "name": "architect-portfolio-builder",
+      "source": "./plugins/architect-portfolio-builder",
+      "version": "1.0.0",
+      "description": "Build, populate, and verify an architect's portfolio site from a guided wizard."
+    }
+  ]
+}

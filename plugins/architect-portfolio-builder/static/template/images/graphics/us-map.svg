@@ -1,0 +1,128 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 560" aria-label="Map of United States project locations" role="img" font-family="Inter, Helvetica Neue, Arial, sans-serif">
+
+  <defs>
+    <clipPath id="us-clip">
+      <path d="M 64 71 L 70 90 L 78 110 L 84 132 L 88 155 L 94 180 L 99 205 L 100 226 L 95 242 L 92 254 L 100 266 L 112 278 L 124 290 L 138 302 L 152 315 L 168 327 L 185 338 L 202 348 L 222 354 L 244 358 L 268 360 L 295 362 L 322 365 L 340 372 L 360 405 L 388 432 L 418 452 L 449 469 L 462 462 L 474 452 L 488 432 L 510 418 L 538 405 L 554 398 L 568 410 L 580 415 L 590 396 L 605 393 L 624 397 L 642 408 L 658 422 L 666 442 L 666 462 L 668 480 L 670 493 L 685 488 L 693 472 L 696 452 L 690 428 L 682 408 L 676 392 L 680 378 L 686 362 L 695 352 L 705 344 L 718 332 L 732 322 L 745 316 L 755 310 L 762 302 L 760 290 L 752 280 L 752 270 L 762 264 L 760 252 L 768 238 L 776 220 L 783 212 L 795 206 L 812 200 L 824 194 L 832 184 L 836 174 L 828 174 L 835 162 L 826 154 L 833 144 L 846 138 L 858 128 L 870 124 L 880 133 L 870 114 L 862 96 L 854 88 L 861 89 L 858 94 L 850 102 L 840 116 L 830 128 L 815 132 L 795 135 L 778 138 L 762 137 L 748 144 L 734 152 L 720 160 L 712 166 L 695 178 L 680 184 L 660 190 L 652 188 L 654 178 L 657 168 L 660 156 L 662 142 L 660 130 L 652 122 L 638 112 L 632 104 L 620 100 L 600 92 L 580 86 L 555 84 L 530 84 L 510 82 L 495 76 L 482 70 L 478 62 L 482 53 L 486 58 L 484 64 L 460 62 L 430 60 L 400 60 L 370 60 L 340 60 L 310 60 L 280 60 L 250 60 L 220 60 L 190 60 L 160 60 L 130 60 L 100 60 L 84 62 L 72 66 L 64 71 Z"></path>
+    </clipPath>
+  </defs>
+
+  
+  <path fill="#2d2f33" stroke="#6a6c72" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" d="M 64 71 L 70 90 L 78 110 L 84 132 L 88 155 L 94 180 L 99 205 L 100 226 L 95 242 L 92 254 L 100 266 L 112 278 L 124 290 L 138 302 L 152 315 L 168 327 L 185 338 L 202 348 L 222 354 L 244 358 L 268 360 L 295 362 L 322 365 L 340 372 L 360 405 L 388 432 L 418 452 L 449 469 L 462 462 L 474 452 L 488 432 L 510 418 L 538 405 L 554 398 L 568 410 L 580 415 L 590 396 L 605 393 L 624 397 L 642 408 L 658 422 L 666 442 L 666 462 L 668 480 L 670 493 L 685 488 L 693 472 L 696 452 L 690 428 L 682 408 L 676 392 L 680 378 L 686 362 L 695 352 L 705 344 L 718 332 L 732 322 L 745 316 L 755 310 L 762 302 L 760 290 L 752 280 L 752 270 L 762 264 L 760 252 L 768 238 L 776 220 L 783 212 L 795 206 L 812 200 L 824 194 L 832 184 L 836 174 L 828 174 L 835 162 L 826 154 L 833 144 L 846 138 L 858 128 L 870 124 L 880 133 L 870 114 L 862 96 L 854 88 L 861 89 L 858 94 L 850 102 L 840 116 L 830 128 L 815 132 L 795 135 L 778 138 L 762 137 L 748 144 L 734 152 L 720 160 L 712 166 L 695 178 L 680 184 L 660 190 L 652 188 L 654 178 L 657 168 L 660 156 L 662 142 L 660 130 L 652 122 L 638 112 L 632 104 L 620 100 L 600 92 L 580 86 L 555 84 L 530 84 L 510 82 L 495 76 L 482 70 L 478 62 L 482 53 L 486 58 L 484 64 L 460 62 L 430 60 L 400 60 L 370 60 L 340 60 L 310 60 L 280 60 L 250 60 L 220 60 L 190 60 L 160 60 L 130 60 L 100 60 L 84 62 L 72 66 L 64 71 Z"></path>
+
+  
+  <g clip-path="url(#us-clip)" fill="none" stroke="#454751" stroke-width="0.7" stroke-linejoin="round">
+    
+    <path d="M 100 64 L 108 230"></path>
+    <path d="M 158 60 L 165 240"></path>
+    <path d="M 218 60 L 225 280"></path>
+    <path d="M 272 60 L 272 290"></path>
+    <path d="M 328 60 L 328 408"></path>
+    
+    <path d="M 100 110 L 165 108"></path>
+    <path d="M 100 175 L 165 172"></path>
+    <path d="M 165 240 L 225 235"></path>
+    <path d="M 108 222 L 158 220"></path>
+    <path d="M 225 195 L 272 195"></path>
+    <path d="M 272 245 L 328 245"></path>
+    
+    <path d="M 388 60 L 388 215"></path>
+    <path d="M 388 105 L 462 105"></path>
+    <path d="M 388 145 L 462 145"></path>
+    <path d="M 388 180 L 462 180"></path>
+    <path d="M 388 215 L 462 215"></path>
+    <path d="M 328 290 L 388 290"></path>
+    
+    <path d="M 462 215 L 524 215"></path>
+    <path d="M 462 180 L 524 180"></path>
+    
+    <path d="M 524 180 L 530 215 L 538 270 L 542 320 L 548 380 L 555 410"></path>
+    <path d="M 498 105 L 498 175"></path>
+    <path d="M 498 175 L 555 175"></path>
+    <path d="M 555 175 L 555 250"></path>
+    <path d="M 590 188 L 590 250"></path>
+    <path d="M 622 188 L 622 232"></path>
+    
+    <path d="M 538 252 L 590 250 L 622 244 L 645 235"></path>
+    
+    <path d="M 538 290 L 670 285"></path>
+    <path d="M 538 320 L 670 320"></path>
+    
+    <path d="M 670 290 Q 720 295 750 300"></path>
+    <path d="M 670 320 Q 715 325 745 332"></path>
+    <path d="M 670 380 L 705 388"></path>
+    
+    <path d="M 690 220 L 800 200"></path>
+    
+    <path d="M 815 145 L 825 175"></path>
+    <path d="M 830 142 L 838 175"></path>
+    
+    <path d="M 615 116 L 624 188"></path>
+    <path d="M 640 108 L 650 192"></path>
+  </g>
+
+  
+  <g fill="#1c1d20" stroke="#6a6c72" stroke-width="0.9" stroke-linejoin="round">
+    <path d="M 502 78 Q 530 70 575 70 Q 615 72 638 84 Q 638 100 612 104 Q 580 106 545 100 Q 510 92 500 84 Q 498 80 502 78 Z"></path>
+    <path d="M 610 116 Q 622 122 626 142 Q 624 168 614 188 Q 602 184 600 168 Q 600 146 604 124 Q 606 116 610 116 Z"></path>
+    <path d="M 640 108 Q 668 110 678 128 Q 676 156 664 172 Q 650 168 642 148 Q 638 122 640 108 Z"></path>
+    <path d="M 642 188 Q 680 184 718 192 Q 720 204 698 208 Q 668 210 644 200 Q 640 192 642 188 Z"></path>
+    <path d="M 720 162 Q 745 158 770 162 Q 770 174 750 178 Q 728 178 720 170 Q 718 164 720 162 Z"></path>
+  </g>
+
+  
+  <g>
+    <circle cx="473" cy="216" r="9" fill="rgba(201,163,92,0.18)"></circle><circle cx="473" cy="216" r="3.5" fill="#c9a35c"></circle>
+    <circle cx="488" cy="249" r="9" fill="rgba(201,163,92,0.18)"></circle><circle cx="488" cy="249" r="3.5" fill="#c9a35c"></circle>
+    <circle cx="491" cy="254" r="9" fill="rgba(201,163,92,0.18)"></circle><circle cx="491" cy="254" r="3.5" fill="#c9a35c"></circle>
+    <circle cx="523" cy="257" r="9" fill="rgba(201,163,92,0.18)"></circle><circle cx="523" cy="257" r="3.5" fill="#c9a35c"></circle>
+    <circle cx="553" cy="263" r="9" fill="rgba(201,163,92,0.18)"></circle><circle cx="553" cy="263" r="3.5" fill="#c9a35c"></circle>
+    <circle cx="537" cy="227" r="9" fill="rgba(201,163,92,0.18)"></circle><circle cx="537" cy="227" r="3.5" fill="#c9a35c"></circle>
+    <circle cx="456" cy="307" r="9" fill="rgba(201,163,92,0.18)"></circle><circle cx="456" cy="307" r="3.5" fill="#c9a35c"></circle>
+    <circle cx="606" cy="273" r="9" fill="rgba(201,163,92,0.18)"></circle><circle cx="606" cy="273" r="3.5" fill="#c9a35c"></circle>
+    <circle cx="648" cy="178" r="9" fill="rgba(201,163,92,0.18)"></circle><circle cx="648" cy="178" r="3.5" fill="#c9a35c"></circle>
+    <circle cx="711" cy="166" r="9" fill="rgba(201,163,92,0.18)"></circle><circle cx="711" cy="166" r="3.5" fill="#c9a35c"></circle>
+    <circle cx="713" cy="308" r="9" fill="rgba(201,163,92,0.18)"></circle><circle cx="713" cy="308" r="3.5" fill="#c9a35c"></circle>
+  </g>
+
+  
+  <g fill="none" stroke="#82827d" stroke-width="0.6">
+    <line x1="473" y1="216" x2="448" y2="200"></line>
+    <line x1="537" y1="227" x2="572" y2="206"></line>
+    <line x1="488" y1="249" x2="412" y2="332"></line>
+    <line x1="491" y1="254" x2="432" y2="352"></line>
+    <line x1="523" y1="257" x2="490" y2="372"></line>
+    <line x1="553" y1="263" x2="553" y2="395"></line>
+    <line x1="456" y1="307" x2="456" y2="380"></line>
+    <line x1="606" y1="273" x2="660" y2="275"></line>
+    <line x1="648" y1="178" x2="622" y2="50"></line>
+    <line x1="711" y1="166" x2="758" y2="112"></line>
+    <line x1="713" y1="308" x2="790" y2="332"></line>
+  </g>
+
+  
+  <g fill="#b8b8b3" font-size="10.5" font-weight="500" letter-spacing="1.7">
+    <text text-anchor="end" x="445" y="198">COUNCIL BLUFFS, IA</text>
+    <text x="576" y="204">FORT MADISON, IA</text>
+    <text text-anchor="end" x="409" y="334">PLATTE CITY, MO</text>
+    <text text-anchor="end" x="429" y="354">KANSAS CITY, MO</text>
+    <text text-anchor="end" x="487" y="374">[CITY_PRIMARY], [STATE]</text>
+    <text text-anchor="middle" x="456" y="394">STILLWATER, OK</text>
+    <text x="664" y="279">[CITY_02], [STATE_02]</text>
+    <text text-anchor="middle" x="622" y="42">PLYMOUTH TWP., MI</text>
+    <text x="762" y="110">NIAGARA, NY</text>
+    <text x="794" y="336">FAYETTEVILLE, NC</text>
+  </g>
+
+  <g font-weight="600" letter-spacing="1.7">
+    <text text-anchor="middle" x="553" y="409" fill="#ececea" font-size="10.5">[CITY_BASE], [STATE]</text>
+    <text text-anchor="middle" x="553" y="424" fill="#c9a35c" font-size="9" letter-spacing="2">— HOME BASE</text>
+  </g>
+
+  <g transform="translate(60, 510)">
+    <circle cx="6" cy="6" r="9" fill="rgba(201,163,92,0.18)"></circle>
+    <circle cx="6" cy="6" r="3.5" fill="#c9a35c"></circle>
+    <text x="22" y="10" fill="#82827d" font-size="10" font-weight="600" letter-spacing="2.2">11 MARKETS  ·  7 STATES  ·  LOWER-48</text>
+  </g>
+
+</svg>

@@ -1,0 +1,24 @@
+/* editorial
+ * Off-white background with a single muted color accent. Magazine-like.
+ * Optimized for long-form text legibility (about page, third-pillar essays).
+ */
+:root {
+  /* Surface */
+  --bg:            #fbf9f4;
+  --bg-elevated:   #f4f1ea;
+  --bg-hover:      #ece8df;
+  --rule:          #d8d2c4;
+  --rule-strong:   #b0a98f;
+
+  /* Ink */
+  --ink:           #1f1d18;
+  --ink-soft:      #4a463e;
+  --ink-muted:     #76716a;
+  --ink-faint:     #a8a399;
+
+  /* Accent — muted oxblood */
+  --accent:        #8a3b2a;
+  --accent-bright: #a64a37;
+  --accent-soft:   #65291e;
+  --accent-glow:   rgba(138, 59, 42, 0.10);
+}

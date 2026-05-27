@@ -1,0 +1,3074 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Portfolio Site — Onboarding</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!--
+  Architect Portfolio Onboarding Wizard
+  Single-file. No build. Runs from file://.
+  If your browser blocks the file picker, try `python -m http.server`
+  in this folder and open http://localhost:8000/onboarding.html
+-->
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+  :root{
+    --serif:'Charter','Iowan Old Style','Iowan',Georgia,'Times New Roman',ui-serif,serif;
+    --sans:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Roboto,system-ui,sans-serif;
+    --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+
+    --bg:#faf9f6;
+    --bg-sunken:#f3f1ec;
+    --paper:#fff;
+    --ink:#1a1a1a;
+    --ink-2:#4a4a4a;
+    --ink-3:#8a8a85;
+    --ink-4:#b0b0a8;
+    --rule:rgba(0,0,0,0.08);
+    --rule-strong:rgba(0,0,0,0.16);
+    --accent:#1a1a1a;
+    --warn:#9b7300;
+    --warn-bg:rgba(176,132,0,0.07);
+    --info:#5a6b7d;
+    --bar-bg:rgba(250,249,246,0.94);
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#131313;
+      --bg-sunken:#0e0e0e;
+      --paper:#1c1c1c;
+      --ink:#ececea;
+      --ink-2:#b8b8b3;
+      --ink-3:#82827d;
+      --ink-4:#56564f;
+      --rule:rgba(255,255,255,0.10);
+      --rule-strong:rgba(255,255,255,0.20);
+      --accent:#ececea;
+      --warn:#d4a800;
+      --warn-bg:rgba(212,168,0,0.10);
+      --info:#9eafc0;
+      --bar-bg:rgba(19,19,19,0.94);
+    }
+  }
+
+  html,body{background:var(--bg);color:var(--ink)}
+  body{
+    font-family:var(--sans);
+    font-size:15px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+  }
+  ::selection{background:var(--ink);color:var(--bg)}
+
+  /* === TOPBAR / PROGRESS === */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    background:var(--bar-bg);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--rule);
+  }
+  .topbar-inner{
+    max-width:1024px;margin:0 auto;
+    padding:14px 32px;
+    display:flex;align-items:center;gap:24px;
+    font-size:11px;letter-spacing:0.18em;text-transform:uppercase;
+    color:var(--ink-3);
+  }
+  .wordmark{font-weight:600;color:var(--ink);letter-spacing:0.22em}
+  .wordmark .sep{color:var(--ink-4);margin:0 8px;font-weight:400}
+  .step-counter{margin-left:auto;font-variant-numeric:tabular-nums}
+  .save-indicator{font-size:10px;letter-spacing:0.1em;color:var(--ink-4)}
+  .save-indicator.flash{color:var(--ink);transition:color 600ms ease}
+  .progress{height:2px;background:transparent;position:relative}
+  .progress-fill{height:100%;background:var(--ink);transition:width 260ms ease;width:0%}
+
+  /* === STAGE === */
+  main{flex:1;padding:64px 32px 160px}
+  .stage{max-width:680px;margin:0 auto}
+  .stage.wide{max-width:960px}
+
+  /* === TYPE === */
+  .eyebrow{
+    font-size:11px;letter-spacing:0.22em;text-transform:uppercase;
+    color:var(--ink-3);font-weight:500;margin-bottom:18px;
+  }
+  h1.step-title{
+    font-family:var(--serif);font-weight:400;
+    font-size:38px;letter-spacing:-0.018em;line-height:1.12;
+  }
+  .step-lede{
+    font-family:var(--serif);font-size:19px;line-height:1.55;
+    color:var(--ink-2);margin-top:18px;max-width:56ch;
+  }
+  .step-body{margin-top:52px}
+  h2.section-title{
+    font-family:var(--serif);font-size:22px;font-weight:400;
+    letter-spacing:-0.01em;margin:40px 0 12px;
+  }
+  h2.section-title:first-child{margin-top:0}
+  .section-sub{font-size:13px;color:var(--ink-3);margin-bottom:20px;max-width:56ch}
+  .helper{font-size:13px;color:var(--ink-3);line-height:1.5;margin-top:8px}
+  .helper.info{color:var(--info)}
+  .warn-chip{
+    display:inline-flex;align-items:flex-start;gap:8px;
+    padding:8px 12px;background:var(--warn-bg);
+    border:1px solid var(--warn);color:var(--warn);
+    font-size:12px;line-height:1.45;margin-top:10px;
+    max-width:56ch;
+  }
+  .warn-chip svg{flex-shrink:0;margin-top:1px}
+
+  /* === FORM CONTROLS === */
+  .field{margin-bottom:24px}
+  .field:last-child{margin-bottom:0}
+  .field-label{
+    display:block;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;
+    font-weight:500;color:var(--ink-2);margin-bottom:8px;
+  }
+  .field-label .opt{
+    color:var(--ink-4);margin-left:8px;font-weight:400;
+    text-transform:none;letter-spacing:0;font-size:11px;
+  }
+
+  .input,.textarea,.select{
+    width:100%;background:transparent;
+    border:none;border-bottom:1px solid var(--rule-strong);
+    padding:8px 0 10px;font-family:var(--sans);
+    font-size:15px;color:var(--ink);
+    transition:border-color 180ms ease;
+    border-radius:0;
+  }
+  .input::placeholder,.textarea::placeholder{color:var(--ink-4)}
+  .input:focus,.textarea:focus,.select:focus{
+    outline:none;border-bottom-color:var(--ink);
+  }
+  .textarea{resize:vertical;min-height:96px;line-height:1.6;padding-top:10px}
+  .textarea.tall{min-height:240px}
+  .select{
+    appearance:none;-webkit-appearance:none;cursor:pointer;
+    padding-right:24px;
+    background-image:linear-gradient(45deg,transparent 50%,var(--ink-3) 50%),
+                     linear-gradient(135deg,var(--ink-3) 50%,transparent 50%);
+    background-position:calc(100% - 12px) 14px,calc(100% - 7px) 14px;
+    background-size:5px 5px;background-repeat:no-repeat;
+  }
+
+  .input.has-error,.textarea.has-error{border-bottom-color:var(--warn)}
+  .field-error{
+    font-size:12px;color:var(--warn);margin-top:6px;
+  }
+
+  .row-2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .row-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .row-3-2{display:grid;grid-template-columns:2fr 1fr;gap:24px}
+
+  /* Chips */
+  .chip-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .chip{
+    padding:8px 14px;border:1px solid var(--rule-strong);
+    font-size:13px;cursor:pointer;background:transparent;
+    color:var(--ink-2);transition:all 160ms ease;
+    font-family:var(--sans);border-radius:0;line-height:1.2;
+  }
+  .chip:hover{color:var(--ink);border-color:var(--ink-3)}
+  .chip[aria-pressed="true"]{
+    background:var(--ink);color:var(--bg);border-color:var(--ink);
+  }
+  .chip-input-wrap{display:flex;gap:8px;align-items:center;margin-top:8px}
+  .chip-input{
+    width:80px;padding:6px 8px;
+    border:1px solid var(--rule-strong);background:transparent;
+    color:var(--ink);font-family:var(--sans);font-size:13px;
+    text-transform:uppercase;letter-spacing:0.08em;
+  }
+  .chip-input:focus{outline:none;border-color:var(--ink)}
+
+  /* Cards */
+  .card-grid{display:grid;gap:14px;margin-top:8px}
+  .card-grid-3{grid-template-columns:repeat(3,1fr)}
+  .card-grid-4{grid-template-columns:repeat(4,1fr)}
+  .card-grid-2{grid-template-columns:repeat(2,1fr)}
+  .card{
+    padding:18px;border:1px solid var(--rule-strong);
+    background:transparent;cursor:pointer;text-align:left;
+    font-family:var(--sans);color:var(--ink);
+    transition:all 160ms ease;display:flex;flex-direction:column;gap:6px;
+    border-radius:0;
+  }
+  .card:hover{border-color:var(--ink-3);background:var(--bg-sunken)}
+  .card[aria-pressed="true"]{
+    border-color:var(--ink);
+    box-shadow:inset 0 0 0 1px var(--ink);
+  }
+  .card-title{
+    font-family:var(--serif);font-size:17px;font-weight:400;
+    line-height:1.2;letter-spacing:-0.005em;
+  }
+  .card-desc{font-size:12.5px;color:var(--ink-3);line-height:1.45}
+  .card-sample{
+    font-size:10px;letter-spacing:0.22em;text-transform:uppercase;
+    color:var(--ink-3);margin-top:4px;font-weight:500;
+  }
+
+  /* Palette card */
+  .palette-card{padding:0;overflow:hidden;border-radius:0}
+  .palette-swatches{display:flex;height:56px}
+  .palette-swatches > div{flex:1}
+  .palette-card-body{padding:12px 14px;border-top:1px solid var(--rule)}
+  .palette-name{font-size:13px;font-weight:500;color:var(--ink)}
+  .palette-meta{font-size:10px;color:var(--ink-3);letter-spacing:0.14em;margin-top:2px;text-transform:uppercase}
+
+  /* Archetype thumb */
+  .arch-card{padding:0;overflow:hidden}
+  .arch-preview{
+    height:88px;border-bottom:1px solid var(--rule);
+    position:relative;display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+  }
+  .arch-preview-tag{
+    position:absolute;top:8px;left:10px;
+    font-size:9px;letter-spacing:0.18em;text-transform:uppercase;
+    color:rgba(255,255,255,0.85);font-weight:500;
+  }
+  .arch-preview-mark{
+    font-family:var(--serif);font-size:32px;
+    color:rgba(255,255,255,0.95);font-weight:400;letter-spacing:-0.02em;
+  }
+  .arch-card-body{padding:12px 14px}
+  .arch-card-name{font-family:var(--serif);font-size:15px;line-height:1.2}
+  .arch-card-desc{font-size:11px;color:var(--ink-3);margin-top:2px;line-height:1.35}
+
+  /* Radio stack */
+  .radio-stack{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+  .radio-card{
+    display:flex;gap:14px;padding:14px 18px;
+    border:1px solid var(--rule-strong);
+    cursor:pointer;align-items:flex-start;
+    background:transparent;color:var(--ink);
+    text-align:left;font-family:var(--sans);width:100%;
+    transition:all 160ms ease;border-radius:0;
+  }
+  .radio-card:hover{border-color:var(--ink-3);background:var(--bg-sunken)}
+  .radio-card[aria-pressed="true"]{
+    border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);
+  }
+  .radio-dot{
+    width:14px;height:14px;border:1px solid var(--ink-3);
+    border-radius:50%;flex-shrink:0;margin-top:4px;
+    position:relative;
+  }
+  .radio-card[aria-pressed="true"] .radio-dot{
+    border-color:var(--ink);
+  }
+  .radio-card[aria-pressed="true"] .radio-dot::after{
+    content:'';position:absolute;inset:3px;
+    background:var(--ink);border-radius:50%;
+  }
+  .radio-label{font-size:14.5px;color:var(--ink);font-weight:500}
+  .radio-sub{font-size:13px;color:var(--ink-3);margin-top:2px}
+  .radio-reveal{
+    margin-top:14px;padding-top:14px;
+    border-top:1px solid var(--rule);width:100%;
+  }
+
+  /* Repeater */
+  .repeater{display:flex;flex-direction:column;gap:14px}
+  .repeater-row{
+    padding:20px;border:1px solid var(--rule);
+    position:relative;background:var(--paper);
+  }
+  .repeater-row .remove-btn{
+    position:absolute;top:10px;right:10px;
+    background:none;border:none;color:var(--ink-4);
+    cursor:pointer;font-size:14px;
+    width:28px;height:28px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--sans);
+    transition:color 160ms ease;
+  }
+  .repeater-row .remove-btn:hover{color:var(--warn)}
+  .add-btn{
+    margin-top:4px;padding:12px 18px;
+    border:1px dashed var(--rule-strong);
+    background:transparent;cursor:pointer;
+    font-family:var(--sans);font-size:11px;
+    letter-spacing:0.18em;text-transform:uppercase;
+    color:var(--ink-2);transition:all 160ms ease;
+    border-radius:0;width:100%;font-weight:500;
+  }
+  .add-btn:hover{color:var(--ink);border-color:var(--ink-3);background:var(--bg-sunken)}
+
+  /* Toggle */
+  .toggle-row{
+    display:flex;align-items:flex-start;justify-content:space-between;
+    gap:24px;padding:20px 0;border-bottom:1px solid var(--rule);
+  }
+  .toggle-row:last-child{border-bottom:none}
+  .toggle-label-block{flex:1}
+  .toggle-label-block h3{
+    font-family:var(--sans);font-size:15px;font-weight:500;
+    color:var(--ink);margin-bottom:4px;
+  }
+  .toggle-label-block p{font-size:13px;color:var(--ink-3);line-height:1.5}
+  .toggle-conditional{
+    margin-top:14px;padding:16px;background:var(--bg-sunken);
+    border:1px solid var(--rule);
+  }
+  .toggle{
+    flex-shrink:0;width:40px;height:22px;
+    background:var(--rule-strong);border-radius:11px;
+    position:relative;cursor:pointer;border:none;padding:0;
+    transition:background 160ms ease;
+  }
+  .toggle::after{
+    content:'';position:absolute;width:18px;height:18px;
+    background:var(--paper);border-radius:50%;
+    top:2px;left:2px;
+    transition:transform 180ms cubic-bezier(.4,.0,.2,1);
+    box-shadow:0 1px 2px rgba(0,0,0,0.15);
+  }
+  .toggle[aria-checked="true"]{background:var(--ink)}
+  .toggle[aria-checked="true"]::after{transform:translateX(18px)}
+
+  /* Stepper */
+  .stepper{
+    display:flex;align-items:center;gap:8px;margin-top:8px;
+  }
+  .stepper button{
+    width:36px;height:36px;border:1px solid var(--rule-strong);
+    background:transparent;cursor:pointer;font-size:18px;
+    color:var(--ink-2);font-family:var(--sans);
+    transition:all 160ms ease;border-radius:0;
+  }
+  .stepper button:hover{color:var(--ink);border-color:var(--ink-3)}
+  .stepper-value{
+    font-family:var(--serif);font-size:36px;font-weight:400;
+    min-width:64px;text-align:center;line-height:1;
+  }
+  .tier-feedback{
+    margin-top:18px;padding:14px 16px;
+    border-left:2px solid var(--info);background:var(--bg-sunken);
+    font-size:13px;color:var(--ink-2);line-height:1.55;
+  }
+  .tier-feedback strong{color:var(--ink);font-weight:600}
+
+  /* Project sub-form */
+  .project-form{
+    border:1px solid var(--rule-strong);
+    margin-bottom:14px;background:var(--paper);
+  }
+  .project-head{
+    display:flex;align-items:center;
+    padding:16px 20px;cursor:pointer;
+    border-bottom:1px solid var(--rule);
+  }
+  .project-head.collapsed{border-bottom:none}
+  .project-num{
+    font-family:var(--mono);font-size:11px;
+    color:var(--ink-3);margin-right:14px;letter-spacing:0.04em;
+  }
+  .project-head-title{
+    font-family:var(--serif);font-size:17px;flex:1;
+  }
+  .project-head-meta{
+    font-size:11px;color:var(--ink-3);
+    letter-spacing:0.12em;text-transform:uppercase;
+    margin-right:14px;
+  }
+  .chev{
+    width:10px;height:10px;border-right:1.5px solid var(--ink-3);
+    border-bottom:1.5px solid var(--ink-3);
+    transform:rotate(45deg);transition:transform 180ms ease;
+    margin-right:4px;
+  }
+  .project-head.collapsed .chev{transform:rotate(-45deg);margin-top:4px}
+  .project-body{padding:24px}
+  .project-body.collapsed{display:none}
+  .project-remove{
+    background:none;border:none;color:var(--ink-4);
+    cursor:pointer;padding:6px 10px;margin-left:8px;
+    font-family:var(--sans);font-size:11px;
+    letter-spacing:0.12em;text-transform:uppercase;
+  }
+  .project-remove:hover{color:var(--warn)}
+
+  /* Deliverables sub-rows */
+  .deliv-row{
+    display:grid;grid-template-columns:140px 1fr 32px;gap:10px;
+    align-items:center;margin-bottom:8px;
+  }
+  .deliv-row .input{font-size:13px}
+  .deliv-row .remove-btn-inline{
+    background:none;border:none;color:var(--ink-4);
+    cursor:pointer;font-size:14px;padding:4px;
+  }
+  .deliv-row .remove-btn-inline:hover{color:var(--warn)}
+
+  /* Nav footer */
+  .footnav{
+    position:fixed;bottom:0;left:0;right:0;z-index:20;
+    background:var(--bar-bg);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    border-top:1px solid var(--rule);
+    padding:16px 32px;
+  }
+  .footnav-inner{
+    max-width:1024px;margin:0 auto;
+    display:flex;align-items:center;gap:12px;
+  }
+  .btn{
+    padding:11px 20px;border:1px solid var(--ink);
+    background:transparent;color:var(--ink);
+    font-family:var(--sans);font-size:11px;
+    letter-spacing:0.20em;text-transform:uppercase;font-weight:500;
+    cursor:pointer;transition:all 160ms ease;
+    border-radius:0;
+  }
+  .btn:hover{background:var(--ink);color:var(--bg)}
+  .btn.primary{background:var(--ink);color:var(--bg)}
+  .btn.primary:hover{opacity:0.85}
+  .btn.ghost{border-color:transparent;color:var(--ink-2)}
+  .btn.ghost:hover{background:transparent;color:var(--ink);border-color:var(--rule-strong)}
+  .btn.link{
+    border:none;background:none;color:var(--ink-3);
+    padding:6px 0;letter-spacing:0.14em;
+  }
+  .btn.link:hover{color:var(--ink);background:none}
+  .btn:disabled{opacity:0.3;cursor:not-allowed}
+  .btn:disabled:hover{background:transparent;color:var(--ink-2)}
+  .btn-spacer{flex:1}
+
+  /* Welcome */
+  .welcome-mark-wrap{margin:64px 0 56px;display:flex;justify-content:center}
+  .welcome-mark{
+    width:84px;height:84px;border:1px solid var(--rule-strong);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-size:38px;color:var(--ink);
+    position:relative;
+  }
+  .welcome-mark::before,.welcome-mark::after{
+    content:'';position:absolute;background:var(--rule-strong);
+  }
+  .welcome-mark::before{left:-20px;right:-20px;top:50%;height:1px}
+  .welcome-mark::after{top:-20px;bottom:-20px;left:50%;width:1px}
+  .welcome-meta{
+    display:flex;gap:32px;margin-top:40px;
+    font-size:12px;color:var(--ink-3);
+  }
+  .welcome-meta strong{display:block;color:var(--ink);font-weight:500;margin-bottom:2px;font-size:13px}
+
+  /* Resume banner */
+  .resume-banner{
+    margin:0 0 32px;padding:16px 20px;
+    border:1px solid var(--rule-strong);
+    display:flex;align-items:center;justify-content:space-between;
+    gap:16px;background:var(--bg-sunken);
+  }
+  .resume-text{font-size:13px;color:var(--ink-2)}
+  .resume-text strong{color:var(--ink);font-weight:500}
+
+  /* Review */
+  .review-group{padding:28px 0;border-bottom:1px solid var(--rule)}
+  .review-group:last-of-type{border-bottom:none}
+  .review-group-head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    margin-bottom:18px;gap:16px;
+  }
+  .review-group h3{
+    font-family:var(--serif);font-weight:400;font-size:22px;
+    letter-spacing:-0.01em;
+  }
+  .edit-link{
+    font-size:10px;letter-spacing:0.18em;text-transform:uppercase;
+    color:var(--ink-3);background:none;border:none;cursor:pointer;
+    font-family:var(--sans);font-weight:500;
+  }
+  .edit-link:hover{color:var(--ink)}
+  .review-dl{
+    display:grid;grid-template-columns:200px 1fr;
+    gap:10px 32px;font-size:14px;
+  }
+  .review-dl dt{color:var(--ink-3);font-size:11px;letter-spacing:0.14em;
+    text-transform:uppercase;padding-top:2px;font-weight:500;
+  }
+  .review-dl dd{color:var(--ink);white-space:pre-wrap;line-height:1.55;font-size:14px}
+  .review-dl dd.empty{color:var(--ink-4);font-style:italic;font-family:var(--serif);font-size:13px}
+  .review-proj-strip{
+    display:flex;flex-direction:column;gap:4px;
+    border-top:1px solid var(--rule);margin-top:12px;
+  }
+  .review-proj-row{
+    display:grid;grid-template-columns:40px 1fr 100px 80px;
+    gap:16px;padding:10px 0;border-bottom:1px solid var(--rule);
+    font-size:13px;align-items:baseline;
+  }
+  .review-proj-num{
+    font-family:var(--mono);color:var(--ink-3);font-size:11px;
+  }
+  .review-proj-title{font-family:var(--serif);font-size:15px}
+  .review-proj-meta{font-size:11px;color:var(--ink-3);letter-spacing:0.06em;text-transform:uppercase}
+
+  /* Markdown hint */
+  .md-hint{
+    display:inline-block;font-size:11px;color:var(--ink-3);
+    margin-left:10px;cursor:help;
+    border-bottom:1px dotted var(--ink-4);
+    letter-spacing:0.04em;text-transform:none;
+  }
+  .md-hint:hover{color:var(--ink)}
+
+  /* Accordion */
+  .accordion{border:1px solid var(--rule-strong);margin-top:8px}
+  .accordion-head{
+    padding:18px 20px;cursor:pointer;
+    display:flex;align-items:center;justify-content:space-between;
+    font-family:var(--sans);font-size:13px;font-weight:500;
+    color:var(--ink-2);
+  }
+  .accordion-head:hover{color:var(--ink)}
+  .accordion-head .chev{width:8px;height:8px}
+  .accordion-body{padding:8px 24px 24px;border-top:1px solid var(--rule)}
+  .accordion-body.collapsed,
+  .accordion .accordion-body[hidden]{display:none}
+  .accordion .chev{margin:0}
+  .accordion.open .chev{transform:rotate(225deg)}
+
+  /* Done screen */
+  .done-art{
+    margin:24px 0 32px;padding:48px 40px;
+    border:1px solid var(--rule-strong);
+    text-align:center;background:var(--bg-sunken);
+  }
+  .done-art .check{
+    width:48px;height:48px;border:1px solid var(--ink);
+    border-radius:50%;display:inline-flex;align-items:center;
+    justify-content:center;margin-bottom:24px;
+  }
+  .done-art h2{font-family:var(--serif);font-size:32px;font-weight:400;letter-spacing:-0.015em}
+  .done-art p{color:var(--ink-2);margin-top:10px;font-size:14.5px;max-width:48ch;margin-left:auto;margin-right:auto}
+  .file-list{
+    max-width:520px;margin:32px auto 0;
+    font-family:var(--mono);font-size:12.5px;
+    text-align:left;color:var(--ink-2);line-height:1.7;
+  }
+  .file-list .ok{color:var(--ink)}
+  .file-list .ok::before{content:'✓  ';color:var(--ink-3)}
+
+  .copy-block{
+    margin:24px auto 0;max-width:560px;
+    padding:18px 56px 18px 18px;
+    background:var(--paper);border:1px solid var(--rule);
+    font-family:var(--mono);font-size:12.5px;
+    color:var(--ink-2);position:relative;
+    text-align:left;line-height:1.55;
+    word-break:break-all;
+  }
+  .copy-block .copy-btn{
+    position:absolute;top:10px;right:10px;
+    background:transparent;border:1px solid var(--rule-strong);
+    color:var(--ink-3);font-size:10px;letter-spacing:0.14em;
+    text-transform:uppercase;padding:6px 10px;cursor:pointer;
+    font-family:var(--sans);
+  }
+  .copy-block .copy-btn:hover{color:var(--ink);border-color:var(--ink-3)}
+
+  .write-paths{
+    display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px;
+  }
+  .write-path{
+    padding:24px;border:1px solid var(--rule-strong);
+    display:flex;flex-direction:column;gap:12px;
+  }
+  .write-path-tag{
+    font-size:10px;letter-spacing:0.22em;text-transform:uppercase;
+    color:var(--ink-3);font-weight:500;
+  }
+  .write-path-title{font-family:var(--serif);font-size:18px}
+  .write-path-desc{font-size:13px;color:var(--ink-3);line-height:1.5;flex:1}
+  .write-progress{
+    margin-top:16px;font-family:var(--mono);font-size:12px;
+    color:var(--ink-3);line-height:1.7;max-height:200px;overflow:auto;
+  }
+  .write-progress .ok::before{content:'✓ ';color:var(--ink-2)}
+  .write-progress .err{color:var(--warn)}
+
+  /* Misc */
+  hr.rule{
+    border:none;border-top:1px solid var(--rule);
+    margin:32px 0;
+  }
+  .inline-link{
+    color:var(--ink);border-bottom:1px solid var(--ink-3);
+    text-decoration:none;cursor:pointer;background:none;border:none;
+    padding:0;font:inherit;
+  }
+  .inline-link:hover{border-bottom-color:var(--ink)}
+
+  /* Responsive */
+  @media (max-width: 720px){
+    main{padding:32px 20px 160px}
+    .topbar-inner{padding:12px 20px;gap:12px}
+    .footnav{padding:14px 20px}
+    h1.step-title{font-size:28px}
+    .step-lede{font-size:16px}
+    .card-grid-4{grid-template-columns:repeat(2,1fr)}
+    .card-grid-3{grid-template-columns:repeat(2,1fr)}
+    .row-2{grid-template-columns:1fr}
+    .row-3{grid-template-columns:1fr}
+    .row-3-2{grid-template-columns:1fr}
+    .review-dl{grid-template-columns:1fr;gap:4px 0}
+    .review-dl dt{margin-top:12px}
+    .write-paths{grid-template-columns:1fr}
+    .welcome-meta{flex-direction:column;gap:16px}
+    .review-proj-row{grid-template-columns:30px 1fr;gap:8px}
+    .review-proj-row > :nth-child(3),
+    .review-proj-row > :nth-child(4){display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <span class="wordmark">Portfolio<span class="sep">·</span>Setup</span>
+    <span class="step-counter" id="stepCounter">—</span>
+    <span class="save-indicator" id="saveIndicator">Saved</span>
+  </div>
+  <div class="progress" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+</header>
+
+<main>
+  <div class="stage" id="stage" role="region" aria-live="polite"></div>
+</main>
+
+<nav class="footnav" id="footnav" aria-label="Wizard navigation">
+  <div class="footnav-inner">
+    <button class="btn ghost" id="backBtn" type="button">← Back</button>
+    <div class="btn-spacer"></div>
+    <button class="btn ghost" id="skipBtn" type="button" style="display:none">Skip</button>
+    <button class="btn primary" id="nextBtn" type="button">Continue →</button>
+  </div>
+</nav>
+
+<script>
+/* ============================================================
+   Architect Portfolio Onboarding Wizard
+   ============================================================ */
+
+const STATE_KEY = 'arch-portfolio-onboarding:v1';
+
+const PRACTICE_AREAS = [
+  'multifamily','senior-living','civic','healthcare','mixed-use',
+  'adaptive-reuse','hospitality','education','industrial',
+  'single-family','interiors','commercial','amenity'
+];
+
+const ARCHETYPES = [
+  {id:'technology',     name:'Technology',     longName:'Technology / Digital Practice',
+   desc:'BIM, computational design, AI workflows, automation',
+   sample:'Tools & Workflow', pillarTitle:'Digital Practice',
+   sections:['Tools & Workflow','Automation Wins','AI-Assisted Practice','Code & Computation',"What's Next"],
+   hue:215, prompts:[
+     'How you set up your modeling, drawing, and documentation toolchain.',
+     'Concrete time savings or repeatable patterns.',
+     'How (and how cautiously) you use AI in design and documentation.',
+     'Computational/parametric work, scripts, or custom plugins.',
+     'What you are learning or building toward next.'
+   ]},
+  {id:'community',      name:'Community',      longName:'Community / Public Interest',
+   desc:'Engagement, civic work, public design, equity',
+   sample:'Engagement Approach', pillarTitle:'Community Practice',
+   sections:['Engagement Approach','Partner Organizations','Process','Outcomes',"What's Next"],
+   hue:25, prompts:[
+     'How you bring people who will use the building into design.',
+     'Nonprofits, agencies, neighborhood orgs you work alongside.',
+     'Your engagement-to-design workflow, plain language.',
+     'Tangible results — what changed for the community.',
+     'Where the practice is heading.'
+   ]},
+  {id:'sustainability', name:'Sustainability', longName:'Sustainability / Climate-Responsive',
+   desc:'Embodied carbon, Passive House, biophilic, adaptation',
+   sample:'Principles', pillarTitle:'Sustainable Design Practice',
+   sections:['Principles','Performance Metrics','Materials & Carbon','Climate Strategies',"What's Next"],
+   hue:140, prompts:[
+     'What you believe sustainable practice means in 2026.',
+     'EUI targets, certifications, modeled vs measured performance.',
+     'Your stance on embodied carbon and material selection.',
+     'Adaptation, passive strategies, microclimate.',
+     'Where you want to push the practice.'
+   ]},
+  {id:'preservation',   name:'Preservation',   longName:'Historic Preservation',
+   desc:'Restoration, adaptive reuse, historic tax credits',
+   sample:'Approach', pillarTitle:'Preservation Practice',
+   sections:['Approach','Notable Restorations','Standards & Compliance','Adaptive Reuse Philosophy',"What's Next"],
+   hue:35, prompts:[
+     'Your philosophy of working with existing fabric.',
+     'Projects that exemplify your restoration craft.',
+     'SOI standards, NPS review, state historic tax credits.',
+     'When and how to introduce new alongside the old.',
+     'What you are working toward.'
+   ]},
+  {id:'research',       name:'Research',       longName:'Design Research / Academic',
+   desc:'Teaching, writing, research, peer review',
+   sample:'Research Agenda', pillarTitle:'Design Research',
+   sections:['Research Agenda','Methodology','Publications','Teaching & Mentorship',"What's Next"],
+   hue:265, prompts:[
+     'The questions driving your current research.',
+     'How you investigate — methods, evidence, peer review.',
+     'Where your work appears in print or proceedings.',
+     'Studios taught, students mentored, advisory roles.',
+     'The next research arc.'
+   ]},
+  {id:'craft',          name:'Craft',          longName:'Craft / Materiality',
+   desc:'Joinery, fabrication, model-making, material studies',
+   sample:'Material Studies', pillarTitle:'Craft Practice',
+   sections:['Material Studies','Workshop & Tools','Fabrication Process','Recent Pieces',"What's Next"],
+   hue:15, prompts:[
+     'The materials and assemblies you are investigating.',
+     'Your shop, tools, the way you make.',
+     'How a piece moves from sketch to assembled.',
+     'Work made this year.',
+     'What you are after next.'
+   ]},
+  {id:'service',        name:'Service',        longName:'Professional Leadership / Service',
+   desc:'AIA chapter leadership, NCARB, code work, mentorship',
+   sample:'Service Commitments', pillarTitle:'Professional Service',
+   sections:['Service Commitments','Leadership Roles','Code & Policy Work','Mentorship',"What's Next"],
+   hue:200, prompts:[
+     'Where your professional time goes outside paid work.',
+     'Committees you chair, boards you serve, terms you hold.',
+     'Code, policy, regulatory work you contribute to.',
+     'Junior architects, ARE candidates, students you support.',
+     'Future commitments.'
+   ]},
+  {id:'general',        name:'General',        longName:'General Practice',
+   desc:"For architects who don't lean into one specialty",
+   sample:'Approach', pillarTitle:'Practice',
+   sections:['Approach','Methods','Notable Work','Collaborators',"What's Next"],
+   hue:0, prompts:[
+     'How you describe your practice.',
+     'How you actually work day to day.',
+     'Projects you are proud of.',
+     'Engineers, contractors, consultants you partner with.',
+     'Future direction.'
+   ]},
+  {id:'custom',         name:'Custom',         longName:'Custom',
+   desc:'Tell me about your practice in your own words',
+   sample:'§01', pillarTitle:'Practice',
+   sections:['Section 01','Section 02','Section 03','Section 04','Section 05'],
+   hue:280, prompts:['','','','',''], custom:true}
+];
+
+const PALETTES = [
+  {id:'monochrome-light',  name:'Monochrome Light',   meta:'Light / cool',  swatches:['#1a1a1a','#6e6e6e','#fafaf8']},
+  {id:'monochrome-dark',   name:'Monochrome Dark',    meta:'Dark / cool',   swatches:['#ececea','#82827d','#131313']},
+  {id:'warm-light',        name:'Warm Neutral Light', meta:'Light / warm',  swatches:['#26221d','#937e62','#f4ede1']},
+  {id:'warm-dark',         name:'Warm Neutral Dark',  meta:'Dark / warm',   swatches:['#ece3d4','#c9a35c','#1c1d20']},
+  {id:'cool-light',        name:'Cool Neutral Light', meta:'Light / cool',  swatches:['#1a2230','#4f6585','#eef1f5']},
+  {id:'cool-dark',         name:'Cool Neutral Dark',  meta:'Dark / cool',   swatches:['#dde6f2','#5e7da2','#10131a']},
+  {id:'editorial',         name:'Editorial',          meta:'Off-white + accent', swatches:['#1a1a1a','#b04a23','#fbf7f0']},
+  {id:'high-contrast-dark',name:'High-Contrast Dark', meta:'Dark / maximal', swatches:['#ffffff','#ffd84a','#000000']}
+];
+
+const STATUSES = ['complete','under construction','permitting','CD','DD','schematic','concept'];
+const PROJECT_TYPES = ['built','unbuilt','academic','competition','conceptual','research'];
+const LICENSURE_CONTEXTS = ['own-license','firm-license','pre-licensure'];
+const CONTRIBUTIONS = ['project-architect','project-designer','project-manager','design-lead','team-member','consultant','other'];
+const SQFT_TYPES = ['gsf','nsf','total','site'];
+const PHOTO_LICENSES = ['portfolio-only','public-release','unrestricted','varies-by-project'];
+const PHOTO_LICENSES_PROJECT = ['portfolio-only','public-release','unrestricted'];
+const CERTIFICATIONS = ['LEED Silver','LEED Gold','LEED Platinum','WELL','Passive House','Phius','Living Building','Fitwel'];
+
+/* ----------------------- STATE ----------------------- */
+function defaultState(){
+  return {
+    __step: 0,
+    __completed: 0,
+    // step 1
+    style_preview: null,
+    // step 2
+    palette: null,
+    custom_hex_overrides: { primary:'', accent:'' },
+    // step 3
+    name: '',
+    studio_name: '',
+    role_title: '',
+    city: '',
+    state: '',
+    email: '',
+    phone: '',
+    domain: '',
+    linkedin: '',
+    other_links: [],
+    // step 4
+    licensure_status: { licensed:null, year:'', states:[] },
+    // step 5
+    credentials: [emptyCredential()],
+    // step 6
+    firms_timeline: [emptyFirm()],
+    // step 6b
+    memberships: [],
+    // step 7
+    practice_areas: [],
+    practice_other: '',
+    // step 8
+    project_count: 6,
+    // step 9
+    options: {
+      include_map: false,
+      include_contact_form: false,
+      include_recruiter_gating: false,
+      include_cv_download: false,
+      contact_recipient: '',
+      gating_notify_email: '',
+      gating_default_duration_days: 30,
+      cv_summary_line: ''
+    },
+    // step 10
+    pillar_archetype: null,
+    pillar_archetype_secondary: null,
+    // step 11
+    pillar_title: '',
+    pillar_thesis: '',
+    pillar_sections: ['','','','',''],
+    pillar_section_titles: ['','','','',''],
+    // step 12
+    bio_text: '',
+    bio_tagline: '',
+    // step 13
+    positioning_line: '',
+    // step 13b
+    chrome: {
+      hero_subline:'', cta_headline:'', cta_subline:'',
+      contact_headline:'', contact_lede:'', contact_available_for:'',
+      all_projects_subline:'', about_headline:''
+    },
+    // step 13c
+    default_photographer_license: 'portfolio-only',
+    // step 14
+    projects: []
+  };
+}
+
+function emptyCredential(){
+  return { abbreviation:'', issuing_body:'', id:'', obtained:'', expires:'', state:'' };
+}
+function emptyFirm(){
+  return { name:'', role:'', start:'', end:'', current:false };
+}
+function emptyMembership(){
+  return { org:'', role:'', years:'' };
+}
+function emptyOtherLink(){
+  return { label:'', url:'' };
+}
+function emptyProject(){
+  return {
+    title:'', slug:'', typology:'', typology_other:'',
+    year_started:'', year_completed:'', status:'complete',
+    city:'', state:'',
+    project_type:'built', licensure_context:'firm-license',
+    firm_at_time:'', contribution:'project-architect',
+    featured:false,
+    owner:'', architect_of_record:'',
+    photographer:'', photographer_license:'',
+    square_footage:'', square_footage_type:'gsf',
+    units:'', beds:'',
+    certifications:[], cert_other:'',
+    awards_raw:'', publications_raw:'',
+    s01:'', s02:'', s03:[{filename:'hero', alt:''}],
+    s04:'', __open:false
+  };
+}
+function emptyDeliv(){ return { filename:'', alt:'' }; }
+
+let state = loadState();
+if (!state) state = defaultState();
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STATE_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw);
+  } catch(e){ return null; }
+}
+let saveTimer = null;
+function save(silent){
+  try{
+    localStorage.setItem(STATE_KEY, JSON.stringify(state));
+    if (!silent){
+      const el = document.getElementById('saveIndicator');
+      el.textContent = 'Saving…';
+      el.classList.add('flash');
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(()=>{
+        el.textContent = 'Saved';
+        el.classList.remove('flash');
+      }, 500);
+    }
+  } catch(e){
+    console.warn('localStorage save failed', e);
+  }
+}
+function resetState(){
+  localStorage.removeItem(STATE_KEY);
+  state = defaultState();
+  currentStep = 0;
+  render();
+}
+
+/* ----------------------- STEPS ----------------------- */
+let currentStep = state.__step || 0;
+const stage = document.getElementById('stage');
+const backBtn = document.getElementById('backBtn');
+const nextBtn = document.getElementById('nextBtn');
+const skipBtn = document.getElementById('skipBtn');
+const stepCounter = document.getElementById('stepCounter');
+const progressFill = document.getElementById('progressFill');
+
+backBtn.addEventListener('click', ()=>{ if (currentStep > 0) goTo(currentStep - 1); });
+nextBtn.addEventListener('click', ()=>{ tryAdvance(); });
+skipBtn.addEventListener('click', ()=>{
+  // Skip optional steps without running validate()
+  if (currentStep < STEPS.length - 1) goTo(currentStep + 1);
+});
+
+/* Utility: el factory */
+function h(tag, attrs={}, children=[]){
+  const el = document.createElement(tag);
+  for (const k in attrs){
+    if (k === 'class') el.className = attrs[k];
+    else if (k === 'html') el.innerHTML = attrs[k];
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2).toLowerCase(), attrs[k]);
+    else if (k === 'style' && typeof attrs[k] === 'object') Object.assign(el.style, attrs[k]);
+    else if (attrs[k] === true) el.setAttribute(k, '');
+    else if (attrs[k] !== false && attrs[k] != null) el.setAttribute(k, attrs[k]);
+  }
+  if (!Array.isArray(children)) children = [children];
+  children.flat().forEach(c => {
+    if (c == null || c === false) return;
+    if (typeof c === 'string' || typeof c === 'number') el.appendChild(document.createTextNode(c));
+    else el.appendChild(c);
+  });
+  return el;
+}
+
+function field(label, control, helper, opt){
+  const lbl = h('label', { class:'field-label' }, [label]);
+  if (opt) lbl.appendChild(h('span', { class:'opt' }, '(optional)'));
+  return h('div', { class:'field' }, [
+    lbl, control,
+    helper ? h('div', { class:'helper' }, helper) : null
+  ]);
+}
+
+function input(key, opts={}){
+  const val = getByPath(state, key) || '';
+  const el = h('input', {
+    class:'input', type: opts.type || 'text',
+    placeholder: opts.placeholder || '', value: val,
+    onInput: e => { setByPath(state, key, e.target.value); save(); if (opts.onInput) opts.onInput(e); }
+  });
+  return el;
+}
+
+function textarea(key, opts={}){
+  const val = getByPath(state, key) || '';
+  return h('textarea', {
+    class: 'textarea' + (opts.tall ? ' tall':''),
+    placeholder: opts.placeholder || '',
+    rows: opts.rows || 5,
+    onInput: e => { setByPath(state, key, e.target.value); save(); if (opts.onInput) opts.onInput(e); }
+  }, [val]);
+}
+
+function select(key, options, opts={}){
+  const val = getByPath(state, key) || '';
+  const optEls = [];
+  if (opts.allowEmpty){
+    optEls.push(h('option', { value:'', selected: val === '' }, opts.emptyLabel || '—'));
+  }
+  options.forEach(o => {
+    const v = typeof o === 'string' ? o : o.value;
+    const label = typeof o === 'string' ? o : o.label;
+    optEls.push(h('option', { value: v, selected: val === v }, label));
+  });
+  return h('select', {
+    class:'select',
+    onChange: e => { setByPath(state, key, e.target.value); save(); if (opts.onChange) opts.onChange(e); }
+  }, optEls);
+}
+
+function getByPath(obj, path){
+  return path.split('.').reduce((o,k)=> o == null ? undefined : o[k], obj);
+}
+function setByPath(obj, path, val){
+  const parts = path.split('.');
+  let o = obj;
+  for (let i = 0; i < parts.length - 1; i++){
+    if (o[parts[i]] == null) o[parts[i]] = {};
+    o = o[parts[i]];
+  }
+  o[parts[parts.length-1]] = val;
+}
+
+function chipBtn(label, pressed, onClick){
+  return h('button', {
+    class:'chip', type:'button',
+    'aria-pressed': pressed ? 'true' : 'false',
+    onClick
+  }, label);
+}
+
+function toggle(checked, onChange){
+  return h('button', {
+    class:'toggle', type:'button', role:'switch',
+    'aria-checked': checked ? 'true' : 'false',
+    onClick: e => { onChange(!checked); }
+  });
+}
+
+/* ============================================================
+   STEP DEFINITIONS
+   ============================================================ */
+
+const STEPS = [];
+
+// 0: WELCOME
+STEPS.push({
+  id:'welcome',
+  title:'Welcome',
+  hideProgress:true,
+  render(){
+    const hasState = !!localStorage.getItem(STATE_KEY) && (state.name || state.email || state.palette);
+    return [
+      h('div', { class:'welcome-mark-wrap' }, [
+        h('div', { class:'welcome-mark' }, 'P')
+      ]),
+      h('h1', { class:'step-title', style:{textAlign:'center'} }, 'Set up your portfolio site.'),
+      h('p', { class:'step-lede', style:{margin:'18px auto 0', textAlign:'center', maxWidth:'52ch'} }, [
+        '30 to 90 minutes depending on how many projects you include. Your answers save automatically, so you can ',
+        'close this tab and come back to it later.'
+      ]),
+      h('div', { class:'welcome-meta', style:{justifyContent:'center'} }, [
+        h('div', {}, [ h('strong', {}, '30–90 min'), 'Typical completion' ]),
+        h('div', {}, [ h('strong', {}, 'Auto-saved'), 'In this browser' ]),
+        h('div', {}, [ h('strong', {}, 'Private'), 'Nothing leaves your machine' ])
+      ]),
+      hasState ? h('div', { class:'resume-banner', style:{marginTop:'40px'} }, [
+        h('div', { class:'resume-text' }, [
+          h('strong', {}, 'Resume previous session — '),
+          (state.name ? state.name + ' · ' : ''),
+          'step ' + ((state.__step || 0) + 1) + ' of ' + STEPS.length
+        ]),
+        h('button', { class:'btn link', onClick:()=>{ if (confirm('Discard saved answers and start over?')) resetState(); } }, 'Start over')
+      ]) : null
+    ];
+  },
+  nextLabel:'Begin →'
+});
+
+// 1: STYLE PREVIEW
+STEPS.push({
+  id:'style-preview',
+  title:'Site style',
+  render(){
+    return [
+      h('div', { class:'eyebrow' }, 'Step 01 · Style'),
+      h('h1', { class:'step-title' }, 'Pick a starting point.'),
+      h('p', { class:'step-lede' }, 'Eight studio styles, one per archetype. You can refine later — this just sets the default direction.'),
+      h('div', { class:'step-body' }, [
+        h('div', { class:'card-grid card-grid-4' },
+          ARCHETYPES.filter(a => a.id !== 'custom').map(a => {
+            const pressed = state.style_preview === a.id;
+            return h('button', {
+              class:'card arch-card',
+              type:'button',
+              'aria-pressed': pressed ? 'true' : 'false',
+              onClick: ()=>{
+                state.style_preview = a.id;
+                if (!state.pillar_archetype) state.pillar_archetype = a.id;
+                save(); render();
+              }
+            }, [
+              h('div', {
+                class:'arch-preview',
+                style:{ background:`linear-gradient(135deg, oklch(0.40 0.10 ${a.hue}) 0%, oklch(0.20 0.05 ${a.hue}) 100%)` }
+              }, [
+                h('span', { class:'arch-preview-tag' }, a.sample),
+                h('span', { class:'arch-preview-mark' }, a.name.slice(0,1))
+              ]),
+              h('div', { class:'arch-card-body' }, [
+                h('div', { class:'arch-card-name' }, a.name),
+                h('div', { class:'arch-card-desc' }, a.desc)
+              ])
+            ]);
+          })
+        ),
+        h('div', { style:{ textAlign:'center', marginTop:'28px' } }, [
+          h('button', { class:'btn link', onClick:()=>{ state.style_preview = null; save(); tryAdvance(); } }, "Skip — I'll choose later")
+        ])
+      ])
+    ];
+  },
+  optional:true
+});
+
+// 2: PALETTE
+STEPS.push({
+  id:'palette',
+  title:'Color palette',
+  render(){
+    return [
+      h('div', { class:'eyebrow' }, 'Step 02 · Palette'),
+      h('h1', { class:'step-title' }, 'Choose your palette.'),
+      h('p', { class:'step-lede' }, 'Eight curated palettes. You can substitute one or two colors with your own hex codes below.'),
+      h('div', { class:'step-body' }, [
+        h('div', { class:'card-grid card-grid-4' },
+          PALETTES.map(p => {
+            const pressed = state.palette === p.id;
+            return h('button', {
+              class:'card palette-card',
+              type:'button',
+              'aria-pressed': pressed ? 'true' : 'false',
+              onClick: ()=>{ state.palette = p.id; save(); render(); }
+            }, [
+              h('div', { class:'palette-swatches' },
+                p.swatches.map(s => h('div', { style:{ background:s } }))
+              ),
+              h('div', { class:'palette-card-body' }, [
+                h('div', { class:'palette-name' }, p.name),
+                h('div', { class:'palette-meta' }, p.meta)
+              ])
+            ]);
+          })
+        ),
+        h('div', { class:'accordion', style:{ marginTop:'32px' } }, [
+          h('div', {
+            class:'accordion-head',
+            onClick: function(e){
+              const acc = e.currentTarget.parentElement;
+              const body = acc.querySelector('.accordion-body');
+              const open = acc.classList.toggle('open');
+              body.hidden = !open;
+            }
+          }, [
+            'Substitute one or two colors with custom hex codes', h('span', { class:'chev' })
+          ]),
+          h('div', { class:'accordion-body', hidden: true }, [
+            h('div', { class:'row-2' }, [
+              field('Primary hex',
+                h('input', {
+                  class:'input', placeholder:'#1a1a1a',
+                  value: state.custom_hex_overrides.primary || '',
+                  onInput: e => {
+                    state.custom_hex_overrides.primary = e.target.value;
+                    const ok = !e.target.value || /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(e.target.value.trim());
+                    e.target.classList.toggle('has-error', !ok);
+                    save();
+                  }
+                }), '3- or 6-digit hex, with #. Leave blank to use palette default.', true),
+              field('Accent hex',
+                h('input', {
+                  class:'input', placeholder:'#c9a35c',
+                  value: state.custom_hex_overrides.accent || '',
+                  onInput: e => {
+                    state.custom_hex_overrides.accent = e.target.value;
+                    const ok = !e.target.value || /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(e.target.value.trim());
+                    e.target.classList.toggle('has-error', !ok);
+                    save();
+                  }
+                }), '3- or 6-digit hex, with #. Leave blank to use palette default.', true)
+            ])
+          ])
+        ])
+      ])
+    ];
+  },
+  validate(){
+    if (!state.palette) return 'Pick a palette to continue.';
+    return null;
+  }
+});
+
+// 3: ABOUT YOU
+STEPS.push({
+  id:'about',
+  title:'About you',
+  render(){
+    return [
+      h('div', { class:'eyebrow' }, 'Step 03 · You'),
+      h('h1', { class:'step-title' }, 'Your name on the site.'),
+      h('p', { class:'step-lede' }, 'Used in the wordmark, footer, About page, and contact details. Required fields are starred only where validation needs them.'),
+      h('div', { class:'step-body' }, [
+        h('div', { class:'row-2' }, [
+          field('Full name', input('name', { placeholder:'Jane Smith' })),
+          field('Studio / practice name', input('studio_name', { placeholder:'Jane Smith Studio (if different)' }), 'Used as the wordmark instead of your personal name, if provided.', true)
+        ]),
+        field('Role title', input('role_title', { placeholder:'Architect, Principal Architect, Sole Practitioner…' }), 'Appears under the wordmark in some layouts and on About-page subheads. Defaults to "Architect" if left blank.', true),
+        h('div', { class:'row-2' }, [
+          field('City', input('city', { placeholder:'Oakland' })),
+          field('State / region', input('state', { placeholder:'CA' }))
+        ]),
+        h('div', { class:'row-2' }, [
+          field('Email', input('email', { type:'email', placeholder:'jane@studio.com' })),
+          field('Phone', input('phone', { placeholder:'+1 510 555 0142' }), null, true)
+        ]),
+        field('Domain', input('domain', { placeholder:'janesmith.design' }), "You don't need to own this yet."),
+        field('LinkedIn', input('linkedin', { placeholder:'https://linkedin.com/in/yourhandle' }), null, true),
+
+        h('div', { class:'field' }, [
+          h('label', { class:'field-label' }, [
+            'Other professional profiles',
+            h('span', { class:'opt' }, '(optional)')
+          ]),
+          h('div', { class:'helper', style:{marginBottom:'12px'} }, 'AIA directory, NCARB record, Instagram practice account, academic page.'),
+          h('div', { class:'repeater' },
+            state.other_links.map((link, idx) =>
+              h('div', { class:'repeater-row' }, [
+                h('button', {
+                  class:'remove-btn', type:'button', title:'Remove',
+                  onClick: ()=>{ state.other_links.splice(idx,1); save(); render(); }
+                }, '×'),
+                h('div', { class:'row-2' }, [
+                  field('Label', h('input', {
+                    class:'input', placeholder:'AIA Directory', value: link.label,
+                    onInput: e => { link.label = e.target.value; save(); }
+                  })),
+                  field('URL', h('input', {
+                    class:'input', placeholder:'https://…', value: link.url,
+                    onInput: e => { link.url = e.target.value; save(); }
+                  }))
+                ])
+              ])
+            )
+          ),
+          h('button', {
+            class:'add-btn', type:'button',
+            onClick: ()=>{ state.other_links.push(emptyOtherLink()); save(); render(); }
+          }, '+ Add another link')
+        ]),
+
+        h('hr', { class:'rule' }),
+        h('div', { class:'helper info' }, "You'll save your portrait photo into images/portrait.jpg after the wizard — no file needed now. A square crop, ~800×800px, works best.")
+      ])
+    ];
+  },
+  validate(){
+    if (!state.name.trim()) return 'Add your name.';
+    if (!state.city.trim() || !state.state.trim()) return 'Add your city and state.';
+    if (!state.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.email)) return 'Add a valid email.';
+    if (!state.domain.trim()) return "Add a domain (you don't need to own it yet).";
+    return null;
+  }
+});
+
+// 4: LICENSURE
+STEPS.push({
+  id:'licensure',
+  title:'Licensure',
+  render(){
+    const choices = [
+      { id:'licensed', label:'Licensed architect', sub:'I hold a current registration.' },
+      { id:'pre', label:'Pre-licensure / in process', sub:'Working toward licensure now.' },
+      { id:'inactive', label:'Retired / inactive', sub:'Previously licensed, not currently.' }
+    ];
+    const sel = state.licensure_status.licensed === true ? 'licensed'
+              : state.licensure_status.licensed === false ? 'pre'
+              : state.licensure_status.licensed === 'inactive' ? 'inactive' : null;
+    return [
+      h('div', { class:'eyebrow' }, 'Step 04 · Licensure'),
+      h('h1', { class:'step-title' }, 'Your licensure status.'),
+      h('p', { class:'step-lede' }, 'This shapes how project pages can describe your work — pre-licensure projects use different language.'),
+      h('div', { class:'step-body' }, [
+        h('div', { class:'radio-stack' },
+          choices.map(c => {
+            const pressed = sel === c.id;
+            return h('button', {
+              class:'radio-card', type:'button',
+              'aria-pressed': pressed ? 'true' : 'false',
+              onClick: ()=>{
+                state.licensure_status.licensed = c.id === 'licensed' ? true : c.id === 'pre' ? false : 'inactive';
+                save(); render();
+              }
+            }, [
+              h('div', { class:'radio-dot' }),
+              h('div', {}, [
+                h('div', { class:'radio-label' }, c.label),
+                h('div', { class:'radio-sub' }, c.sub),
+                pressed && c.id === 'licensed' ? h('div', { class:'radio-reveal', onClick:e=>e.stopPropagation() }, [
+                  field('States licensed in', renderStateChips(), '2-letter codes, comma to add.'),
+                  field('Year first licensed', h('input', {
+                    class:'input', type:'number', min:'1900', max:'2100',
+                    placeholder:'2014', value: state.licensure_status.year || '',
+                    onInput: e => { state.licensure_status.year = e.target.value; save(); }
+                  }))
+                ]) : null
+              ])
+            ]);
+          })
+        )
+      ])
+    ];
+  },
+  validate(){
+    if (state.licensure_status.licensed === null) return 'Pick one.';
+    return null;
+  }
+});
+
+function renderStateChips(){
+  const wrap = h('div', {});
+  function refresh(){
+    wrap.innerHTML = '';
+    state.licensure_status.states.forEach((st, i) => {
+      wrap.appendChild(h('span', {
+        class:'chip', 'aria-pressed':'true',
+        style:{ display:'inline-flex', alignItems:'center', gap:'8px', marginRight:'6px', marginBottom:'6px' },
+        onClick: ()=>{ state.licensure_status.states.splice(i,1); save(); refresh(); }
+      }, [ st, h('span', { style:{opacity:'.6'} }, '×') ]));
+    });
+    const inputEl = h('input', {
+      class:'chip-input', placeholder:'CA',
+      onKeyDown: e => {
+        if (e.key === 'Enter' || e.key === ',' || e.key === ' '){
+          e.preventDefault();
+          const v = e.target.value.trim().toUpperCase();
+          if (v && !state.licensure_status.states.includes(v)){
+            state.licensure_status.states.push(v.slice(0,2));
+            e.target.value = '';
+            save(); refresh();
+            setTimeout(()=> wrap.querySelector('.chip-input')?.focus(), 0);
+          }
+        }
+      },
+      onBlur: e => {
+        const v = e.target.value.trim().toUpperCase();
+        if (v && !state.licensure_status.states.includes(v)){
+          state.licensure_status.states.push(v.slice(0,2));
+          save(); refresh();
+        }
+      }
+    });
+    wrap.appendChild(inputEl);
+  }
+  refresh();
+  return wrap;
+}
+
+// 5: CREDENTIALS
+STEPS.push({
+  id:'credentials',
+  title:'Credentials',
+  render(){
+    return [
+      h('div', { class:'eyebrow' }, 'Step 05 · Credentials'),
+      h('h1', { class:'step-title' }, 'Your credentials.'),
+      h('p', { class:'step-lede' }, 'Registrations, degrees, certifications. One row per credential. At least one is required.'),
+      h('div', { class:'step-body' }, [
+        h('div', { class:'repeater' },
+          state.credentials.map((c, idx) =>
+            h('div', { class:'repeater-row' }, [
+              state.credentials.length > 1 ? h('button', {
+                class:'remove-btn', type:'button',
+                onClick: ()=>{ state.credentials.splice(idx,1); save(); render(); }
+              }, '×') : null,
+              h('div', { class:'row-2' }, [
+                field('Abbreviation', h('input', {
+                  class:'input', placeholder:'RA · AIA · LEED AP BD+C · M.Arch',
+                  value: c.abbreviation,
+                  onInput: e => { c.abbreviation = e.target.value; save(); }
+                })),
+                field('Issuing body', h('input', {
+                  class:'input', placeholder:'California Architects Board',
+                  value: c.issuing_body,
+                  onInput: e => { c.issuing_body = e.target.value; save(); }
+                }))
+              ]),
+              h('div', { class:'row-3' }, [
+                field('ID / number',
+                  h('input', {
+                    class:'input', placeholder:'C-12345', value: c.id,
+                    onInput: e => { c.id = e.target.value; save(); }
+                  }), null, true),
+                field('Year obtained',
+                  h('input', {
+                    class:'input', type:'number', min:'1900', max:'2100',
+                    placeholder:'2014', value: c.obtained,
+                    onInput: e => { c.obtained = e.target.value; save(); }
+                  })),
+                field('Expires',
+                  h('input', {
+                    class:'input', type:'number', min:'1900', max:'2100',
+                    placeholder:'2028', value: c.expires,
+                    onInput: e => { c.expires = e.target.value; save(); }
+                  }), null, true)
+              ]),
+              field('State (for RA credentials)', h('input', {
+                class:'input', placeholder:'CA', maxlength:'2',
+                style:{textTransform:'uppercase'},
+                value: c.state,
+                onInput: e => { c.state = e.target.value.toUpperCase(); save(); }
+              }), null, true)
+            ])
+          )
+        ),
+        h('button', {
+          class:'add-btn', type:'button',
+          onClick: ()=>{ state.credentials.push(emptyCredential()); save(); render(); }
+        }, '+ Add credential')
+      ])
+    ];
+  },
+  validate(){
+    const first = state.credentials[0];
+    if (!first.abbreviation.trim() || !first.issuing_body.trim() || !first.obtained.trim()){
+      return 'Fill in the first credential — abbreviation, issuing body, and year obtained.';
+    }
+    return null;
+  }
+});
+
+// 6: FIRMS
+STEPS.push({
+  id:'firms',
+  title:'Firms timeline',
+  render(){
+    return [
+      h('div', { class:'eyebrow' }, 'Step 06 · Firms'),
+      h('h1', { class:'step-title' }, 'Your work history.'),
+      h('p', { class:'step-lede' }, 'Most recent first. Feeds your About page work history and the "at firm" column on project pages.'),
+      h('div', { class:'step-body' }, [
+        h('div', { class:'repeater' },
+          state.firms_timeline.map((f, idx) =>
+            h('div', { class:'repeater-row' }, [
+              state.firms_timeline.length > 1 ? h('button', {
+                class:'remove-btn', type:'button',
+                onClick: ()=>{ state.firms_timeline.splice(idx,1); save(); render(); }
+              }, '×') : null,
+              h('div', { class:'row-2' }, [
+                field('Firm name', h('input', {
+                  class:'input', placeholder:'Greenline Civic Architects',
+                  value: f.name, onInput: e => { f.name = e.target.value; save(); }
+                })),
+                field('Role / title', h('input', {
+                  class:'input', placeholder:'Project Architect',
+                  value: f.role, onInput: e => { f.role = e.target.value; save(); }
+                }))
+              ]),
+              h('div', { class:'row-3' }, [
+                field('Start year', h('input', {
+                  class:'input', type:'number', min:'1950', max:'2100',
+                  placeholder:'2018', value: f.start,
+                  onInput: e => { f.start = e.target.value; save(); }
+                })),
+                field('End year',
+                  h('input', {
+                    class:'input', type:'number', min:'1950', max:'2100',
+                    placeholder:'2024', value: f.end, disabled: f.current,
+                    onInput: e => { f.end = e.target.value; save(); }
+                  })),
+                h('div', { class:'field' }, [
+                  h('label', { class:'field-label' }, 'Currently here'),
+                  h('div', { style:{ paddingTop:'4px' } },
+                    toggle(f.current, (v)=>{ f.current = v; if (v) f.end = ''; save(); render(); })
+                  )
+                ])
+              ])
+            ])
+          )
+        ),
+        h('button', {
+          class:'add-btn', type:'button',
+          onClick: ()=>{ state.firms_timeline.unshift(emptyFirm()); save(); render(); }
+        }, '+ Add firm')
+      ])
+    ];
+  },
+  validate(){
+    const f = state.firms_timeline[0];
+    if (!f.name.trim() || !f.role.trim() || !f.start.trim()){
+      return 'Fill in the most recent firm — name, role, start year.';
+    }
+    return null;
+  }
+});
+
+// 6b: MEMBERSHIPS
+STEPS.push({
+  id:'memberships',
+  title:'Memberships',
+  optional:true,
+  render(){
+    return [
+      h('div', { class:'eyebrow' }, 'Step 07 · Memberships'),
+      h('h1', { class:'step-title' }, 'Professional memberships.'),
+      h('p', { class:'step-lede' }, 'AIA, NOMA, USGBC, NCARB, Phius Alliance, local chapters. Leave empty if none — we just won\'t render the section.'),
+      h('div', { class:'step-body' }, [
+        h('div', { class:'repeater' },
+          state.memberships.map((m, idx) =>
+            h('div', { class:'repeater-row' }, [
+              h('button', {
+                class:'remove-btn', type:'button',
+                onClick: ()=>{ state.memberships.splice(idx,1); save(); render(); }
+              }, '×'),
+              h('div', { class:'row-3' }, [
+                field('Organization', h('input', {
+                  class:'input', placeholder:'AIA East Bay', value: m.org,
+                  onInput: e => { m.org = e.target.value; save(); }
+                })),
+                field('Role', h('input', {
+                  class:'input', placeholder:'Board Member', value: m.role,
+                  onInput: e => { m.role = e.target.value; save(); }
+                })),
+                field('Years', h('input', {
+                  class:'input', placeholder:'2022–present', value: m.years,
+                  onInput: e => { m.years = e.target.value; save(); }
+                }))
+              ])
+            ])
+          )
+        ),
+        h('button', {
+          class:'add-btn', type:'button',
+          onClick: ()=>{ state.memberships.push(emptyMembership()); save(); render(); }
+        }, '+ Add membership')
+      ])
+    ];
+  }
+});
+
+// 7: PRACTICE AREAS
+STEPS.push({
+  id:'practice',
+  title:'Practice areas',
+  render(){
+    return [
+      h('div', { class:'eyebrow' }, 'Step 08 · Practice areas'),
+      h('h1', { class:'step-title' }, 'What do you build?'),
+      h('p', { class:'step-lede' }, 'Pick 2 to 6. These become filter chips on your projects page, signal lines on your About page, and SEO hints.'),
+      h('div', { class:'step-body' }, [
+        h('div', { class:'chip-grid' },
+          PRACTICE_AREAS.map(p => {
+            const pressed = state.practice_areas.includes(p);
+            return chipBtn(p.replace(/-/g,' '), pressed, ()=>{
+              if (pressed) state.practice_areas = state.practice_areas.filter(x => x !== p);
+              else state.practice_areas.push(p);
+              save(); render();
+            });
+          })
+        ),
+        h('div', { class:'field', style:{ marginTop:'28px' } }, [
+          h('label', { class:'field-label' }, ['Other (comma-separated)', h('span', { class:'opt' }, '(optional)')]),
+          h('input', {
+            class:'input', placeholder:'urban design, masterplanning',
+            value: state.practice_other,
+            onInput: e => { state.practice_other = e.target.value; save(); }
+          })
+        ])
+      ])
+    ];
+  },
+  validate(){
+    const total = state.practice_areas.length + (state.practice_other.trim() ? state.practice_other.split(',').filter(s => s.trim()).length : 0);
+    if (total < 2) return 'Pick at least two.';
+    if (total > 8) return 'Pick six or fewer — these become filter chips and shouldn\'t crowd.';
+    return null;
+  }
+});
+
+// 8: PROJECT VOLUME
+STEPS.push({
+  id:'volume',
+  title:'Project volume',
+  render(){
+    const n = state.project_count;
+    let tier, tierDesc;
+    if (n <= 6){ tier = 'Starting'; tierDesc = 'Hero + single grid. The landing IS the projects page. Per-project prose can run long (400+ words on §01).'; }
+    else if (n <= 15){ tier = 'Mid'; tierDesc = 'Hero + featured carousel + "view all" page. Standard prose budget per project.'; }
+    else if (n <= 30){ tier = 'Established'; tierDesc = 'Hero + featured + selected work strip. Concise per-project prose (§01 ~200 words).'; }
+    else { tier = 'Deep'; tierDesc = 'Multiple curated strips + archive page. Concise per-project prose.'; }
+
+    return [
+      h('div', { class:'eyebrow' }, 'Step 09 · Volume'),
+      h('h1', { class:'step-title' }, 'How many projects to show?'),
+      h('p', { class:'step-lede' }, 'Not how many you have — how many you want on the site. This sets your layout tier. You can add more later.'),
+      h('div', { class:'step-body' }, [
+        h('div', { class:'stepper' }, [
+          h('button', { type:'button', onClick: ()=>{ if (state.project_count > 1){ state.project_count--; save(); render(); } } }, '−'),
+          h('div', { class:'stepper-value' }, String(state.project_count)),
+          h('button', { type:'button', onClick: ()=>{ state.project_count++; save(); render(); } }, '+')
+        ]),
+        h('div', { class:'tier-feedback' }, [
+          h('strong', {}, tier + ' tier · '),
+          tierDesc
+        ])
+      ])
+    ];
+  }
+});
+
+// 9: OPTIONAL FEATURES
+STEPS.push({
+  id:'features',
+  title:'Optional features',
+  render(){
+    const o = state.options;
+    const rows = [
+      {
+        key:'include_map',
+        title:'Map of project locations',
+        sub:'Recommended if you have 8+ projects across multiple cities.'
+      },
+      {
+        key:'include_contact_form',
+        title:'Contact form',
+        sub:'Lets visitors send a structured message without revealing your inbox.'
+      },
+      {
+        key:'include_recruiter_gating',
+        title:'Recruiter gating layer',
+        sub:'Requires DreamHost or another PHP-capable host. Sends access requests to your inbox.'
+      },
+      {
+        key:'include_cv_download',
+        title:'Downloadable CV PDF',
+        sub:'Auto-generated from your credentials, firms, and projects.'
+      }
+    ];
+    return [
+      h('div', { class:'eyebrow' }, 'Step 10 · Features'),
+      h('h1', { class:'step-title' }, 'Optional features.'),
+      h('p', { class:'step-lede' }, 'Toggle what you want. Each can be removed or added later by re-running the relevant skill.'),
+      h('div', { class:'step-body' },
+        rows.map(r => {
+          const checked = o[r.key];
+          return h('div', { class:'toggle-row' }, [
+            h('div', { class:'toggle-label-block' }, [
+              h('h3', {}, r.title),
+              h('p', {}, r.sub),
+              checked && r.key === 'include_contact_form' ? h('div', { class:'toggle-conditional' }, [
+                field('Where should form submissions go?',
+                  h('input', { class:'input',
+                    placeholder: state.email || 'hello@studio.com',
+                    value: o.contact_recipient,
+                    onInput: e => { o.contact_recipient = e.target.value; save(); }
+                  }),
+                  "Defaults to your email if left blank.")
+              ]) : null,
+              checked && r.key === 'include_recruiter_gating' ? h('div', { class:'toggle-conditional' }, [
+                field('Notification email',
+                  h('input', { class:'input',
+                    placeholder: state.email,
+                    value: o.gating_notify_email,
+                    onInput: e => { o.gating_notify_email = e.target.value; save(); }
+                  }),
+                  'Receives access requests.'),
+                field('Default access duration',
+                  select('options.gating_default_duration_days', [
+                    { value:'7', label:'7 days' },
+                    { value:'30', label:'30 days' },
+                    { value:'90', label:'90 days' },
+                    { value:'', label:'Unlimited' }
+                  ]))
+              ]) : null,
+              checked && r.key === 'include_cv_download' ? h('div', { class:'toggle-conditional' }, [
+                field('Career objective / summary line',
+                  h('input', { class:'input',
+                    placeholder: 'Defaults to your positioning line',
+                    value: o.cv_summary_line,
+                    onInput: e => { o.cv_summary_line = e.target.value; save(); }
+                  }), null, true)
+              ]) : null
+            ]),
+            toggle(checked, (v)=>{ o[r.key] = v; save(); render(); })
+          ]);
+        })
+      )
+    ];
+  }
+});
+
+// 10: PILLAR ARCHETYPE
+STEPS.push({
+  id:'pillar-arch',
+  title:'Third pillar',
+  render(){
+    return [
+      h('div', { class:'eyebrow' }, 'Step 11 · Third pillar'),
+      h('h1', { class:'step-title' }, 'Your differentiator.'),
+      h('p', { class:'step-lede' }, 'The "third pillar" page is where your practice differentiates — beyond drawings and projects. Pick the archetype that fits, or "Custom" if none do.'),
+      h('div', { class:'step-body' }, [
+        h('div', { class:'card-grid card-grid-3' },
+          ARCHETYPES.map(a => {
+            const pressed = state.pillar_archetype === a.id;
+            return h('button', {
+              class:'card', type:'button',
+              'aria-pressed': pressed ? 'true' : 'false',
+              onClick: ()=>{ state.pillar_archetype = a.id; save(); render(); }
+            }, [
+              h('div', { class:'card-title' }, a.longName),
+              h('div', { class:'card-desc' }, a.desc),
+              h('div', { class:'card-sample' }, '§01 ' + a.sample)
+            ]);
+          })
+        ),
+        state.pillar_archetype ? h('div', { style:{marginTop:'40px'} }, [
+          h('h2', { class:'section-title' }, 'Add a secondary pillar?'),
+          h('p', { class:'section-sub' }, 'Optional. Max one additional.'),
+          h('div', { class:'chip-grid' }, [
+            chipBtn('— none —', !state.pillar_archetype_secondary, ()=>{
+              state.pillar_archetype_secondary = null; save(); render();
+            }),
+            ...ARCHETYPES.filter(a => a.id !== state.pillar_archetype).map(a =>
+              chipBtn(a.name, state.pillar_archetype_secondary === a.id, ()=>{
+                state.pillar_archetype_secondary = a.id; save(); render();
+              })
+            )
+          ])
+        ]) : null
+      ])
+    ];
+  },
+  validate(){
+    if (!state.pillar_archetype) return 'Pick an archetype.';
+    return null;
+  }
+});
+
+// 11: PILLAR CONTENT
+STEPS.push({
+  id:'pillar-content',
+  title:'Pillar content',
+  render(){
+    const a = ARCHETYPES.find(x => x.id === state.pillar_archetype) || ARCHETYPES[0];
+    // Initialize section titles
+    if (!state.pillar_title) state.pillar_title = a.pillarTitle;
+    state.pillar_section_titles.forEach((t,i) => {
+      if (!t) state.pillar_section_titles[i] = a.sections[i] || '';
+    });
+    const editable = a.id === 'custom';
+    return [
+      h('div', { class:'eyebrow' }, 'Step 12 · ' + a.name),
+      h('h1', { class:'step-title' }, 'Write your ' + a.pillarTitle.toLowerCase() + ' page.'),
+      h('p', { class:'step-lede' }, 'A title, a one-sentence thesis, and five sections. Markdown is supported in the section bodies — paragraphs, lists, bold.'),
+      h('div', { class:'step-body' }, [
+        field('Pillar page title', input('pillar_title', { placeholder: a.pillarTitle })),
+        field('One-sentence thesis',
+          input('pillar_thesis', { placeholder:'A short, specific sentence that goes under the page title.' }),
+          'Appears immediately under the title. Aim for under 22 words.'),
+
+        a.sections.map((heading, i) => h('div', {}, [
+          h('h2', { class:'section-title' }, [
+            '§' + String(i+1).padStart(2,'0') + ' ',
+            editable
+              ? h('input', {
+                  class:'input', style:{ display:'inline-block', maxWidth:'420px', fontFamily:'var(--serif)', fontSize:'22px', padding:'0', borderBottom:'1px dotted var(--rule-strong)' },
+                  value: state.pillar_section_titles[i] || '',
+                  placeholder: heading,
+                  onInput: e => { state.pillar_section_titles[i] = e.target.value; save(); }
+                })
+              : (state.pillar_section_titles[i] || heading),
+            h('span', { class:'md-hint', title:'Markdown supported: **bold**, lists with - or 1., paragraphs separated by blank lines.' }, 'markdown ok')
+          ]),
+          h('p', { class:'section-sub' }, a.prompts[i] || ''),
+          h('textarea', {
+            class:'textarea tall',
+            rows:'8',
+            placeholder:'2–4 paragraphs.',
+            onInput: e => { state.pillar_sections[i] = e.target.value; save(); }
+          }, state.pillar_sections[i] || '')
+        ]))
+      ])
+    ];
+  },
+  validate(){
+    if (!state.pillar_title.trim()) return 'Add a title for your pillar page.';
+    if (!state.pillar_thesis.trim()) return 'Add a one-sentence thesis.';
+    if (state.pillar_sections.filter(s => s.trim()).length < 3) return 'Write at least three of the five sections.';
+    return null;
+  }
+});
+
+// 12: BIO
+STEPS.push({
+  id:'bio',
+  title:'Bio',
+  render(){
+    return [
+      h('div', { class:'eyebrow' }, 'Step 13 · Bio'),
+      h('h1', { class:'step-title' }, 'Your About-page bio.'),
+      h('p', { class:'step-lede' }, '3 to 6 paragraphs, separated by blank lines. No headings, no bullet lists — just prose.'),
+      h('div', { class:'step-body' }, [
+        field('Bold lead-in tagline', input('bio_tagline', {
+          placeholder: state.positioning_line || 'Civic and community-rooted architecture, designed in conversation with the people who use it.'
+        }), 'Appears bold at the top of your bio. Defaults to your positioning line.', true),
+        h('label', { class:'field-label' }, [
+          'Bio prose', h('span', { class:'md-hint', title:'Separate paragraphs with a blank line.' }, 'blank line = new paragraph')
+        ]),
+        h('textarea', {
+          class:'textarea tall', rows:'14',
+          placeholder:'Paragraph 1 — Who you are now\n\nParagraph 2 — Education and early formation\n\nParagraph 3 — Firm history and how you came to your current focus\n\nParagraph 4 — Current practice, including pro-bono or service commitments\n\nParagraph 5 (optional) — Note about early or academic work in your portfolio',
+          onInput: e => { state.bio_text = e.target.value; save(); }
+        }, state.bio_text || ''),
+        h('div', { class:'helper' }, 'Suggested arc: who you are now → education → firm history → current focus → optional note about early work.')
+      ])
+    ];
+  },
+  validate(){
+    const paragraphs = state.bio_text.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+    if (paragraphs.length < 3) return 'Aim for at least three paragraphs (separated by blank lines).';
+    return null;
+  }
+});
+
+// 13: POSITIONING
+STEPS.push({
+  id:'positioning',
+  title:'Positioning line',
+  render(){
+    const wc = state.positioning_line.trim().split(/\s+/).filter(Boolean).length;
+    return [
+      h('div', { class:'eyebrow' }, 'Step 14 · Positioning'),
+      h('h1', { class:'step-title' }, 'One sentence that holds it all.'),
+      h('p', { class:'step-lede' }, 'This sentence lives on your home-page hero and at the top of your About page. Make it specific. Under 25 words.'),
+      h('div', { class:'step-body' }, [
+        h('textarea', {
+          class:'textarea', rows:'3',
+          style:{ fontFamily:'var(--serif)', fontSize:'22px', lineHeight:'1.4' },
+          placeholder:'e.g. Civic and community-rooted architecture, designed in conversation with the people who use it.',
+          onInput: e => {
+            state.positioning_line = e.target.value;
+            const newWc = e.target.value.trim().split(/\s+/).filter(Boolean).length;
+            e.target.nextElementSibling.textContent = newWc + ' / 25 words';
+            e.target.nextElementSibling.style.color = newWc > 25 ? 'var(--warn)' : 'var(--ink-3)';
+            save();
+          }
+        }, state.positioning_line),
+        h('div', { class:'helper', style:{ textAlign:'right', color: wc > 25 ? 'var(--warn)' : 'var(--ink-3)' } }, wc + ' / 25 words')
+      ])
+    ];
+  },
+  validate(){
+    if (!state.positioning_line.trim()) return 'Write your positioning line.';
+    const wc = state.positioning_line.trim().split(/\s+/).filter(Boolean).length;
+    if (wc > 25) return 'Trim to 25 words or fewer.';
+    return null;
+  }
+});
+
+// 13b: CHROME STRINGS (collapsed)
+STEPS.push({
+  id:'chrome',
+  title:'Chrome strings',
+  optional:true,
+  render(){
+    const c = state.chrome;
+    return [
+      h('div', { class:'eyebrow' }, 'Step 15 · Chrome'),
+      h('h1', { class:'step-title' }, 'Page heading defaults.'),
+      h('p', { class:'step-lede' }, 'Every field below has a sensible default. Skip this entire step unless you want to override a specific line.'),
+      h('div', { class:'step-body' }, [
+        h('div', { class:'accordion' }, [
+          h('div', {
+            class:'accordion-head',
+            onClick: e => {
+              const acc = e.currentTarget.parentElement;
+              const body = acc.querySelector('.accordion-body');
+              const open = acc.classList.toggle('open');
+              body.hidden = !open;
+            }
+          }, ['Customize page headings (optional)', h('span', { class:'chev' })]),
+          h('div', { class:'accordion-body', hidden: true }, [
+            field('Hero subline',
+              h('input', { class:'input', placeholder:'defaults to your positioning line', value: c.hero_subline,
+                onInput: e => { c.hero_subline = e.target.value; save(); }}), null, true),
+            field('Call-to-action headline',
+              h('input', { class:'input', placeholder:'Open to professional conversations.', value: c.cta_headline,
+                onInput: e => { c.cta_headline = e.target.value; save(); }}), null, true),
+            field('Call-to-action subline',
+              h('input', { class:'input', placeholder:'(blank by default)', value: c.cta_subline,
+                onInput: e => { c.cta_subline = e.target.value; save(); }}), null, true),
+            field('Contact page headline',
+              h('input', { class:'input', placeholder:'Open to professional conversations.', value: c.contact_headline,
+                onInput: e => { c.contact_headline = e.target.value; save(); }}), null, true),
+            field('Contact page lede',
+              h('input', { class:'input', placeholder:'defaults to your positioning line', value: c.contact_lede,
+                onInput: e => { c.contact_lede = e.target.value; save(); }}), null, true),
+            field('"Available for" line',
+              h('input', { class:'input', placeholder: state.role_title || 'Architect', value: c.contact_available_for,
+                onInput: e => { c.contact_available_for = e.target.value; save(); }}), null, true),
+            field('All-projects page subline',
+              h('input', { class:'input', placeholder:'A complete index of project experience.', value: c.all_projects_subline,
+                onInput: e => { c.all_projects_subline = e.target.value; save(); }}), null, true),
+            field('About page headline',
+              h('input', { class:'input', placeholder:'defaults to your positioning line', value: c.about_headline,
+                onInput: e => { c.about_headline = e.target.value; save(); }}), null, true)
+          ])
+        ])
+      ])
+    ];
+  }
+});
+
+// 13c: PHOTOGRAPHER LICENSE
+STEPS.push({
+  id:'photo-license',
+  title:'Photographer license',
+  render(){
+    return [
+      h('div', { class:'eyebrow' }, 'Step 16 · Photography'),
+      h('h1', { class:'step-title' }, 'Default photographer license.'),
+      h('p', { class:'step-lede' }, 'How project photography can be used. Pre-fills each project; per-project overrides are available.'),
+      h('div', { class:'step-body' }, [
+        h('div', { class:'radio-stack' }, PHOTO_LICENSES.map(lic => {
+          const pressed = state.default_photographer_license === lic;
+          const subs = {
+            'portfolio-only':'Photos may appear on this portfolio only. (Most common default.)',
+            'public-release':'Photos cleared for any non-commercial reuse with credit.',
+            'unrestricted':'Photos cleared for any reuse with credit.',
+            'varies-by-project':"Set explicitly on each project. We'll require the field below."
+          };
+          return h('button', {
+            class:'radio-card', type:'button',
+            'aria-pressed': pressed ? 'true' : 'false',
+            onClick: ()=>{ state.default_photographer_license = lic; save(); render(); }
+          }, [
+            h('div', { class:'radio-dot' }),
+            h('div', {}, [
+              h('div', { class:'radio-label' }, lic),
+              h('div', { class:'radio-sub' }, subs[lic])
+            ])
+          ]);
+        }))
+      ])
+    ];
+  }
+});
+
+// 13d: ABOUT YOUR PHOTOS (orientation — no inputs)
+STEPS.push({
+  id:'photos-intro',
+  title:'About your photos',
+  render(){
+    const callout = {
+      background:'var(--bg-sunken)', borderLeft:'2px solid var(--ink-3)',
+      padding:'16px 20px', margin:'4px 0 22px', fontSize:'14px',
+      lineHeight:'1.6', color:'var(--ink-2)', maxWidth:'62ch'
+    };
+    const codeS = { background:'var(--bg-sunken)', padding:'2px 6px', fontSize:'13px', fontFamily:'var(--mono, ui-monospace, monospace)' };
+    const liS = { padding:'8px 0', borderBottom:'1px solid var(--rule)', fontSize:'14px', lineHeight:'1.6', color:'var(--ink-2)' };
+    return [
+      h('div', { class:'eyebrow' }, 'Step 17 · Photos'),
+      h('h1', { class:'step-title' }, 'About your photos.'),
+      h('p', { class:'step-lede' }, "Read this once before you start filling in projects — it'll save confusion later."),
+      h('div', { class:'step-body' }, [
+        h('div', { style: callout }, [
+          'The wizard collects ',
+          h('strong', {}, 'filenames and descriptions'),
+          ", not the photo files themselves. After you finish, you'll save your actual JPGs and PNGs into a structured ",
+          h('code', { style: codeS }, 'images/'),
+          " folder alongside the answer files. Don't worry about that now — just type filename slugs and short alt-text descriptions for each image you plan to include."
+        ]),
+        h('h3', { style:{fontFamily:'var(--serif)', fontWeight:'400', fontSize:'17px', margin:'24px 0 6px'} }, "Naming conventions you'll use"),
+        h('ul', { style:{listStyle:'none', padding:'0', margin:'0 0 18px'} }, [
+          h('li', { style: liS }, [
+            h('code', { style: codeS }, 'hero'),
+            ' — every project’s first/main image. The wizard adds ',
+            h('code', { style: codeS }, '.jpg'),
+            ' automatically.'
+          ]),
+          h('li', { style: liS }, [
+            h('code', { style: codeS }, '01-floor-plan'), ', ',
+            h('code', { style: codeS }, '02-section'), ', ',
+            h('code', { style: codeS }, '03-interior-day'),
+            ' — descriptive slugs for gallery images. Number-prefix preserves order.'
+          ]),
+          h('li', { style: Object.assign({}, liS, {borderBottom:'none'}) }, [
+            h('code', { style: codeS }, 'portrait'),
+            ' — your headshot, lives at ',
+            h('code', { style: codeS }, 'images/portrait.jpg'),
+            '.'
+          ])
+        ]),
+        h('p', { style:{fontSize:'13px', color:'var(--ink-3)', maxWidth:'62ch', lineHeight:'1.6'} },
+          'Filenames you type here must match the files you save later. The site builder pairs them by name.')
+      ])
+    ];
+  }
+});
+
+// 14: PROJECTS
+STEPS.push({
+  id:'projects',
+  title:'Projects',
+  wide:true,
+  render(){
+    // Ensure we have N project blocks
+    while (state.projects.length < state.project_count) state.projects.push(emptyProject());
+    state.projects.forEach((p, i) => {
+      if (p.__open === undefined) p.__open = (i === 0);
+      // featured defaults
+      if (state.project_count <= 6) p.featured = p.featured !== undefined ? p.featured : true;
+      else if (state.project_count <= 15) p.featured = i < 3;
+      else p.featured = i < 5;
+    });
+
+    return [
+      h('div', { class:'eyebrow' }, 'Step 18 · Projects'),
+      h('h1', { class:'step-title' }, 'Your projects.'),
+      h('p', { class:'step-lede' }, state.projects.length + ' project blocks. Each one is collapsible. You can add more than you planned — the volume tier will recompute.'),
+      h('div', { class:'step-body' },
+        state.projects.map((p, i) => renderProjectCard(p, i))
+      ),
+      h('button', {
+        class:'add-btn', type:'button', style:{ marginTop:'8px' },
+        onClick: ()=>{
+          state.projects.push(emptyProject());
+          state.projects[state.projects.length-1].__open = true;
+          save(); render();
+        }
+      }, '+ Add another project')
+    ];
+  },
+  validate(){
+    for (let i = 0; i < state.projects.length; i++){
+      const p = state.projects[i];
+      if (!p.title.trim()) return 'Project #' + (i+1) + ' needs a title.';
+      if (!p.typology) return 'Project "' + p.title + '" needs a typology.';
+      if (!p.year_started || !p.year_completed) return 'Project "' + p.title + '" needs start and completion years.';
+      if (!p.s01.trim() || !p.s02.trim()) return 'Project "' + p.title + '" needs the §01 and §02 narrative sections.';
+      const needCredits = !['academic','competition','unbuilt','research'].includes(p.project_type);
+      if (needCredits){
+        if (!p.owner.trim()) return 'Project "' + p.title + '" needs an owner / client.';
+        if (!p.architect_of_record.trim()) return 'Project "' + p.title + '" needs an architect of record.';
+      }
+    }
+    return null;
+  }
+});
+
+function renderProjectCard(p, i){
+  const collapsed = !p.__open;
+  const num = String(i+1).padStart(2,'0');
+  const slug = p.slug || (p.title ? slugify(p.title) : '');
+  const needCredits = !['academic','competition','unbuilt','research'].includes(p.project_type);
+  const showUnits = p.typology === 'multifamily';
+  const showBeds = ['senior-living','healthcare','hospitality'].includes(p.typology);
+  // Only warn on first-person/active-voice claims; don't fire on phrases like "designed by another firm"
+  const prelicWarn = p.licensure_context === 'pre-licensure' && (
+    /\b(I|we)\s+designed\b/i.test(p.s02) ||
+    /\b(I|we)\s+provided architectural services\b/i.test(p.s02) ||
+    /^(designed|provided architectural services)\b/im.test(p.s02)
+  );
+
+  return h('div', { class:'project-form' }, [
+    h('div', {
+      class:'project-head' + (collapsed ? ' collapsed':''),
+      onClick: ()=>{ p.__open = !p.__open; save(); render(); }
+    }, [
+      h('span', { class:'project-num' }, num),
+      h('span', { class:'project-head-title' }, p.title || 'Untitled project'),
+      h('span', { class:'project-head-meta' }, p.featured ? 'Featured' : ''),
+      state.projects.length > 1 ? h('button', {
+        class:'project-remove', type:'button',
+        onClick: e => { e.stopPropagation(); if (confirm('Remove this project?')){ state.projects.splice(i,1); save(); render(); }}
+      }, 'Remove') : null,
+      h('span', { class:'chev' })
+    ]),
+    h('div', { class:'project-body' + (collapsed ? ' collapsed' : '') }, [
+      h('div', { class:'row-2' }, [
+        field('Title', h('input', {
+          class:'input', placeholder:'Westwood Branch Library Renovation',
+          value: p.title,
+          onInput: e => {
+            p.title = e.target.value;
+            if (!p._slugDirty) p.slug = slugify(e.target.value);
+            save();
+            // live-update head title
+            e.target.closest('.project-form').querySelector('.project-head-title').textContent = e.target.value || 'Untitled project';
+          }
+        })),
+        field('Slug', h('input', {
+          class:'input', placeholder: slug || 'westwood-branch-library',
+          value: p.slug,
+          onInput: e => { p._slugDirty = true; p.slug = e.target.value.toLowerCase().replace(/[^a-z0-9-]/g,'-').replace(/-+/g,'-'); save(); e.target.value = p.slug; }
+        }))
+      ]),
+
+      h('div', { class:'row-3' }, [
+        field('Typology',
+          select('projects.' + i + '.typology', PRACTICE_AREAS.concat(['other']), { allowEmpty:true, emptyLabel:'— pick —',
+            onChange: ()=>{ render(); }
+          })),
+        field('Year started', h('input', {
+          class:'input', type:'number', min:'1900', max:'2100',
+          value: p.year_started,
+          onInput: e => { p.year_started = e.target.value; save(); }
+        })),
+        field('Year completed', h('input', {
+          class:'input', type:'number', min:'1900', max:'2100',
+          value: p.year_completed,
+          onInput: e => { p.year_completed = e.target.value; save(); }
+        }))
+      ]),
+      p.typology === 'other' ? field('Custom typology', h('input', {
+        class:'input', placeholder:'cultural', value: p.typology_other,
+        onInput: e => { p.typology_other = e.target.value; save(); }
+      })) : null,
+
+      h('div', { class:'row-3' }, [
+        field('Status', select('projects.' + i + '.status', STATUSES)),
+        field('City', h('input', {
+          class:'input', value: p.city, placeholder:'Oakland',
+          onInput: e => { p.city = e.target.value; save(); }
+        })),
+        field('State', h('input', {
+          class:'input', value: p.state, placeholder:'CA', maxlength:'2',
+          style:{textTransform:'uppercase'},
+          onInput: e => { p.state = e.target.value.toUpperCase(); save(); }
+        }))
+      ]),
+
+      h('div', { class:'row-3' }, [
+        field('Project type', select('projects.' + i + '.project_type', PROJECT_TYPES, { onChange: ()=>{ render(); } })),
+        field('Licensure context', select('projects.' + i + '.licensure_context', LICENSURE_CONTEXTS)),
+        field('Contribution', select('projects.' + i + '.contribution', CONTRIBUTIONS))
+      ]),
+
+      h('div', { class:'row-2' }, [
+        field('Firm at time',
+          select('projects.' + i + '.firm_at_time',
+            state.firms_timeline.map(f => f.name).filter(Boolean).concat(['self','other']),
+            { allowEmpty: true, emptyLabel:'— pick —' })),
+        h('div', { class:'field' }, [
+          h('label', { class:'field-label' }, 'Feature on landing page?'),
+          h('div', { style:{ paddingTop:'4px', display:'flex', alignItems:'center', gap:'12px' } }, [
+            toggle(p.featured, v => {
+              p.featured = v; save();
+              // live-update meta
+              const headMeta = arguments[0]; // not used
+              render();
+            }),
+            h('span', { style:{fontSize:'13px', color:'var(--ink-3)'} }, p.featured ? 'Featured on home' : 'Hidden from featured strip')
+          ])
+        ])
+      ]),
+
+      needCredits ? h('div', {}, [
+        h('h2', { class:'section-title' }, 'Credits'),
+        h('div', { class:'row-2' }, [
+          field('Owner / client', h('input', {
+            class:'input', placeholder:'City of Oakland Public Library', value: p.owner,
+            onInput: e => { p.owner = e.target.value; save(); }
+          })),
+          field('Architect of record', h('input', {
+            class:'input', placeholder:'Greenline Civic Architects', value: p.architect_of_record,
+            onInput: e => { p.architect_of_record = e.target.value; save(); }
+          }))
+        ]),
+        h('div', { class:'row-2' }, [
+          field('Photographer', h('input', {
+            class:'input', placeholder:'Lucia Marsh', value: p.photographer,
+            onInput: e => { p.photographer = e.target.value; save(); }
+          })),
+          field('Photographer license',
+            select('projects.' + i + '.photographer_license', PHOTO_LICENSES_PROJECT, {
+              allowEmpty: state.default_photographer_license !== 'varies-by-project',
+              emptyLabel: state.default_photographer_license === 'varies-by-project' ? '— pick —' : '(use default: ' + state.default_photographer_license + ')'
+            }))
+        ])
+      ]) : h('div', { class:'helper info' }, 'Owner / architect of record / photographer not required for ' + p.project_type + ' projects.'),
+
+      h('h2', { class:'section-title' }, 'Scope'),
+      h('div', { class:'row-3' }, [
+        field('Square footage', h('input', {
+          class:'input', type:'number', value: p.square_footage,
+          onInput: e => { p.square_footage = e.target.value; save(); }
+        }), null, true),
+        field('Type', select('projects.' + i + '.square_footage_type', SQFT_TYPES)),
+        showUnits ? field('Units', h('input', {
+          class:'input', type:'number', value: p.units,
+          onInput: e => { p.units = e.target.value; save(); }
+        }), null, true) : showBeds ? field('Beds', h('input', {
+          class:'input', type:'number', value: p.beds,
+          onInput: e => { p.beds = e.target.value; save(); }
+        }), null, true) : h('div', {})
+      ]),
+
+      h('div', { class:'field' }, [
+        h('label', { class:'field-label' }, ['Certifications', h('span', { class:'opt' }, '(optional)')]),
+        h('div', { class:'chip-grid' },
+          CERTIFICATIONS.map(c => chipBtn(c, p.certifications.includes(c), ()=>{
+            if (p.certifications.includes(c)) p.certifications = p.certifications.filter(x => x !== c);
+            else p.certifications.push(c);
+            save(); render();
+          }))
+        ),
+        h('input', {
+          class:'input', style:{marginTop:'12px'},
+          placeholder:'Custom certifications, comma-separated', value: p.cert_other,
+          onInput: e => { p.cert_other = e.target.value; save(); }
+        })
+      ]),
+
+      h('div', { class:'row-2' }, [
+        field('Awards', h('textarea', {
+          class:'textarea', rows:'3',
+          placeholder:'One per line.\nAIA East Bay Honor Award 2024',
+          onInput: e => { p.awards_raw = e.target.value; save(); }
+        }, p.awards_raw), null, true),
+        field('Publications', h('textarea', {
+          class:'textarea', rows:'3',
+          placeholder:'One per line.\nThe Architects Newspaper, October 2024',
+          onInput: e => { p.publications_raw = e.target.value; save(); }
+        }, p.publications_raw), null, true)
+      ]),
+
+      h('h2', { class:'section-title' }, '§01 The project'),
+      h('p', { class:'section-sub' }, 'What is this building and what is it for? Who is it for? What did the brief ask for and how did the design respond? Aim for 200–500 words.'),
+      h('textarea', {
+        class:'textarea tall', rows:'8',
+        onInput: e => { p.s01 = e.target.value; save(); }
+      }, p.s01),
+
+      h('h2', { class:'section-title' }, '§02 Technical'),
+      h('p', { class:'section-sub' },
+        p.licensure_context === 'pre-licensure'
+          ? "What was actually delivered? Pre-licensure: use 'contributed to design of' or 'participated in design development of'."
+          : 'What was actually delivered, the technical approach, key decisions. 150–400 words.'),
+      h('textarea', {
+        class:'textarea tall', rows:'8',
+        onInput: e => { p.s02 = e.target.value; save(); render(); }
+      }, p.s02),
+      prelicWarn ? h('div', { class:'warn-chip' }, [
+        warnIcon(), h('div', {}, "Pre-licensure projects need careful language. Try 'contributed to design of…' instead of 'designed' or 'provided architectural services'.")
+      ]) : null,
+
+      h('h2', { class:'section-title' }, '§03 Deliverables'),
+      h('p', { class:'section-sub' }, "Plan your project images here. Type a filename slug (no extension — we'll add .jpg) and an alt-text description."),
+      h('div', { style:{
+        background:'var(--bg-sunken)', borderLeft:'2px solid var(--ink-3)',
+        padding:'12px 16px', margin:'4px 0 14px', fontSize:'13px',
+        lineHeight:'1.6', color:'var(--ink-2)', maxWidth:'72ch'
+      } }, [
+        h('strong', { style:{color:'var(--ink-1)'} }, "What you're doing here. "),
+        'Listing the photos you ',
+        h('em', {}, 'plan'),
+        ' to include. The first row is always your hero shot. Add one row per image — the site renders a gallery from these. You’ll save the actual ',
+        h('code', { style:{background:'var(--bg)', padding:'1px 4px', fontSize:'12px'} }, '.jpg'),
+        '/',
+        h('code', { style:{background:'var(--bg)', padding:'1px 4px', fontSize:'12px'} }, '.png'),
+        ' files later into ',
+        h('code', { style:{background:'var(--bg)', padding:'1px 4px', fontSize:'12px'} }, 'images/projects/' + (p.slug || slugify(p.title) || '<slug>') + '/'),
+        '.'
+      ]),
+      h('div', {},
+        (p.s03 || []).map((d, di) =>
+          h('div', { class:'deliv-row' }, [
+            h('input', {
+              class:'input', placeholder: di === 0 ? 'hero' : '01-floor-plan',
+              value: d.filename,
+              onInput: e => { d.filename = e.target.value; save(); }
+            }),
+            h('input', {
+              class:'input', placeholder:'exterior view, primary hero image',
+              value: d.alt,
+              onInput: e => { d.alt = e.target.value; save(); }
+            }),
+            p.s03.length > 1 ? h('button', {
+              class:'remove-btn-inline', type:'button',
+              onClick: ()=>{ p.s03.splice(di,1); save(); render(); }
+            }, '×') : h('span', {})
+          ])
+        )
+      ),
+      h('button', {
+        class:'add-btn', type:'button', style:{marginTop:'8px'},
+        onClick: ()=>{ p.s03.push(emptyDeliv()); save(); render(); }
+      }, '+ Add deliverable'),
+
+      h('h2', { class:'section-title' }, '§04 Credits'),
+      h('p', { class:'section-sub' }, 'Free-form. We pre-fill the architect/owner/photographer lines from above; add structural, MEP, landscape, GC as needed.'),
+      h('textarea', {
+        class:'textarea tall', rows:'8',
+        placeholder: creditsPlaceholder(p),
+        onInput: e => { p.s04 = e.target.value; save(); }
+      }, p.s04)
+
+    ])
+  ]);
+}
+
+function creditsPlaceholder(p){
+  if (['academic','competition','unbuilt','research'].includes(p.project_type)){
+    const label = p.project_type.charAt(0).toUpperCase() + p.project_type.slice(1);
+    return '- ' + label + ' project; no professional credits.';
+  }
+  return [
+    p.architect_of_record ? '- Architect of record: ' + p.architect_of_record : '- Architect of record: ',
+    p.owner ? '- Owner / client: ' + p.owner : '- Owner / client: ',
+    '- Structural engineer: ',
+    '- MEP engineer: ',
+    '- Landscape architect: ',
+    '- General contractor: ',
+    p.photographer ? '- Photographer: ' + p.photographer : '- Photographer: '
+  ].join('\n');
+}
+
+function warnIcon(){
+  return h('span', { html:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>' });
+}
+
+function slugify(s){
+  return s.toLowerCase().trim()
+    .replace(/[^a-z0-9\s-]/g,'')
+    .replace(/\s+/g,'-')
+    .replace(/-+/g,'-')
+    .replace(/^-|-$/g,'');
+}
+
+// 15: REVIEW
+STEPS.push({
+  id:'review',
+  title:'Review',
+  wide:true,
+  render(){
+    const fmt = (v, empty) => {
+      if (v == null || v === '' || (Array.isArray(v) && v.length === 0)) return h('span', { class:'empty' }, empty || '— not set —');
+      if (Array.isArray(v)) return v.join(', ');
+      if (typeof v === 'boolean') return v ? 'Yes' : 'No';
+      return String(v);
+    };
+    const dl = (rows) => h('dl', { class:'review-dl' },
+      rows.flatMap(([k, v, empty]) => [
+        h('dt', {}, k),
+        h('dd', { class: (v == null || v === '' || (Array.isArray(v) && !v.length)) ? 'empty' : '' }, fmt(v, empty))
+      ])
+    );
+    const goEdit = (id) => goTo(STEPS.findIndex(s => s.id === id));
+    const arch = ARCHETYPES.find(a => a.id === state.pillar_archetype);
+    const arch2 = ARCHETYPES.find(a => a.id === state.pillar_archetype_secondary);
+
+    return [
+      h('div', { class:'eyebrow' }, 'Step 19 · Review'),
+      h('h1', { class:'step-title' }, 'Review your answers.'),
+      h('p', { class:'step-lede' }, 'A summary of everything you entered. Click "Edit" on any section to jump back. When you\'re satisfied, generate your files.'),
+      h('div', { class:'step-body' }, [
+        reviewGroup('Style & palette', 'palette', goEdit, dl([
+          ['Style preview', state.style_preview],
+          ['Palette', PALETTES.find(p => p.id === state.palette)?.name],
+          ['Custom primary', state.custom_hex_overrides.primary],
+          ['Custom accent', state.custom_hex_overrides.accent]
+        ])),
+        reviewGroup('About you', 'about', goEdit, dl([
+          ['Name', state.name],
+          ['Studio', state.studio_name],
+          ['Role title', state.role_title || 'Architect (default)'],
+          ['Location', state.city + (state.state ? ', ' + state.state : '')],
+          ['Email', state.email],
+          ['Phone', state.phone],
+          ['Domain', state.domain],
+          ['LinkedIn', state.linkedin],
+          ['Other links', state.other_links.filter(l => l.label).map(l => l.label).join(', ')]
+        ])),
+        reviewGroup('Licensure', 'licensure', goEdit, dl([
+          ['Status', state.licensure_status.licensed === true ? 'Licensed' : state.licensure_status.licensed === false ? 'Pre-licensure' : 'Retired / inactive'],
+          ['Year first licensed', state.licensure_status.year],
+          ['States', state.licensure_status.states]
+        ])),
+        reviewGroup('Credentials', 'credentials', goEdit,
+          h('div', {}, state.credentials.filter(c => c.abbreviation).map(c =>
+            h('div', { style:{padding:'8px 0', borderBottom:'1px solid var(--rule)', fontSize:'14px'} },
+              [h('strong', {}, c.abbreviation), ' · ' + c.issuing_body, c.obtained ? ' · ' + c.obtained : '', c.state ? ' (' + c.state + ')' : ''])
+          ))
+        ),
+        reviewGroup('Firms timeline', 'firms', goEdit,
+          h('div', {}, state.firms_timeline.filter(f => f.name).map(f =>
+            h('div', { style:{padding:'8px 0', borderBottom:'1px solid var(--rule)', fontSize:'14px'} },
+              [h('strong', {}, f.name), ' · ' + f.role + ' · ' + f.start + '–' + (f.current ? 'current' : f.end)])
+          ))
+        ),
+        state.memberships.length ? reviewGroup('Memberships', 'memberships', goEdit,
+          h('div', {}, state.memberships.filter(m => m.org).map(m =>
+            h('div', { style:{padding:'8px 0', borderBottom:'1px solid var(--rule)', fontSize:'14px'} },
+              [h('strong', {}, m.org), ' · ' + m.role + ' · ' + m.years])
+          ))
+        ) : null,
+        reviewGroup('Practice areas', 'practice', goEdit, dl([
+          ['Selected', state.practice_areas],
+          ['Other', state.practice_other]
+        ])),
+        reviewGroup('Volume', 'volume', goEdit, dl([
+          ['Project count', state.project_count],
+          ['Tier', state.project_count <= 6 ? 'Starting' : state.project_count <= 15 ? 'Mid' : state.project_count <= 30 ? 'Established' : 'Deep']
+        ])),
+        reviewGroup('Features', 'features', goEdit, dl([
+          ['Map', state.options.include_map],
+          ['Contact form', state.options.include_contact_form],
+          ['Recruiter gating', state.options.include_recruiter_gating],
+          ['CV PDF download', state.options.include_cv_download]
+        ])),
+        reviewGroup('Third pillar', 'pillar-arch', goEdit, dl([
+          ['Primary', arch?.longName],
+          ['Secondary', arch2?.longName]
+        ])),
+        reviewGroup('Pillar content', 'pillar-content', goEdit, dl([
+          ['Title', state.pillar_title],
+          ['Thesis', state.pillar_thesis],
+          ['Sections written', state.pillar_sections.filter(s => s.trim()).length + ' of 5']
+        ])),
+        reviewGroup('Bio', 'bio', goEdit, dl([
+          ['Tagline', state.bio_tagline || state.positioning_line],
+          ['Paragraphs', state.bio_text.split(/\n\s*\n/).filter(s => s.trim()).length]
+        ])),
+        reviewGroup('Positioning', 'positioning', goEdit, dl([
+          ['One line', state.positioning_line]
+        ])),
+        reviewGroup('Default photographer license', 'photo-license', goEdit, dl([
+          ['Default', state.default_photographer_license]
+        ])),
+        reviewGroup('Projects', 'projects', goEdit, [
+          h('div', { class:'review-proj-strip' },
+            state.projects.map((p, i) =>
+              h('div', { class:'review-proj-row' }, [
+                h('span', { class:'review-proj-num' }, String(i+1).padStart(2,'0')),
+                h('span', { class:'review-proj-title' }, p.title || 'Untitled'),
+                h('span', { class:'review-proj-meta' }, (p.typology || '—') + ' · ' + (p.year_completed || '—')),
+                h('span', { class:'review-proj-meta' }, p.featured ? 'Featured' : '')
+              ])
+            )
+          )
+        ])
+      ])
+    ];
+  },
+  nextLabel:'Generate my files →'
+});
+
+function reviewGroup(title, stepId, goEdit, content){
+  return h('div', { class:'review-group' }, [
+    h('div', { class:'review-group-head' }, [
+      h('h3', {}, title),
+      h('button', { class:'edit-link', type:'button', onClick: ()=> goEdit(stepId) }, 'Edit')
+    ]),
+    content
+  ]);
+}
+
+// 16: WRITE
+STEPS.push({
+  id:'write',
+  title:'Write files',
+  hideNext:true,
+  hideBack:false,
+  render(){
+    const supportsFSA = typeof window.showDirectoryPicker === 'function';
+    const progress = h('div', { class:'write-progress', id:'writeLog' });
+    const summary = h('div', { id:'doneScreen' });
+
+    return [
+      h('div', { class:'eyebrow' }, 'Step 20 · Write'),
+      h('h1', { class:'step-title' }, 'Generate your files.'),
+      h('p', { class:'step-lede' }, supportsFSA
+        ? 'Two ways to get your files out. Pick whichever your browser allows.'
+        : "Your browser doesn't support the in-place folder picker, so use the zip download — it produces the exact same files."),
+      h('div', { class:'step-body' }, [
+        h('div', { class:'write-paths' }, [
+          h('div', { class:'write-path' }, [
+            h('div', { class:'write-path-tag' }, 'Recommended'),
+            h('div', { class:'write-path-title' }, 'Write to a folder'),
+            h('div', { class:'write-path-desc' }, supportsFSA
+              ? 'Pick an empty folder. Files are written in place. No zip, no extra steps.'
+              : "Not available — Firefox and Safari don't support the file-system picker. Use zip instead."),
+            h('button', {
+              class:'btn primary', type:'button', disabled: !supportsFSA,
+              onClick: ()=> writeViaFSA(progress, summary)
+            }, 'Choose folder and write')
+          ]),
+          h('div', { class:'write-path' }, [
+            h('div', { class:'write-path-tag' }, 'Fallback'),
+            h('div', { class:'write-path-title' }, 'Download as zip'),
+            h('div', { class:'write-path-desc' }, 'Unzip into any folder, then hand the folder to Claude Code.'),
+            h('button', {
+              class:'btn', type:'button',
+              onClick: ()=> writeViaZip(progress, summary)
+            }, 'Download answers.zip')
+          ])
+        ]),
+        progress,
+        summary
+      ])
+    ];
+  }
+});
+
+/* ============================================================
+   FILE GENERATION
+   ============================================================ */
+
+function buildFiles(){
+  const id = buildIdentityJson();
+  const bio = buildBioMd();
+  const pillar = buildPillarMd();
+  const projects = state.projects.map((p, i) => ({
+    name: 'projects/' + String(i+1).padStart(2,'0') + '-' + (p.slug || slugify(p.title) || 'project-' + (i+1)) + '.md',
+    content: buildProjectMd(p)
+  }));
+  const readme = buildReadmeMd();
+  const images = buildImagesMd();
+  return [
+    { name:'README.md', content: readme },
+    { name:'IMAGES.md', content: images },
+    { name:'identity.json', content: JSON.stringify(id, null, 2) },
+    { name:'bio.md', content: bio },
+    { name:'pillar.md', content: pillar },
+    ...projects
+  ];
+}
+
+function buildImagesMd(){
+  return [
+    '# Images for your portfolio',
+    '',
+    'This is a reference card. Keep it open while you organize your photos. None of this is required to "finish" the wizard — the site builder will scaffold layouts with placeholders if you skip images entirely, and you can drop them in any time.',
+    '',
+    '## Folder shape',
+    '',
+    '```',
+    '<this folder>/',
+    '└── images/',
+    '    ├── portrait.jpg                    ← your headshot, square ~800×800',
+    '    ├── projects/',
+    '    │   └── <project-slug>/             ← matches the slug in the .md filename',
+    '    │       ├── hero.jpg                ← matches first row of §03 Deliverables',
+    '    │       ├── 01-floor-plan.jpg       ← matches the slugs you typed',
+    '    │       ├── 02-section.jpg',
+    '    │       └── …',
+    '    └── pillar/                         ← optional, only if your pillar.md references images',
+    '```',
+    '',
+    '## File names must match exactly',
+    '',
+    'If you typed `01-floor-plan` for a deliverable in the wizard, the file must be saved as `01-floor-plan.jpg` (the wizard auto-adds `.jpg`). Use PNG if it’s a diagram with crisp lines. Filenames are case-sensitive on most web servers.',
+    '',
+    '## Dimensions',
+    '',
+    '| Image type | Long edge | Format | Notes |',
+    '|------------|-----------|--------|-------|',
+    '| Hero photo | 2400px+ | JPG | Landscape orientation, sRGB color |',
+    '| Detail / interior | 1600–2400px | JPG | |',
+    '| Plan / section / drawing | 1600–2400px | PNG | Crisp lines render better in PNG |',
+    '| Portrait | 800×800 (square) | JPG | |',
+    '',
+    '## EXIF and licensing',
+    '',
+    'The site builder strips EXIF metadata (camera serial, GPS, photographer name) before publishing. Your raw files keep their EXIF; only the published copies are stripped. If you have a photographer license that limits use (portfolio-only, etc.), the site honors what you set in the wizard.',
+    '',
+    '## You don’t need images to finish',
+    '',
+    'Hand the folder over with no `images/` folder at all and the site builder will:',
+    '',
+    '- render the page layouts with placeholder gray rectangles',
+    '- add `images/projects/<slug>/.htaccess` files for you',
+    '- skip the gallery section for any project missing images, so the page stays clean',
+    '',
+    'Add real photos any time — drop them into the right folder and re-run the build, or ask Claude in chat: *"add my photos for the Westwood Library project."*',
+    ''
+  ].join('\n');
+}
+
+function buildReadmeMd(){
+  const slugFor = (p, i) => (p.slug || slugify(p.title) || 'project-' + (i+1));
+  const projectLines = state.projects.map((p, i) => {
+    const slug = slugFor(p, i);
+    const num = String(i+1).padStart(2,'0');
+    const imgs = (p.s03 || []).filter(d => d.filename || d.alt).map(d => {
+      let fname = d.filename || 'image';
+      if (fname === 'hero') fname = 'hero.jpg';
+      else if (!/\.[a-z]+$/i.test(fname)) fname = fname + '.jpg';
+      return '    - `images/projects/' + slug + '/' + fname + '` — ' + (d.alt || '(no description)');
+    }).join('\n');
+    return '- **' + num + ' ' + (p.title || 'Untitled') + '** → `projects/' + num + '-' + slug + '.md`\n' + (imgs || '    - `images/projects/' + slug + '/hero.jpg`');
+  }).join('\n');
+
+  return [
+    '# Portfolio answers',
+    '',
+    'Generated by the Portfolio Site Onboarding wizard for **' + (state.name || 'this portfolio') + '**.',
+    '',
+    '## What\'s here',
+    '',
+    '- `identity.json` — everything the site builder needs about you, your firm history, palette, options.',
+    '- `bio.md` — your About-page bio prose.',
+    '- `pillar.md` — your differentiator (' + (ARCHETYPES.find(a => a.id === state.pillar_archetype)?.longName || 'third pillar') + ') page.',
+    '- `projects/*.md` — one Markdown file per project with frontmatter and four sections (§01 The project, §02 Technical, §03 Deliverables, §04 Credits).',
+    '- `IMAGES.md` — reference card for how to organize your photos (folder shape, file names, dimensions). Open it when you sit down to add images.',
+    '',
+    '## Photos and images — IMPORTANT',
+    '',
+    'The wizard only collected **filenames and descriptions** for your images. You still need to save the actual photos into this folder, using the structure below. Filenames must match exactly what you typed in §03 Deliverables — that\'s how the site builder pairs them.',
+    '',
+    '```',
+    '<this folder>/',
+    '├── README.md (this file)',
+    '├── identity.json',
+    '├── bio.md',
+    '├── pillar.md',
+    '├── projects/',
+    '│   └── 01-<slug>.md, 02-<slug>.md, …',
+    '└── images/',
+    '    ├── portrait.jpg          ← your headshot (square crop, ~800×800)',
+    '    ├── projects/',
+    '    │   └── <project-slug>/',
+    '    │       ├── hero.jpg      ← the first image listed in §03',
+    '    │       ├── 01-floor-plan.jpg',
+    '    │       └── …',
+    '    └── pillar/               ← optional images used in pillar.md',
+    '```',
+    '',
+    '### Image guidance',
+    '',
+    '- **Hero images:** landscape orientation, at least 2400px wide, JPG, sRGB color. These become full-bleed banners on each project page.',
+    '- **Detail images / drawings:** 1600–2400px on the long edge. JPG for photos, PNG for line drawings or diagrams.',
+    '- **Portrait:** `images/portrait.jpg`. Square crop, ~800×800px. Used on About and footer.',
+    '- **File names must match the slugs you typed** in §03 Deliverables. If you wrote `01-floor-plan` for a deliverable, the file should be saved as `01-floor-plan.jpg`.',
+    '- **Don\'t put images inside the projects/ folder** — they go into images/projects/<slug>/. This keeps the markdown light.',
+    '- **No file is required to "finish" the wizard.** You can hand the folder to the site builder without images and the builder will scaffold the layout with placeholders; drop the photos in any time.',
+    '',
+    '## Projects in this folder',
+    '',
+    projectLines,
+    '',
+    '## Next step',
+    '',
+    'Hand this folder to your site builder. From a terminal:',
+    '',
+    '```sh',
+    'claude "Build my portfolio from this folder"',
+    '```',
+    '',
+    'Or, in Cowork mode, drag this folder into the Claude desktop app and say "build my portfolio."',
+    '',
+    '## Re-running the wizard',
+    '',
+    'The wizard saves all your answers in your browser (localStorage). Re-open the wizard\'s onboarding.html and click "Resume" to keep editing, or "Start over" to wipe the slate.',
+    ''
+  ].join('\n');
+}
+
+function buildIdentityJson(){
+  function trimVal(v){ return typeof v === 'string' ? v.trim() : v; }
+  function nzs(v){ const t = trimVal(v); return t || null; }
+  function nzObj(obj){
+    const o = {};
+    for (const k in obj) if (obj[k] !== null && obj[k] !== '' && obj[k] !== undefined) o[k] = obj[k];
+    return o;
+  }
+  const tier = state.project_count <= 6 ? 'starting'
+             : state.project_count <= 15 ? 'mid'
+             : state.project_count <= 30 ? 'established'
+             : 'deep';
+
+  const identity = {
+    name: state.name.trim(),
+    role_title: trimVal(state.role_title) || 'Architect',
+    location: {
+      city: state.city.trim(),
+      state: state.state.trim()
+    },
+    email: state.email.trim(),
+    domain: state.domain.trim(),
+    pillar_archetype: state.pillar_archetype,
+    volume_tier: tier,
+    practice_areas: state.practice_areas.concat(
+      state.practice_other.split(',').map(s => s.trim()).filter(Boolean)
+    ),
+    credentials: state.credentials
+      .filter(c => c.abbreviation.trim())
+      .map(c => ({
+        abbreviation: c.abbreviation.trim(),
+        issuing_body: c.issuing_body.trim(),
+        id: nzs(c.id),
+        obtained: c.obtained ? String(c.obtained) : '',
+        expires: nzs(c.expires) ? String(c.expires) : null,
+        state: nzs(c.state)
+      })),
+    firms_timeline: state.firms_timeline
+      .filter(f => f.name.trim())
+      .map(f => ({
+        name: f.name.trim(),
+        role: f.role.trim(),
+        start: String(f.start),
+        end: f.current ? 'current' : String(f.end)
+      })),
+    licensure_status: {
+      // Preserve all three states: 'licensed' | 'pre-licensure' | 'inactive'
+      status: state.licensure_status.licensed === true ? 'licensed'
+            : state.licensure_status.licensed === false ? 'pre-licensure'
+            : state.licensure_status.licensed === 'inactive' ? 'inactive'
+            : null,
+      licensed: state.licensure_status.licensed === true,
+      year: state.licensure_status.year ? Number(state.licensure_status.year) : null,
+      states: state.licensure_status.states
+    },
+    positioning_line: state.positioning_line.trim(),
+    palette: state.palette,
+    custom_hex_overrides: {
+      primary: nzs(state.custom_hex_overrides.primary),
+      accent: nzs(state.custom_hex_overrides.accent)
+    },
+    default_photographer_license: state.default_photographer_license,
+    options: {
+      include_map: !!state.options.include_map,
+      include_contact_form: !!state.options.include_contact_form,
+      include_recruiter_gating: !!state.options.include_recruiter_gating,
+      include_cv_download: !!state.options.include_cv_download
+    }
+  };
+
+  // Optionals
+  if (state.studio_name.trim()) identity.studio_name = state.studio_name.trim();
+  if (state.phone.trim()) identity.phone = state.phone.trim();
+  if (state.linkedin.trim()) identity.linkedin = state.linkedin.trim();
+  if (state.other_links.filter(l => l.label.trim()).length){
+    identity.other_links = state.other_links
+      .filter(l => l.label.trim())
+      .map(l => ({ label: l.label.trim(), url: l.url.trim() }));
+  }
+  if (state.pillar_archetype_secondary) identity.pillar_archetype_secondary = state.pillar_archetype_secondary;
+  if (state.memberships.filter(m => m.org.trim()).length){
+    identity.memberships = state.memberships
+      .filter(m => m.org.trim())
+      .map(m => ({ org: m.org.trim(), role: m.role.trim(), years: m.years.trim() }));
+  }
+
+  // Chrome
+  const ch = state.chrome;
+  if (ch.hero_subline) identity.hero_subline = ch.hero_subline;
+  if (ch.cta_headline) identity.cta_headline = ch.cta_headline;
+  if (ch.cta_subline) identity.cta_subline = ch.cta_subline;
+  if (ch.contact_headline) identity.contact_headline = ch.contact_headline;
+  if (ch.contact_lede) identity.contact_lede = ch.contact_lede;
+  if (ch.contact_available_for) identity.contact_available_for = ch.contact_available_for;
+  if (ch.all_projects_subline) identity.all_projects_subline = ch.all_projects_subline;
+  if (ch.about_headline) identity.about_headline = ch.about_headline;
+
+  // Conditional options
+  if (identity.options.include_contact_form && state.options.contact_recipient){
+    identity.options.contact_recipient = state.options.contact_recipient.trim();
+  }
+  if (identity.options.include_recruiter_gating){
+    if (state.options.gating_notify_email) identity.options.gating_notify_email = state.options.gating_notify_email.trim();
+    if (state.options.gating_default_duration_days !== '') {
+      identity.options.gating_default_duration_days = state.options.gating_default_duration_days === ''
+        ? null : Number(state.options.gating_default_duration_days);
+    }
+  }
+  if (identity.options.include_cv_download && state.options.cv_summary_line){
+    identity.options.cv_summary_line = state.options.cv_summary_line.trim();
+  }
+
+  return identity;
+}
+
+function buildBioMd(){
+  const tagline = state.bio_tagline.trim() || state.positioning_line.trim();
+  const paragraphs = state.bio_text.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+  return [
+    '# ' + state.name.trim(),
+    '',
+    '**' + tagline + '**',
+    '',
+    ...paragraphs.flatMap(p => [p, ''])
+  ].join('\n').trimEnd() + '\n';
+}
+
+function buildPillarMd(){
+  const a = ARCHETYPES.find(x => x.id === state.pillar_archetype) || ARCHETYPES[0];
+  const lines = [
+    '# ' + state.pillar_title.trim(),
+    '',
+    state.pillar_thesis.trim(),
+    ''
+  ];
+  for (let i = 0; i < 5; i++){
+    const title = (state.pillar_section_titles[i] || a.sections[i] || '').trim();
+    const body = (state.pillar_sections[i] || '').trim();
+    // Skip empty sections — don't emit a lonely heading
+    if (!body) continue;
+    lines.push('## §' + String(i+1).padStart(2,'0') + ' ' + title);
+    lines.push('');
+    lines.push(body);
+    lines.push('');
+  }
+  return lines.join('\n').trimEnd() + '\n';
+}
+
+function buildProjectMd(p){
+  const fm = {
+    slug: p.slug || slugify(p.title),
+    title: p.title,
+    typology: p.typology === 'other' ? p.typology_other : p.typology,
+    year_started: p.year_started ? Number(p.year_started) : null,
+    year_completed: p.year_completed ? Number(p.year_completed) : null,
+    status: p.status,
+    owner: p.owner || null,
+    architect_of_record: p.architect_of_record || null,
+    square_footage: p.square_footage ? Number(p.square_footage) : null,
+    square_footage_type: p.square_footage_type,
+    units: p.units ? Number(p.units) : null,
+    beds: p.beds ? Number(p.beds) : null,
+    location: (p.city + (p.state ? ', ' + p.state : '')) || null,
+    photographer: p.photographer || null,
+    photographer_license: p.photographer
+      ? (p.photographer_license || state.default_photographer_license)
+      : null,
+    certifications: p.certifications.concat(
+      p.cert_other.split(',').map(s => s.trim()).filter(Boolean)
+    ),
+    awards: p.awards_raw.split(/\n/).map(s => s.trim()).filter(Boolean),
+    publications: p.publications_raw.split(/\n/).map(s => s.trim()).filter(Boolean),
+    project_type: p.project_type,
+    licensure_context: p.licensure_context,
+    firm_at_time: p.firm_at_time || null,
+    contribution: p.contribution,
+    featured: !!p.featured
+  };
+
+  const fmStr = '---\n' + Object.entries(fm).map(([k,v]) => k + ': ' + yamlVal(v)).join('\n') + '\n---\n\n';
+
+  const deliv = (p.s03 || []).filter(d => d.filename || d.alt).map(d => {
+    const slug = p.slug || slugify(p.title) || 'project';
+    let fname = d.filename || 'image';
+    if (fname === 'hero') fname = 'hero.jpg';
+    else if (!/\.[a-z]+$/i.test(fname)) fname = fname + '.jpg';
+    return '- ' + fname + ' — ' + (d.alt || '');
+  });
+
+  const credits = (p.s04 || '').trim() || creditsPlaceholder(p);
+
+  return fmStr +
+    '## §01 The project\n\n' + p.s01.trim() + '\n\n' +
+    '## §02 Technical\n\n' + p.s02.trim() + '\n\n' +
+    '## §03 Deliverables\n\n' + (deliv.length ? deliv.join('\n') : '- hero.jpg — primary hero image') + '\n\n' +
+    '## §04 Credits\n\n' + credits + '\n';
+}
+
+function yamlVal(v){
+  if (v === null || v === undefined) return 'null';
+  if (typeof v === 'boolean') return v ? 'true' : 'false';
+  if (typeof v === 'number') return String(v);
+  if (Array.isArray(v)){
+    if (v.length === 0) return '[]';
+    // Always quote inline-array items so commas inside values aren't mistaken for separators.
+    return '[' + v.map(x => '"' + String(x).replace(/\\/g,'\\\\').replace(/"/g,'\\"') + '"').join(', ') + ']';
+  }
+  return yamlStr(String(v));
+}
+function yamlStr(s){
+  if (/^[A-Za-z][A-Za-z0-9_\- .,&'+\/()]*$/.test(s) && !/[:#]/.test(s)) return s;
+  return '"' + s.replace(/\\/g,'\\\\').replace(/"/g,'\\"') + '"';
+}
+
+/* ============================================================
+   WRITERS
+   ============================================================ */
+
+async function writeViaFSA(progress, summary){
+  if (typeof window.showDirectoryPicker !== 'function') return;
+  let dirHandle;
+  try {
+    dirHandle = await window.showDirectoryPicker({ mode:'readwrite' });
+  } catch(e){
+    if (e.name === 'AbortError') return;
+    progress.innerHTML = '<div class="err">Folder pick failed: ' + e.message + '</div>';
+    return;
+  }
+  progress.innerHTML = '';
+  const files = buildFiles();
+  for (const f of files){
+    try {
+      let h = dirHandle;
+      const parts = f.name.split('/');
+      for (let i = 0; i < parts.length - 1; i++){
+        h = await h.getDirectoryHandle(parts[i], { create: true });
+      }
+      const fh = await h.getFileHandle(parts[parts.length-1], { create: true });
+      const w = await fh.createWritable();
+      await w.write(f.content);
+      await w.close();
+      progress.appendChild(h0('div', { class:'ok' }, f.name));
+    } catch(e){
+      progress.appendChild(h0('div', { class:'err' }, '✗ ' + f.name + ': ' + e.message));
+    }
+  }
+  showDone(summary, files.length, dirHandle.name);
+}
+
+function h0(tag, attrs, text){ const el = document.createElement(tag); if (attrs?.class) el.className = attrs.class; el.textContent = text; return el; }
+
+async function writeViaZip(progress, summary){
+  progress.innerHTML = '<div>Loading zip library…</div>';
+  const cdns = [
+    'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js',
+    'https://unpkg.com/jszip@3.10.1/dist/jszip.min.js',
+    'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'
+  ];
+  if (typeof JSZip === 'undefined'){
+    let loaded = false;
+    let lastErr = null;
+    for (const url of cdns){
+      try { await loadScript(url); loaded = true; break; }
+      catch(e){ lastErr = e; }
+    }
+    if (!loaded){
+      progress.innerHTML = '<div class="err">Couldn\'t load the zip library from any of three CDNs (' +
+        (lastErr?.message || 'network blocked') + '). ' +
+        'If you\'re offline, switch to "Write to a folder" instead (it doesn\'t need an internet connection). ' +
+        'Or try again on a network without ad/CDN blockers.</div>';
+      return;
+    }
+  }
+  progress.innerHTML = '';
+  const files = buildFiles();
+  const zip = new JSZip();
+  for (const f of files){
+    zip.file(f.name, f.content);
+    progress.appendChild(h0('div', { class:'ok' }, f.name));
+  }
+  const blob = await zip.generateAsync({ type:'blob' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'portfolio-answers.zip';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=> URL.revokeObjectURL(url), 1000);
+  showDone(summary, files.length, 'portfolio-answers.zip');
+}
+
+function loadScript(src){
+  return new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = src; s.onload = res; s.onerror = rej;
+    document.head.appendChild(s);
+  });
+}
+
+function showDone(summary, fileCount, folderName){
+  const cmd = 'claude "Build my portfolio from ' + folderName + '"';
+  summary.innerHTML = '';
+  summary.appendChild(h('div', { class:'done-art' }, [
+    h('div', { class:'check', html:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="20 6 9 17 4 12"></polyline></svg>' }),
+    h('h2', {}, 'Files written.'),
+    h('p', {}, fileCount + ' files generated into ' + folderName + '.'),
+    h('div', { style:{
+      background:'var(--bg-sunken)', borderLeft:'2px solid var(--ink-3)',
+      padding:'14px 18px', margin:'20px 0', fontSize:'13px', lineHeight:'1.55', color:'var(--ink-2)', maxWidth:'62ch'
+    } }, [
+      h('strong', { style:{color:'var(--ink-1)', display:'block', marginBottom:'6px', fontSize:'13px'} },
+        'You can also hand the folder over with no images at all.'),
+      'The site builder will scaffold every page with placeholders if the ',
+      h('code', { style:{background:'var(--bg)', padding:'2px 5px', fontSize:'12px'} }, 'images/'),
+      ' folder is missing — drop your photos in later and re-run. When you’re ready, save your portrait as ',
+      h('code', { style:{background:'var(--bg)', padding:'2px 5px', fontSize:'12px'} }, 'images/portrait.jpg'),
+      ' and each project’s photos into ',
+      h('code', { style:{background:'var(--bg)', padding:'2px 5px', fontSize:'12px'} }, 'images/projects/<slug>/'),
+      ' using the exact filenames you typed in §03 Deliverables. ',
+      h('span', { style:{display:'block', marginTop:'8px', color:'var(--ink-3)'} }, [
+        'See ',
+        h('code', { style:{background:'var(--bg)', padding:'2px 5px', fontSize:'12px'} }, 'IMAGES.md'),
+        ' in your output folder for the full reference card (dimensions, formats, folder shape).'
+      ])
+    ]),
+    h('h3', { style:{fontFamily:'var(--serif)', fontWeight:'400', fontSize:'18px', marginTop:'24px', marginBottom:'10px'} }, 'Hand the folder to Claude'),
+    h('p', { style:{fontSize:'14px', color:'var(--ink-2)', marginTop:'0', marginBottom:'10px', maxWidth:'62ch', lineHeight:'1.55'} },
+      'Open the Claude desktop app, drag this folder into the conversation, and say “build my portfolio.” Cowork mode reads every file in the folder and runs the build chain.'),
+    h('p', { style:{fontSize:'13px', color:'var(--ink-3)', marginTop:'18px', marginBottom:'6px', maxWidth:'62ch'} },
+      'Prefer the CLI? If you have Claude Code installed:'),
+    h('div', { class:'copy-block' }, [
+      cmd,
+      h('button', {
+        class:'copy-btn', type:'button',
+        onClick: e => {
+          navigator.clipboard.writeText(cmd);
+          e.target.textContent = 'Copied';
+          setTimeout(()=> e.target.textContent = 'Copy', 1500);
+        }
+      }, 'Copy')
+    ])
+  ]));
+  summary.scrollIntoView({ block:'center', behavior:'smooth' });
+}
+
+/* ============================================================
+   ROUTER
+   ============================================================ */
+
+function tryAdvance(){
+  const s = STEPS[currentStep];
+  if (s.validate){
+    const err = s.validate();
+    if (err){
+      // surface inline
+      const existing = document.querySelector('.field-error.global');
+      if (existing) existing.remove();
+      const er = h('div', { class:'field-error global', style:{
+        marginTop:'24px', padding:'12px 16px',
+        background:'var(--warn-bg)', borderLeft:'2px solid var(--warn)',
+        color:'var(--warn)', fontSize:'13px'
+      } }, err);
+      stage.appendChild(er);
+      er.scrollIntoView({ block:'center', behavior:'smooth' });
+      return;
+    }
+  }
+  if (currentStep < STEPS.length - 1){
+    goTo(currentStep + 1);
+  }
+}
+
+function goTo(idx){
+  currentStep = Math.max(0, Math.min(idx, STEPS.length - 1));
+  state.__step = currentStep;
+  state.__completed = Math.max(state.__completed || 0, currentStep);
+  save(true);
+  render();
+  window.scrollTo({ top:0, behavior:'instant' in window ? 'instant' : 'auto' });
+}
+
+function render(){
+  const s = STEPS[currentStep];
+  stage.className = 'stage' + (s.wide ? ' wide' : '');
+  stage.innerHTML = '';
+  const content = s.render();
+  (Array.isArray(content) ? content : [content]).forEach(c => c && stage.appendChild(c));
+
+  // Counter + progress
+  const total = STEPS.length;
+  stepCounter.textContent = (currentStep + 1) + ' / ' + total;
+  progressFill.style.width = (currentStep / (total - 1) * 100) + '%';
+
+  // Footer
+  backBtn.style.visibility = currentStep === 0 || s.hideBack ? 'hidden' : 'visible';
+  nextBtn.style.display = s.hideNext ? 'none' : '';
+  nextBtn.textContent = s.nextLabel || 'Continue →';
+  skipBtn.style.display = (s.optional && !s.hideNext) ? '' : 'none';
+
+  document.body.dataset.step = s.id;
+}
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+render();
+</script>
+
+</body>
+</html>

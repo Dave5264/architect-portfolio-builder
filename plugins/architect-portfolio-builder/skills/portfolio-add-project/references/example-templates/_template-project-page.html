@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[PROJECT_TITLE] &mdash; [ARCHITECT_NAME], [ARCHITECT_CREDENTIAL]</title>
+  <meta name="description" content="[PROJECT_META_DESCRIPTION]">
+  <link rel="icon" type="image/svg+xml" href="../images/graphics/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/styles-project.css">
+</head>
+<body class="proj">
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="wordmark">
+      [ARCHITECT_NAME]<span class="ra">, [ARCHITECT_CREDENTIAL]</span>
+    </a>
+    <nav class="primary-nav">
+      <a href="../index.html" class="active">Work</a>
+      <a href="../about.php">About</a>
+      <a href="../[PILLAR_SLUG].html">[PILLAR_TITLE]</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  (function () {
+    var hdr = document.querySelector('.site-header');
+    if (!hdr) return;
+    var threshold = 80;
+    function onScroll() {
+      if (window.scrollY > threshold) hdr.classList.add('is-scrolled');
+      else hdr.classList.remove('is-scrolled');
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
+
+<section class="proj-hero"
+         style="background-image: url('../images/projects/[PROJECT_SLUG]/[PROJECT_HERO_IMAGE]');"
+         aria-label="[PROJECT_HERO_ALT]">
+  <div class="proj-hero-inner">
+    <div class="eyebrow">
+      <span class="tick"></span>
+      <span>[EYEBROW_PRACTICE]</span>
+      <span class="accent">[EYEBROW_YEAR]</span>
+    </div>
+    <h1>[PROJECT_TITLE]</h1>
+    <div class="place">[PROJECT_LOCATION]</div>
+  </div>
+</section>
+
+<section class="proj-metric">
+  <div class="proj-metric-inner">
+    <div class="cell">
+      <span class="label">Program</span>
+      <span class="v">[METRIC_PROGRAM_VALUE]<span class="sub">[METRIC_PROGRAM_SUB]</span></span>
+    </div>
+    <div class="cell">
+      <span class="label">Area</span>
+      <span class="v">[METRIC_AREA_VALUE]<span class="sub">[METRIC_AREA_SUB]</span></span>
+    </div>
+    <div class="cell">
+      <span class="label">Role</span>
+      <span class="v accent">[METRIC_ROLE_VALUE]<span class="sub">[METRIC_ROLE_SUB]</span></span>
+    </div>
+    <div class="cell">
+      <span class="label">At</span>
+      <span class="v">[METRIC_AT_VALUE]<span class="sub">[METRIC_AT_SUB]</span></span>
+    </div>
+  </div>
+</section>
+
+<main>
+
+  <section class="proj-section">
+    <div class="proj-section-inner">
+      <div class="proj-section-head">
+        <span class="num">01</span>
+        <h2>The project</h2>
+        <span class="meta">[SECTION_01_META]</span>
+      </div>
+      <div class="proj-narrative">
+        <div class="pull">In brief</div>
+        <div class="prose">
+[SECTION_01_BODY]
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="proj-section">
+    <div class="proj-section-inner">
+      <div class="proj-section-head">
+        <span class="num">02</span>
+        <h2>My role</h2>
+        <span class="meta">[SECTION_02_META]</span>
+      </div>
+      <div class="proj-narrative">
+        <div class="pull">Contribution</div>
+        <div class="prose">
+[SECTION_02_BODY]
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="proj-section">
+    <div class="proj-section-inner">
+      <div class="proj-section-head">
+        <span class="num">03</span>
+        <h2>Deliverables</h2>
+        <span class="meta">[SECTION_03_COUNT] items &middot; click to enlarge</span>
+      </div>
+      <div class="proj-gallery" id="deliverables-grid">
+[SECTION_03_GALLERY]
+      </div>
+    </div>
+  </section>
+
+  <section class="proj-section">
+    <div class="proj-section-inner">
+      <div class="proj-section-head">
+        <span class="num">04</span>
+        <h2>Credits</h2>
+        <span class="meta">Team &amp; consultants</span>
+      </div>
+      <div class="proj-credits">
+[SECTION_04_CREDITS]
+      </div>
+
+      <div class="proj-foot-nav">
+        <a href="index.html" class="all"><span>&larr; All work</span></a>
+        <a href="../contact.html">Ask about this project &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-bar">
+    <span>[FOOTER_COPYRIGHT]</span>
+    <span class="footer-meta">[CITY], [STATE] &nbsp;&middot;&nbsp; [architect-domain.tld]</span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true"
+     aria-label="Deliverables image viewer" aria-hidden="true">
+  <button type="button" class="lightbox-btn lightbox-close" id="lb-close" aria-label="Close">&times;</button>
+  <button type="button" class="lightbox-btn lightbox-prev"  id="lb-prev"  aria-label="Previous image">&#10094;</button>
+  <button type="button" class="lightbox-btn lightbox-next"  id="lb-next"  aria-label="Next image">&#10095;</button>
+  <div class="lightbox-stage">
+    <div class="lightbox-counter" id="lb-counter">01 / NN</div>
+    <img class="lightbox-img" id="lb-img" src="" alt="">
+    <div class="lightbox-caption">
+      <span class="label" id="lb-label"></span>
+      <span class="desc"  id="lb-desc"></span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

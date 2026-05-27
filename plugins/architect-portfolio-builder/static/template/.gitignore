@@ -1,0 +1,33 @@
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+
+# Editor noise
+.vscode/
+.idea/
+.claude/
+*.swp
+*.swo
+*.bak
+
+# Build/Deploy artifacts (Cloudflare Pages doesn't need these checked in)
+.wrangler/
+dist/
+node_modules/
+
+# Local-only scratch
+/.scratch/
+*.tmp
+
+# Access-control runtime state — must NEVER be committed
+data/tokens.sqlite
+data/tokens.sqlite-journal
+data/tokens.sqlite-wal
+data/tokens.sqlite-shm
+data/*.bak
+
+# PHP / Composer noise (not used today, but cheap to guard against)
+vendor/
+composer.lock

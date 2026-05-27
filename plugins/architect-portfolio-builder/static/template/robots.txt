@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Don't index the access layer — these are forms / admin / verification
+# endpoints that shouldn't surface in search results.
+Disallow: /access/
+Disallow: /data/
+
+# Sitemap location (when one exists)
+# Sitemap: https://[architect-domain.tld]/sitemap.xml

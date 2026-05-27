@@ -1,0 +1,528 @@
+/* =============================================================
+   ACCESS LAYER
+   Loaded by /access/*.php pages and by the inline gating cards
+   on converted project / about / skills pages.
+   Reuses tokens from styles.css (spacing, ink, accent, rule).
+   ============================================================= */
+
+.access-section {
+  padding: var(--space-7) 0 var(--space-6);
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+/* The standalone access card (request / expired / "by request" placeholder) */
+.access-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--rule);
+  padding: var(--space-5);
+}
+.access-card .eyebrow {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: var(--space-3);
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.26em; text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.access-card .eyebrow .tick {
+  width: 32px; height: 1px; background: var(--accent);
+}
+.access-card h1 {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: clamp(28px, 3.2vw, 38px);
+  line-height: 1.1;
+  letter-spacing: -0.022em;
+  color: var(--ink);
+  margin-bottom: var(--space-3);
+}
+.access-card h1 .accent { color: var(--accent); font-weight: 500; }
+.access-card p.lede {
+  font-size: 15px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  max-width: 56ch;
+  margin-bottom: var(--space-4);
+}
+.access-card p.lede:has(+ .note-secondary) { margin-bottom: var(--space-2); }
+.access-card p.note-secondary {
+  font-size: 13px;
+  color: var(--ink-muted);
+  line-height: 1.55;
+  max-width: 56ch;
+  margin-bottom: var(--space-4);
+}
+
+.access-actions {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--rule);
+}
+
+/* Inline "gated section" card sat between hero/metric and §04 on a project page */
+.gated-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--rule);
+  padding: var(--space-5);
+  margin: var(--space-5) 0;
+  text-align: left;
+}
+.gated-card .eyebrow {
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: var(--space-2);
+}
+.gated-card h2 {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: clamp(22px, 2.4vw, 28px);
+  line-height: 1.15;
+  letter-spacing: -0.018em;
+  color: var(--ink);
+  margin-bottom: var(--space-2);
+}
+.gated-card p {
+  font-size: 14.5px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  max-width: 60ch;
+  margin-bottom: var(--space-3);
+}
+.gated-card.expired { border-left: 2px solid #c46a4d; }
+
+/* Buttons — match the existing site language */
+.btn-primary, .btn-secondary, .btn-tiny {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease, transform 120ms ease;
+  text-decoration: none;
+}
+.btn-primary {
+  font-size: 11px;
+  color: var(--bg);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 14px 26px;
+}
+.btn-primary:hover {
+  background: var(--accent-bright, var(--accent));
+  border-color: var(--accent-bright, var(--accent));
+}
+.btn-primary:active { transform: translateY(1px); }
+.btn-primary .arr { transition: transform 200ms ease; }
+.btn-primary:hover .arr { transform: translateX(3px); }
+
+.btn-secondary {
+  font-size: 11px;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  padding: 13px 24px;
+}
+.btn-secondary:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Form styling — mirrors contact form patterns */
+.access-form .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+.access-form .form-field { margin-bottom: var(--space-3); }
+.access-form .form-field label {
+  display: block;
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+.access-form .form-field label .req { color: var(--accent); margin-left: 4px; }
+.access-form .form-field label .opt {
+  color: var(--ink-muted); font-weight: 500;
+  letter-spacing: 0.18em; margin-left: 6px; text-transform: none;
+}
+.access-form .form-field input,
+.access-form .form-field textarea {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--rule-strong);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  padding: 10px 0 12px;
+  outline: none;
+  transition: border-color 180ms ease;
+}
+.access-form .form-field input:focus,
+.access-form .form-field textarea:focus {
+  border-bottom-color: var(--accent);
+}
+.access-form .form-field textarea {
+  min-height: 90px;
+  resize: vertical;
+  line-height: 1.55;
+}
+.access-form .field-error {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #c46a4d;
+}
+.access-form .disclosure {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  max-width: 60ch;
+  margin: var(--space-3) 0;
+}
+.access-form .form-foot {
+  display: flex; align-items: center; justify-content: flex-end;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--rule);
+  margin-top: var(--space-3);
+}
+.form-error {
+  padding: 14px 18px;
+  margin-bottom: var(--space-3);
+  border-left: 2px solid #c46a4d;
+  background: rgba(196, 106, 77, 0.07);
+  font-size: 13.5px;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+/* Honeypot */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px; height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* =============================================================
+   ADMIN DASHBOARD
+   ============================================================= */
+.admin-dash { max-width: 1180px; }
+.admin-head { margin-bottom: var(--space-5); }
+.admin-head .eyebrow {
+  display: flex; align-items: center; gap: 14px;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.26em; text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: var(--space-2);
+}
+.admin-head .eyebrow .tick { width: 32px; height: 1px; background: var(--accent); }
+.admin-head h1 {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: clamp(28px, 3.2vw, 38px);
+  letter-spacing: -0.022em;
+  color: var(--ink);
+}
+.admin-head h1 .accent { color: var(--accent); font-weight: 500; }
+
+.admin-panel {
+  background: var(--bg-elevated);
+  border: 1px solid var(--rule);
+  padding: var(--space-4) var(--space-5);
+  margin-bottom: var(--space-4);
+}
+.admin-panel > summary {
+  cursor: pointer;
+  list-style: none;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: var(--space-3);
+}
+.admin-panel > summary::-webkit-details-marker { display: none; }
+.admin-panel > summary h2 {
+  display: inline;
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 18px;
+  color: var(--ink);
+  letter-spacing: -0.012em;
+}
+.admin-panel > summary .count {
+  color: var(--ink-muted);
+  font-weight: 400;
+  margin-left: 8px;
+  font-size: 14px;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.admin-table thead th {
+  text-align: left;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border-bottom: 1px solid var(--rule);
+  padding: 10px 12px;
+}
+.admin-table tbody td {
+  padding: 12px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-soft);
+  vertical-align: top;
+}
+.admin-table tbody tr:hover td { background: rgba(255,255,255,0.015); }
+.admin-table code {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.admin-table .reason { max-width: 28ch; }
+.admin-table .actions { white-space: nowrap; }
+
+.pill {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+}
+.pill-gated, .pill-approved { color: var(--accent); }
+.pill-public              { color: var(--ink-muted); }
+.pill-expired             { color: #c46a4d; }
+.pill-revoked, .pill-rejected { color: #8a8a8a; }
+
+.btn-tiny {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  padding: 7px 12px;
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  color: var(--ink);
+}
+.btn-tiny:hover { color: var(--accent); border-color: var(--accent); }
+.btn-approve   { color: var(--accent); border-color: var(--accent); }
+.btn-approve:hover { background: var(--accent); color: var(--bg); }
+.btn-reject    { color: #c46a4d; border-color: #c46a4d; }
+.btn-reject:hover { background: #c46a4d; color: var(--bg); }
+
+.inline-form {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 8px;
+}
+.days-input {
+  width: 56px;
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 12px;
+  padding: 6px 8px;
+  text-align: center;
+}
+.days-input:focus { outline: none; border-color: var(--accent); }
+
+.empty {
+  color: var(--ink-muted);
+  font-style: italic;
+  padding: var(--space-2) 0;
+}
+.flash {
+  padding: 12px 18px;
+  margin-bottom: var(--space-3);
+  font-size: 13px;
+  border-left: 2px solid var(--accent);
+  background: rgba(201, 163, 92, 0.06);
+  color: var(--ink);
+}
+.flash-error {
+  border-left-color: #c46a4d;
+  background: rgba(196, 106, 77, 0.07);
+}
+
+/* Stack the request form on small screens */
+@media (max-width: 700px) {
+  .access-form .form-row { grid-template-columns: 1fr; }
+  .access-actions { flex-direction: column; align-items: stretch; }
+  /* But on project-page gated sections, the request button should stay
+     sized to its content and centered rather than stretching to the
+     full column width. iOS Safari was still rendering the button as
+     stretched despite align-items: center on the flex parent — adding
+     explicit align-self + width: auto on the button itself locks it. */
+  .gated-section-body .access-actions { align-items: center; }
+  .gated-section-body .access-actions .btn-primary,
+  .gated-section-body .access-actions .btn-secondary {
+    align-self: center;
+    width: auto;
+    flex: 0 0 auto;
+  }
+  /* Same applies to the .gated-card on the skills page if/when it gets
+     a column-stretch parent (it currently doesn't, but this is cheap
+     defence). */
+  .gated-card .access-actions .btn-primary,
+  .gated-card .access-actions .btn-secondary {
+    align-self: center;
+    width: auto;
+    flex: 0 0 auto;
+  }
+  .admin-table { font-size: 12px; }
+  .admin-table .reason { max-width: 18ch; }
+}
+
+/* =============================================================
+   COLLAPSED GATED SECTIONS — used inline on project pages.
+   Reads as a normal proj-section heading until clicked open.
+   ============================================================= */
+.proj-section-collapsed { padding: 0; }
+/* Use the natural .proj-section + .proj-section { border-top } rule from
+   styles-project.css so the rule above each collapsed row is full-width
+   (matches the rule that separates §04 Credits below). Suppress only the
+   rule between two adjacent collapsed sections so they read as a pair —
+   summary padding below is tuned to keep the gap between rows equal to
+   the gap between bar-and-row. */
+.proj-section-collapsed + .proj-section-collapsed { border-top: 0; }
+
+/* Tighten the gap between adjacent sections when a collapsed row is involved.
+   The default .proj-section has padding: var(--space-6) 0 (56px) which leaves
+   too much dead space hugging a one-line collapsed header. */
+.proj-section:not(.proj-section-collapsed):has(+ .proj-section-collapsed) {
+  padding-bottom: var(--space-3);
+}
+.proj-section-collapsed + .proj-section:not(.proj-section-collapsed) {
+  padding-top: var(--space-3);
+}
+
+.proj-section-collapsed summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 0;
+  margin: 0;  /* override .proj-section-head { margin-bottom: var(--space-4) } */
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: baseline;
+  gap: 18px;
+  transition: color 180ms ease;
+}
+/* Even spacing: top/bottom padding on the first/last collapsed row in a
+   group is doubled so the gap to the bordering rule equals the combined
+   gap (10 + 10) between two adjacent collapsed rows. */
+.proj-section:not(.proj-section-collapsed) + .proj-section-collapsed summary {
+  padding-top: 20px;
+}
+.proj-section-collapsed:has(+ .proj-section:not(.proj-section-collapsed)) summary {
+  padding-bottom: 20px;
+}
+.proj-section-collapsed summary::-webkit-details-marker { display: none; }
+.proj-section-collapsed summary:hover .chevron {
+  border-color: var(--accent);
+}
+.proj-section-collapsed summary:hover h2 {
+  color: var(--ink);
+}
+.proj-section-collapsed summary .num {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.proj-section-collapsed summary h2 {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: clamp(20px, 1.9vw, 28px);
+  letter-spacing: -0.016em;
+  line-height: 1;
+  color: var(--ink-soft);
+  transition: color 180ms ease;
+}
+.proj-section-collapsed summary .meta {
+  color: var(--ink-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.proj-section-collapsed summary .chevron {
+  width: 10px; height: 10px;
+  border-right: 1.5px solid var(--ink-soft);
+  border-bottom: 1.5px solid var(--ink-soft);
+  transform: rotate(45deg);
+  transition: transform 200ms ease, border-color 180ms ease;
+  margin-bottom: 4px;
+}
+.proj-section-collapsed details[open] summary .chevron {
+  transform: rotate(-135deg);
+}
+.gated-section:not([open]) .gated-section-body { display: none; }
+.gated-section-body {
+  padding: 0 0 var(--space-5);
+}
+.gated-section-body p {
+  font-size: 14.5px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  max-width: 60ch;
+  margin-bottom: var(--space-3);
+}
+.gated-section-body .access-actions {
+  border-top: 0;
+  padding-top: 0;
+}
+/* Outlined-pill treatment for the in-section request button — mirrors the
+   .pill .pill-gated chip on the admin dashboard. */
+.gated-section-body .btn-primary {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+.gated-section-body .btn-primary:hover {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+.gated-section.expired .gated-section-body {
+  border-left: 2px solid #c46a4d;
+  padding-left: var(--space-3);
+}
+
+/* Skills page "Gated content" card — match the outlined-pill request
+   button used inside project gated sections. */
+.gated-card .btn-primary {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+.gated-card .btn-primary:hover {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+
+@media (max-width: 700px) {
+  .proj-section-collapsed summary {
+    grid-template-columns: auto 1fr auto;
+    gap: 12px;
+  }
+  .proj-section-collapsed summary .meta { display: none; }
+}

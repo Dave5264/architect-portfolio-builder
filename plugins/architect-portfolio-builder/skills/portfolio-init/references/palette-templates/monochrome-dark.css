@@ -1,0 +1,24 @@
+/* monochrome-dark
+ * Near-black background, soft-white text, single off-white accent.
+ * Drop-in override of the design tokens defined in styles.css :root.
+ */
+:root {
+  /* Surface */
+  --bg:            #0f1012;
+  --bg-elevated:   #181a1d;
+  --bg-hover:      #20232a;
+  --rule:          #2a2c30;
+  --rule-strong:   #3a3c41;
+
+  /* Ink */
+  --ink:           #f1f1ee;
+  --ink-soft:      #c3c3be;
+  --ink-muted:     #8b8b85;
+  --ink-faint:     #5a5a54;
+
+  /* Accent — soft white, used as the single highlight color */
+  --accent:        #f1f1ee;
+  --accent-bright: #ffffff;
+  --accent-soft:   #a8a8a3;
+  --accent-glow:   rgba(241, 241, 238, 0.10);
+}

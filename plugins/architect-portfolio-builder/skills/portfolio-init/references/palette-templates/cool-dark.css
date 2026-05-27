@@ -1,0 +1,24 @@
+/* cool-dark
+ * Slate-dark surface, cool grays, ice-blue accent.
+ * Cousin of warm-dark, tuned to a cooler color temperature.
+ */
+:root {
+  /* Surface */
+  --bg:            #161a22;
+  --bg-elevated:   #1f2530;
+  --bg-hover:      #262d3a;
+  --rule:          #2f3744;
+  --rule-strong:   #404a5a;
+
+  /* Ink */
+  --ink:           #e8ecf2;
+  --ink-soft:      #b2b9c5;
+  --ink-muted:     #7c8493;
+  --ink-faint:     #515866;
+
+  /* Accent — cool steel blue */
+  --accent:        #7eaedd;
+  --accent-bright: #9bc1e6;
+  --accent-soft:   #4f88c2;
+  --accent-glow:   rgba(126, 174, 221, 0.12);
+}

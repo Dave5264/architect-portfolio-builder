@@ -1,0 +1,24 @@
+/* high-contrast-dark
+ * Maximal contrast. Pure black, pure white, single saturated accent.
+ * Use when accessibility / dense data / legibility take priority over warmth.
+ */
+:root {
+  /* Surface */
+  --bg:            #000000;
+  --bg-elevated:   #0c0c0c;
+  --bg-hover:      #181818;
+  --rule:          #2a2a2a;
+  --rule-strong:   #4a4a4a;
+
+  /* Ink */
+  --ink:           #ffffff;
+  --ink-soft:      #d0d0d0;
+  --ink-muted:     #9a9a9a;
+  --ink-faint:     #666666;
+
+  /* Accent — saturated yellow (WCAG-friendly on pure black) */
+  --accent:        #ffd400;
+  --accent-bright: #ffe14d;
+  --accent-soft:   #b89a00;
+  --accent-glow:   rgba(255, 212, 0, 0.18);
+}

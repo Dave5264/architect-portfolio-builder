@@ -1,0 +1,24 @@
+/* warm-dark
+ * Warm dark surface, muted highlights, amber accent.
+ * Matches the original portfolio's antique-brass-on-warm-dark feel exactly.
+ */
+:root {
+  /* Surface */
+  --bg:            #1c1d20;
+  --bg-elevated:   #25272a;
+  --bg-hover:      #2b2d31;
+  --rule:          #34363a;
+  --rule-strong:   #44464b;
+
+  /* Ink */
+  --ink:           #ececea;
+  --ink-soft:      #b8b8b3;
+  --ink-muted:     #82827d;
+  --ink-faint:     #56564f;
+
+  /* Accent — refined antique brass */
+  --accent:        #c9a35c;
+  --accent-bright: #d8b674;
+  --accent-soft:   #8a7340;
+  --accent-glow:   rgba(201, 163, 92, 0.12);
+}

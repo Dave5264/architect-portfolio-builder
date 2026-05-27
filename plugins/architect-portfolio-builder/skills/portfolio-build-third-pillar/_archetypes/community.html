@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[PAGE_TITLE] &mdash; [OWNER_NAME], [OWNER_CREDENTIAL]</title>
+<meta name="description" content="[PAGE_TITLE] &mdash; engagement, civic projects, partner organizations, and equity practice of [OWNER_NAME], [OWNER_CREDENTIAL].">
+<link rel="icon" type="image/svg+xml" href="images/graphics/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles-skills.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="wordmark">[OWNER_NAME_CAPS]<span class="ra">, [OWNER_CREDENTIAL]</span></a>
+    <nav class="primary-nav">
+      <a href="index.html">Work</a>
+      <a href="about.html">About</a>
+      <a href="[ARCHETYPE_SLUG].html" class="active">[PAGE_TITLE]</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="skills-wrap">
+
+  <!-- TOP -->
+  <section class="skills-top">
+    <div class="skills-id">
+      <div class="eyebrow">
+        <span class="tick"></span>
+        <span>[PAGE_TITLE]</span>
+        <span>[CURRENT_YEAR]</span>
+      </div>
+      <h1>[PAGE_H1]</h1>
+      [PAGE_LEDE]
+    </div>
+    <dl class="skills-meta">
+      <div class="meta-row">
+        <dt>Communities served</dt><dd>[META_VAL_1]</dd>
+        <dt>Role</dt><dd>[META_VAL_2]</dd>
+        <dt>Engagement framework</dt><dd class="accent">[META_VAL_3]</dd>
+        <dt>Affiliations</dt><dd>[META_VAL_4]</dd>
+        <dt>Based in</dt><dd>[META_VAL_5]</dd>
+      </div>
+    </dl>
+  </section>
+
+  <!-- SECTION SLOT 01 -->
+  <!-- SECTION_SLOT_01_START -->
+  <section class="skills-section">
+    <div class="skills-section-head">
+      <span class="num">[SECTION_01_NUM]</span>
+      <h2>[SECTION_01_TITLE]</h2>
+      <span class="meta">Listening &amp; co-design</span>
+    </div>
+    <div class="skill-group">
+      <div class="prose">
+        [SECTION_01_BODY]
+      </div>
+    </div>
+  </section>
+  <!-- SECTION_SLOT_01_END -->
+
+  <!-- SECTION SLOT 02 -->
+  <!-- SECTION_SLOT_02_START -->
+  <section class="skills-section">
+    <div class="skills-section-head">
+      <span class="num">[SECTION_02_NUM]</span>
+      <h2>[SECTION_02_TITLE]</h2>
+      <span class="meta">Standing relationships</span>
+    </div>
+    <div class="skill-group">
+      <div class="prose">
+        [SECTION_02_BODY]
+      </div>
+    </div>
+  </section>
+  <!-- SECTION_SLOT_02_END -->
+
+  <!-- SECTION SLOT 03 -->
+  <!-- SECTION_SLOT_03_START -->
+  <section class="skills-section">
+    <div class="skills-section-head">
+      <span class="num">[SECTION_03_NUM]</span>
+      <h2>[SECTION_03_TITLE]</h2>
+      <span class="meta">Mission-aligned capacity</span>
+    </div>
+    <div class="skill-group">
+      <div class="prose">
+        [SECTION_03_BODY]
+      </div>
+    </div>
+  </section>
+  <!-- SECTION_SLOT_03_END -->
+
+  <!-- SECTION SLOT 04 -->
+  <!-- SECTION_SLOT_04_START -->
+  <section class="skills-section">
+    <div class="skills-section-head">
+      <span class="num">[SECTION_04_NUM]</span>
+      <h2>[SECTION_04_TITLE]</h2>
+      <span class="meta">Built &amp; in progress</span>
+    </div>
+    <div class="skill-group">
+      <div class="prose">
+        [SECTION_04_BODY]
+      </div>
+    </div>
+  </section>
+  <!-- SECTION_SLOT_04_END -->
+
+  <!-- SECTION SLOT 05 -->
+  <!-- SECTION_SLOT_05_START -->
+  <section class="skills-section">
+    <div class="skills-section-head">
+      <span class="num">[SECTION_05_NUM]</span>
+      <h2>[SECTION_05_TITLE]</h2>
+      <span class="meta">Outcomes &amp; measures</span>
+    </div>
+    <div class="skill-group">
+      <div class="prose">
+        [SECTION_05_BODY]
+      </div>
+    </div>
+  </section>
+  <!-- SECTION_SLOT_05_END -->
+
+  [EXTRA_SECTIONS]
+
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-bar">
+    <span>&copy; [CURRENT_YEAR] [OWNER_NAME], [OWNER_CREDENTIAL]</span>
+    <span class="footer-meta">[LOCATION_SUMMARY] &nbsp;&middot;&nbsp; [SITE_DOMAIN]</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var hdr = document.querySelector('.site-header');
+    if (!hdr) return;
+    var threshold = 80;
+    function onScroll() {
+      if (window.scrollY > threshold) hdr.classList.add('is-scrolled');
+      else hdr.classList.remove('is-scrolled');
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
+
+</body>
+</html>

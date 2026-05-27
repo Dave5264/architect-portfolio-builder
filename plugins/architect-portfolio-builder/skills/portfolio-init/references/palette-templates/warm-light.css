@@ -1,0 +1,25 @@
+/* warm-light
+ * Cream / paper background, warm grayscale, brass accent.
+ * Closest in spirit to the original portfolio's antique-brass palette,
+ * inverted to a light surface.
+ */
+:root {
+  /* Surface */
+  --bg:            #f8f4ec;
+  --bg-elevated:   #f1ebdc;
+  --bg-hover:      #e8e0cc;
+  --rule:          #dccfae;
+  --rule-strong:   #b8a878;
+
+  /* Ink */
+  --ink:           #2a2620;
+  --ink-soft:      #56504a;
+  --ink-muted:     #7e7770;
+  --ink-faint:     #aaa49b;
+
+  /* Accent — refined antique brass */
+  --accent:        #b08434;
+  --accent-bright: #c9a35c;
+  --accent-soft:   #8a6624;
+  --accent-glow:   rgba(176, 132, 52, 0.12);
+}

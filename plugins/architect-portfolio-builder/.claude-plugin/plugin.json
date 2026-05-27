@@ -1,0 +1,13 @@
+{
+  "name": "architect-portfolio-builder",
+  "version": "1.0.0",
+  "description": "Build an architect portfolio website end-to-end from a guided HTML onboarding wizard. Bundles 4 skills (init, build-third-pillar, add-project, verify-clean) plus a sanitized site template and a local onboarding wizard.",
+  "author": "Dave O'Black <doblack@gmail.com>",
+  "license": "MIT",
+  "keywords": ["portfolio", "architect", "website", "static-site", "onboarding", "wizard"],
+  "homepage": "https://github.com/dave5264/architect-portfolio-builder",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dave5264/architect-portfolio-builder"
+  }
+}

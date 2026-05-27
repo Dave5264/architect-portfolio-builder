@@ -1,0 +1,526 @@
+/* =============================================================
+   PROJECT PAGE — D. [ARCHITECT_NAME_LAST]
+   Loaded after styles.css. Editorial-lean: full-bleed hero,
+   tight metric block, narrative, gallery, credits.
+   ============================================================= */
+
+/* ---------- Header (transparent over hero, tints on scroll) ---------- */
+/* Re-uses the .hero-bleed pattern from styles-landing.css so nav floats
+   over the project hero image. */
+body.proj .site-header {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: none;
+  transition: background 220ms ease, border-color 220ms ease, backdrop-filter 220ms ease;
+}
+body.proj .site-header.is-scrolled {
+  background: rgba(28, 29, 32, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rule);
+}
+body.proj .site-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(28,29,32,0.7) 0%, rgba(28,29,32,0.25) 60%, transparent 100%);
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity 220ms ease;
+}
+body.proj .site-header.is-scrolled::after { opacity: 0; }
+
+/* ---------- Page chrome — back to Work link ---------- */
+.proj-chrome {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 22px var(--container-pad) 0;
+  position: relative;
+  z-index: 5;
+}
+.proj-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  transition: color 180ms ease;
+}
+.proj-back:hover { color: var(--accent); }
+.proj-back .arr { display: inline-block; transition: transform 180ms ease; }
+.proj-back:hover .arr { transform: translateX(-3px); }
+
+/* ---------- HERO — full-bleed ---------- */
+.proj-hero {
+  position: relative;
+  width: 100%;
+  margin-top: -1px;
+  min-height: 580px;
+  background: var(--bg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.proj-hero::before {
+  /* Vertical gradient so the eyebrow + title read against the photo.
+     Strengthened 2026-05-25: extends the dark band up through the h1 zone
+     (was 0.62 / 0 / 0 / 0.78 at 0/22/55/100 — failed on bright-sky photos). */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg,
+      rgba(28,29,32,0.72) 0%,
+      rgba(28,29,32,0.10) 24%,
+      rgba(28,29,32,0.0)  42%,
+      rgba(28,29,32,0.30) 58%,
+      rgba(28,29,32,0.72) 78%,
+      rgba(28,29,32,0.94) 100%);
+  pointer-events: none;
+}
+.proj-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: var(--container-max);
+  width: 100%;
+  margin: 0 auto;
+  padding: 80px var(--container-pad) 10px;
+  display: flex;
+  flex-direction: column;
+}
+.proj-hero-inner h1    { order: 1; }
+.proj-hero-inner .place   { order: 2; }
+.proj-hero-inner .eyebrow {
+  order: 3;
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+.proj-hero .eyebrow {
+  display: flex; align-items: center; gap: 14px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: var(--space-2);
+  text-shadow: 0 1px 4px rgba(0,0,0,0.85);
+}
+.proj-hero .eyebrow .tick { width: 32px; height: 1px; background: var(--accent); }
+.proj-hero .eyebrow .accent { color: var(--accent); }
+.proj-hero h1 {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: clamp(34px, 4.2vw, 56px);
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  color: var(--ink);
+  max-width: 22ch;
+  text-shadow: 0 2px 14px rgba(0,0,0,0.85), 0 1px 4px rgba(0,0,0,0.55);
+}
+.proj-hero h1 .accent { color: var(--accent); }
+.proj-hero .place {
+  margin-top: var(--space-2);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+  text-shadow: 0 1px 6px rgba(0,0,0,0.85), 0 1px 2px rgba(0,0,0,0.6);
+}
+
+/* ---------- Metric block — sits directly under hero ---------- */
+.proj-metric {
+  border-bottom: 1px solid var(--rule);
+  padding: var(--space-5) 0 var(--space-4);
+}
+.proj-metric-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-pad);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+}
+.proj-metric .cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 14px;
+  border-left: 1px solid var(--rule);
+}
+.proj-metric .cell:first-child { border-left: 2px solid var(--accent); }
+.proj-metric .cell .label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.proj-metric .cell .v {
+  font-size: 14px;
+  color: var(--ink);
+  line-height: 1.45;
+}
+.proj-metric .cell .v.accent { color: var(--accent); }
+.proj-metric .cell .v .sub {
+  display: block;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+/* ---------- Narrative ---------- */
+.proj-section {
+  padding: var(--space-6) 0;
+}
+.proj-section + .proj-section { border-top: 1px solid var(--rule); }
+.proj-section-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-pad);
+}
+.proj-section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  margin-bottom: var(--space-4);
+}
+.proj-section-head .num {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.proj-section-head h2 {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: clamp(20px, 1.9vw, 28px);
+  letter-spacing: -0.016em;
+  color: var(--ink);
+  flex: 1;
+}
+.proj-section-head .meta {
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.proj-narrative {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: var(--space-6);
+  align-items: start;
+}
+.proj-narrative .pull {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase;
+  color: var(--accent);
+  padding-top: 4px;
+}
+.proj-narrative .prose {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  max-width: 64ch;
+}
+.proj-narrative .prose p + p { margin-top: 0.85em; }
+.proj-narrative .prose strong { color: var(--ink); font-weight: 500; }
+.proj-narrative .prose .accent { color: var(--accent); font-weight: 500; }
+
+/* ---------- Deliverables — uniform 4-col square grid ---------- */
+.proj-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.gal-item {
+  position: relative;
+  background: #15171a;
+  border: 1px solid var(--rule);
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  cursor: zoom-in;
+  transition: border-color 200ms ease, transform 220ms ease;
+}
+.gal-item:hover {
+  border-color: var(--accent-soft);
+  transform: translateY(-2px);
+}
+.gal-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms ease;
+}
+.gal-item:hover img { transform: scale(1.04); }
+
+/* Solid tinted bar at bottom — readable caption */
+.gal-item .caption {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 10px 12px 11px;
+  background: rgba(20, 21, 24, 0.88);
+  border-top: 1px solid var(--rule);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  pointer-events: none;
+}
+.gal-item .caption .label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.gal-item .caption .desc {
+  font-size: 11.5px;
+  color: var(--ink);
+  line-height: 1.35;
+  /* Single-line ellipsis when tight */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* ---------- Lightbox ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(12, 13, 16, 0.96);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 80px 100px;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+.lightbox.is-open {
+  display: flex;
+  opacity: 1;
+}
+.lightbox-stage {
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lightbox-img {
+  display: block;
+  /* Stage stays consistent — undersized images get scaled UP by the browser
+     so navigating the lightbox doesn't visually jump. Image processing should
+     also upscale anything below ~1200 px long edge before saving (see README). */
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 200px);
+  min-width: min(60vw, 900px);
+  min-height: min(50vh, 540px);
+  object-fit: contain;
+  background: #0a0a0c;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.55);
+}
+.lightbox-caption {
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  padding: 14px 20px 14px;
+  background: rgba(20, 21, 24, 0.92);
+  border-top: 1px solid var(--rule);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.lightbox-caption .label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.lightbox-caption .desc {
+  font-size: 13.5px;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.lightbox-counter {
+  position: absolute;
+  top: -36px;
+  left: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Arrows + close */
+.lightbox-btn {
+  position: absolute;
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  color: var(--ink);
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
+  z-index: 5;
+}
+.lightbox-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(201, 163, 92, 0.06);
+}
+.lightbox-prev { top: 50%; left: 20px; transform: translateY(-50%); }
+.lightbox-next { top: 50%; right: 20px; transform: translateY(-50%); }
+.lightbox-close { top: 20px; right: 20px; }
+
+/* Disabled arrow at boundaries — visually subdued */
+.lightbox-btn[disabled] {
+  opacity: 0.25;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* Prevent background scroll when lightbox open */
+body.lightbox-open { overflow: hidden; }
+
+/* ---------- Credits ----------
+   Use CSS multi-column so blocks pack top-to-bottom, then continue in
+   column 2 — naturally balanced. CSS Grid (the previous layout) forced
+   every row to the height of its tallest item, leaving large empty gaps
+   under short blocks when paired with a long bulleted "My contributions"
+   block. break-inside: avoid keeps each cred-block intact. */
+.proj-credits {
+  column-count: 2;
+  column-gap: var(--space-5);
+}
+/* Per-page opt-out: pages with very lopsided block heights (e.g. only 3
+   blocks, or one tiny right-column block) read better as a single column. */
+.proj-credits.proj-credits-single { column-count: 1; }
+.cred-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid var(--rule);
+  padding-top: 12px;
+  break-inside: avoid;
+  margin-bottom: var(--space-4);
+}
+.cred-block .label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.cred-block .v {
+  font-size: 13.5px;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.cred-block .v .sub {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-top: 4px;
+}
+.cred-block ul { display: flex; flex-direction: column; gap: 4px; }
+.cred-block li {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  padding-left: 14px;
+  position: relative;
+}
+.cred-block li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0.65em;
+  width: 6px; height: 1px;
+  background: var(--accent);
+}
+
+/* ---------- Bottom nav — prev/next/back ---------- */
+.proj-foot-nav {
+  margin-top: var(--space-5);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.proj-foot-nav a {
+  color: var(--ink-soft);
+  transition: color 180ms ease;
+}
+.proj-foot-nav a:hover { color: var(--accent); }
+.proj-foot-nav .all {
+  color: var(--accent);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .proj-hero { min-height: 460px; }
+  .proj-metric-inner { grid-template-columns: repeat(2, 1fr); }
+  .proj-narrative { grid-template-columns: 1fr; gap: var(--space-3); }
+  .proj-gallery { grid-template-columns: repeat(3, 1fr); }
+  .proj-credits { column-count: 1; }
+  .lightbox { padding: 50px 60px 80px; }
+}
+@media (max-width: 720px) {
+  .proj-hero { min-height: 380px; }
+  .proj-metric-inner { grid-template-columns: 1fr; }
+  .proj-gallery { grid-template-columns: repeat(2, 1fr); }
+
+  /* Hide the brass tick before the eyebrow text on mobile — once the
+     eyebrow drops to the bottom row it reads as a stray accent at small
+     widths. Desktop keeps the tick. */
+  .proj-hero .eyebrow .tick { display: none; }
+
+  /* Mobile-only: boost ALL hero text shadows. Photos with bright content
+     (lit windows, sky highlights, light walls) leave the lighter text
+     under-contrasted on a phone screen even with the gradient scrim. */
+  .proj-hero .eyebrow {
+    text-shadow:
+      0 0 10px rgba(0,0,0,0.95),
+      0 2px 6px rgba(0,0,0,0.95),
+      0 1px 2px rgba(0,0,0,0.9);
+  }
+  .proj-hero h1 {
+    text-shadow:
+      0 0 18px rgba(0,0,0,0.85),
+      0 3px 10px rgba(0,0,0,0.95),
+      0 1px 3px rgba(0,0,0,0.9);
+  }
+  .proj-hero .place {
+    text-shadow:
+      0 0 8px rgba(0,0,0,0.95),
+      0 2px 6px rgba(0,0,0,0.95),
+      0 1px 2px rgba(0,0,0,0.85);
+  }
+}
