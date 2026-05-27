@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif">
+  <!-- background -->
+  <rect width="1600" height="900" fill="#f4ede1"/>
+
+  <!-- top title bar -->
+  <text x="60" y="58" font-size="34" font-weight="600" fill="#26221d" letter-spacing="-0.5">architect-portfolio-builder</text>
+  <text x="60" y="84" font-size="16" fill="#7a6a55" letter-spacing="0.3">From a 20-question wizard to a working architect&#39;s portfolio website — free, open-source, runs locally.</text>
+
+  <!-- right-side install hint -->
+  <text x="1540" y="58" text-anchor="end" font-size="13" fill="#7a6a55" letter-spacing="0.2">github.com/dave5264/architect-portfolio-builder</text>
+  <text x="1540" y="80" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#937e62">/plugin install architect-portfolio-builder</text>
+
+  <!-- LEFT PANEL: wizard mockup -->
+  <rect x="60" y="100" width="700" height="740" rx="14" fill="#faf9f6" stroke="#e3d9c4" stroke-width="1"/>
+  <g>
+    <!-- progress bar -->
+    <rect x="60" y="100" width="700" height="44" fill="#faf9f6"/>
+    <text x="92" y="130" font-size="11" letter-spacing="3" fill="#937e62" font-weight="600">PORTFOLIO · ONBOARDING</text>
+    <text x="728" y="130" text-anchor="end" font-size="11" letter-spacing="2" fill="#a89a82">2 / 19</text>
+    <line x1="60" y1="144" x2="760" y2="144" stroke="#e3d9c4" stroke-width="1"/>
+    <line x1="60" y1="144" x2="135" y2="144" stroke="#26221d" stroke-width="2"/>
+
+    <!-- wizard body content -->
+    <text x="92" y="190" font-size="11" letter-spacing="3" fill="#937e62" font-weight="500">STEP 2 · PALETTE</text>
+    <text x="92" y="232" font-size="32" font-weight="500" fill="#26221d" letter-spacing="-0.4">Pick a palette.</text>
+    <text x="92" y="262" font-size="14" fill="#7a6a55">Eight curated combinations. You can override hex values later.</text>
+
+    <!-- palette swatches -->
+    <!-- Row 1 -->
+    <g transform="translate(92, 296)">
+      <!-- monochrome light -->
+      <rect width="200" height="92" fill="#fafaf8" stroke="#26221d" stroke-width="0.5" rx="3"/>
+      <rect x="14" y="18" width="22" height="22" rx="2" fill="#1a1a1a"/>
+      <rect x="40" y="18" width="22" height="22" rx="2" fill="#6e6e6e"/>
+      <rect x="66" y="18" width="22" height="22" rx="2" fill="#fafaf8" stroke="#cccccc" stroke-width="0.5"/>
+      <text x="14" y="62" font-size="13" font-weight="500" fill="#26221d">Monochrome Light</text>
+      <text x="14" y="78" font-size="11" fill="#7a6a55">Light · cool</text>
+    </g>
+    <g transform="translate(304, 296)">
+      <!-- warm light (selected) -->
+      <rect width="200" height="92" fill="#f4ede1" stroke="#26221d" stroke-width="2" rx="3"/>
+      <rect x="14" y="18" width="22" height="22" rx="2" fill="#26221d"/>
+      <rect x="40" y="18" width="22" height="22" rx="2" fill="#937e62"/>
+      <rect x="66" y="18" width="22" height="22" rx="2" fill="#f4ede1" stroke="#cccccc" stroke-width="0.5"/>
+      <text x="14" y="62" font-size="13" font-weight="500" fill="#26221d">Warm Neutral Light</text>
+      <text x="14" y="78" font-size="11" fill="#7a6a55">Light · warm</text>
+      <!-- checkmark -->
+      <circle cx="180" cy="22" r="9" fill="#26221d"/>
+      <path d="M175 22 L179 26 L185 18" stroke="#f4ede1" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(516, 296)">
+      <!-- cool light -->
+      <rect width="200" height="92" fill="#eef1f5" stroke="#26221d" stroke-width="0.5" rx="3"/>
+      <rect x="14" y="18" width="22" height="22" rx="2" fill="#1a2230"/>
+      <rect x="40" y="18" width="22" height="22" rx="2" fill="#4f6585"/>
+      <rect x="66" y="18" width="22" height="22" rx="2" fill="#eef1f5" stroke="#cccccc" stroke-width="0.5"/>
+      <text x="14" y="62" font-size="13" font-weight="500" fill="#26221d">Cool Neutral Light</text>
+      <text x="14" y="78" font-size="11" fill="#7a6a55">Light · cool</text>
+    </g>
+
+    <!-- Row 2 -->
+    <g transform="translate(92, 402)">
+      <rect width="200" height="92" fill="#131313" stroke="#26221d" stroke-width="0.5" rx="3"/>
+      <rect x="14" y="18" width="22" height="22" rx="2" fill="#ececea"/>
+      <rect x="40" y="18" width="22" height="22" rx="2" fill="#82827d"/>
+      <rect x="66" y="18" width="22" height="22" rx="2" fill="#131313" stroke="#444" stroke-width="0.5"/>
+      <text x="14" y="62" font-size="13" font-weight="500" fill="#ececea">Monochrome Dark</text>
+      <text x="14" y="78" font-size="11" fill="#a89a82">Dark · cool</text>
+    </g>
+    <g transform="translate(304, 402)">
+      <rect width="200" height="92" fill="#1c1d20" stroke="#26221d" stroke-width="0.5" rx="3"/>
+      <rect x="14" y="18" width="22" height="22" rx="2" fill="#ece3d4"/>
+      <rect x="40" y="18" width="22" height="22" rx="2" fill="#c9a35c"/>
+      <rect x="66" y="18" width="22" height="22" rx="2" fill="#1c1d20" stroke="#444" stroke-width="0.5"/>
+      <text x="14" y="62" font-size="13" font-weight="500" fill="#ece3d4">Warm Neutral Dark</text>
+      <text x="14" y="78" font-size="11" fill="#a89a82">Dark · warm</text>
+    </g>
+    <g transform="translate(516, 402)">
+      <rect width="200" height="92" fill="#fbf7f0" stroke="#26221d" stroke-width="0.5" rx="3"/>
+      <rect x="14" y="18" width="22" height="22" rx="2" fill="#1a1a1a"/>
+      <rect x="40" y="18" width="22" height="22" rx="2" fill="#b04a23"/>
+      <rect x="66" y="18" width="22" height="22" rx="2" fill="#fbf7f0" stroke="#cccccc" stroke-width="0.5"/>
+      <text x="14" y="62" font-size="13" font-weight="500" fill="#26221d">Editorial</text>
+      <text x="14" y="78" font-size="11" fill="#7a6a55">Off-white + accent</text>
+    </g>
+
+    <!-- nav line -->
+    <line x1="92" y1="540" x2="728" y2="540" stroke="#e3d9c4" stroke-width="1"/>
+
+    <!-- custom hex inputs -->
+    <text x="92" y="572" font-size="13" font-weight="500" fill="#26221d">Customize with hex (optional)</text>
+    <g transform="translate(92, 588)">
+      <text font-size="11" fill="#937e62" y="20">Primary</text>
+      <rect x="0" y="28" width="200" height="36" fill="none" stroke="#e3d9c4" rx="3"/>
+      <text x="14" y="51" font-family="ui-monospace, monospace" font-size="13" fill="#a89a82">#26221d</text>
+    </g>
+    <g transform="translate(316, 588)">
+      <text font-size="11" fill="#937e62" y="20">Accent</text>
+      <rect x="0" y="28" width="200" height="36" fill="none" stroke="#e3d9c4" rx="3"/>
+      <text x="14" y="51" font-family="ui-monospace, monospace" font-size="13" fill="#a89a82">#937e62</text>
+    </g>
+
+    <!-- footer buttons -->
+    <line x1="60" y1="780" x2="760" y2="780" stroke="#e3d9c4" stroke-width="1"/>
+    <g transform="translate(92, 800)">
+      <text font-size="13" fill="#7a6a55" y="20">← Back</text>
+    </g>
+    <g transform="translate(560, 796)">
+      <rect width="148" height="36" fill="#26221d" rx="3"/>
+      <text x="74" y="23" text-anchor="middle" font-size="13" font-weight="500" fill="#f4ede1">Continue →</text>
+    </g>
+  </g>
+
+  <!-- panel label -->
+  <text x="60" y="876" font-size="11" letter-spacing="3" fill="#937e62" font-weight="600">1 · ANSWER 20 QUESTIONS LOCALLY</text>
+
+  <!-- RIGHT PANEL: rendered portfolio mockup -->
+  <rect x="840" y="100" width="700" height="740" rx="14" fill="#f4ede1" stroke="#e3d9c4" stroke-width="1"/>
+  <g>
+    <!-- header / wordmark -->
+    <text x="876" y="148" font-size="18" font-weight="500" fill="#26221d" letter-spacing="0.3">Maya Chen<tspan font-size="14" fill="#937e62">, RA</tspan></text>
+    <g transform="translate(1240, 148)" font-size="13" fill="#26221d" letter-spacing="0.5">
+      <text x="0">Work</text>
+      <text x="60">Community</text>
+      <text x="160">About</text>
+      <text x="220">Contact</text>
+    </g>
+    <line x1="876" y1="178" x2="1504" y2="178" stroke="#e3d9c4" stroke-width="0.5"/>
+
+    <!-- HERO -->
+    <text x="876" y="240" font-size="44" font-weight="500" fill="#26221d" letter-spacing="-0.5">Community-rooted</text>
+    <text x="876" y="284" font-size="44" font-weight="500" fill="#26221d" letter-spacing="-0.5">civic architecture.</text>
+    <text x="876" y="324" font-size="15" fill="#7a6a55">Designed in conversation with the people who use it.</text>
+
+    <!-- byline + cred -->
+    <text x="876" y="358" font-size="11" letter-spacing="3" fill="#937e62" font-weight="600">OAKLAND, CA · MAYACHEN.DESIGN</text>
+
+    <!-- featured projects grid heading -->
+    <line x1="876" y1="395" x2="1504" y2="395" stroke="#e3d9c4" stroke-width="0.5"/>
+    <text x="876" y="420" font-size="11" letter-spacing="3" fill="#937e62" font-weight="600">FEATURED WORK</text>
+
+    <!-- project card 1 -->
+    <g transform="translate(876, 442)">
+      <rect width="300" height="180" fill="#937e62" rx="2"/>
+      <!-- abstract architectural lines suggesting a library facade -->
+      <line x1="20" y1="60" x2="280" y2="60" stroke="#f4ede1" stroke-width="0.5" opacity="0.4"/>
+      <line x1="20" y1="100" x2="280" y2="100" stroke="#f4ede1" stroke-width="0.5" opacity="0.4"/>
+      <line x1="20" y1="140" x2="280" y2="140" stroke="#f4ede1" stroke-width="0.5" opacity="0.4"/>
+      <rect x="40" y="38" width="22" height="120" fill="none" stroke="#f4ede1" stroke-width="0.5" opacity="0.5"/>
+      <rect x="80" y="38" width="22" height="120" fill="none" stroke="#f4ede1" stroke-width="0.5" opacity="0.5"/>
+      <rect x="120" y="38" width="22" height="120" fill="none" stroke="#f4ede1" stroke-width="0.5" opacity="0.5"/>
+      <rect x="160" y="38" width="22" height="120" fill="none" stroke="#f4ede1" stroke-width="0.5" opacity="0.5"/>
+      <rect x="200" y="38" width="22" height="120" fill="none" stroke="#f4ede1" stroke-width="0.5" opacity="0.5"/>
+      <rect x="240" y="38" width="22" height="120" fill="none" stroke="#f4ede1" stroke-width="0.5" opacity="0.5"/>
+      <!-- caption -->
+      <text x="0" y="202" font-size="13" font-weight="500" fill="#26221d">Westwood Branch Library</text>
+      <text x="0" y="220" font-size="11" fill="#937e62">Civic · 8,400 gsf · 2024</text>
+    </g>
+
+    <!-- project card 2 -->
+    <g transform="translate(1204, 442)">
+      <rect width="300" height="180" fill="#7a6a55" rx="2"/>
+      <!-- abstract massing suggesting a youth center -->
+      <polygon points="20,160 70,80 130,110 180,60 260,90 280,160" fill="#937e62" opacity="0.5"/>
+      <polygon points="20,160 70,80 130,110 180,60 260,90 280,160" fill="none" stroke="#f4ede1" stroke-width="0.5" opacity="0.6"/>
+      <line x1="20" y1="160" x2="280" y2="160" stroke="#f4ede1" stroke-width="1" opacity="0.7"/>
+      <circle cx="150" cy="40" r="14" fill="#f4ede1" opacity="0.7"/>
+      <!-- caption -->
+      <text x="0" y="202" font-size="13" font-weight="500" fill="#26221d">San Leandro Youth Center</text>
+      <text x="0" y="220" font-size="11" fill="#937e62">Civic · 12,200 gsf · 2025</text>
+    </g>
+
+    <!-- bottom strip -->
+    <g transform="translate(876, 706)">
+      <rect width="140" height="86" fill="#937e62" opacity="0.8" rx="2"/>
+      <line x1="30" y1="20" x2="110" y2="20" stroke="#f4ede1" stroke-width="0.5" opacity="0.5"/>
+      <line x1="30" y1="44" x2="110" y2="44" stroke="#f4ede1" stroke-width="0.5" opacity="0.5"/>
+      <line x1="30" y1="68" x2="110" y2="68" stroke="#f4ede1" stroke-width="0.5" opacity="0.5"/>
+    </g>
+    <g transform="translate(1024, 706)">
+      <rect width="140" height="86" fill="#7a6a55" opacity="0.8" rx="2"/>
+      <circle cx="70" cy="35" r="22" fill="none" stroke="#f4ede1" stroke-width="0.5" opacity="0.6"/>
+      <line x1="20" y1="70" x2="120" y2="70" stroke="#f4ede1" stroke-width="0.5" opacity="0.6"/>
+    </g>
+    <g transform="translate(1172, 706)">
+      <rect width="140" height="86" fill="#937e62" opacity="0.7" rx="2"/>
+      <rect x="20" y="20" width="100" height="50" fill="none" stroke="#f4ede1" stroke-width="0.5" opacity="0.6"/>
+      <line x1="20" y1="45" x2="120" y2="45" stroke="#f4ede1" stroke-width="0.5" opacity="0.6"/>
+    </g>
+    <g transform="translate(1320, 706)">
+      <rect width="140" height="86" fill="#7a6a55" opacity="0.7" rx="2"/>
+      <polygon points="30,70 60,40 80,55 110,30 120,70" fill="none" stroke="#f4ede1" stroke-width="0.5" opacity="0.6"/>
+    </g>
+
+  </g>
+
+  <!-- panel label -->
+  <text x="840" y="876" font-size="11" letter-spacing="3" fill="#937e62" font-weight="600">2 · CLAUDE BUILDS THE STATIC SITE</text>
+
+  <!-- center arrow connecting the two panels -->
+  <g transform="translate(800, 470)">
+    <circle cx="0" cy="0" r="22" fill="#26221d"/>
+    <path d="M-7 -7 L7 0 L-7 7 Z" fill="#f4ede1"/>
+  </g>
+
+</svg>
