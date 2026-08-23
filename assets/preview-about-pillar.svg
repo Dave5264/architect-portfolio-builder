@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif">
+  <rect width="1600" height="900" fill="#e3d9c4"/>
+
+  <text x="60" y="58" font-size="34" font-weight="600" fill="#26221d" letter-spacing="-0.5">About page and pillar page.</text>
+  <text x="60" y="84" font-size="16" fill="#7a6a55" letter-spacing="0.3">Bio + credentials + firm history. And the one page that says what your practice is actually about.</text>
+  <text x="1540" y="58" text-anchor="end" font-size="13" fill="#7a6a55" letter-spacing="0.2">github.com/dave5264/architect-portfolio-builder</text>
+
+  <rect x="60" y="100" width="700" height="740" rx="14" fill="#1c1d20" stroke="#34363a" stroke-width="1"/>
+  <g>
+    <text x="96" y="148" font-size="18" font-weight="500" fill="#ece3d4" letter-spacing="0.3">Maya Chen<tspan font-size="14" fill="#c9a35c">, RA</tspan></text>
+    <g transform="translate(540, 148)" font-size="12" fill="#ece3d4" letter-spacing="0.5">
+      <text x="0">Work</text>
+      <text x="48">Community</text>
+      <text x="138" fill="#c9a35c">About</text>
+      <text x="186">Contact</text>
+    </g>
+    <line x1="96" y1="178" x2="724" y2="178" stroke="#34363a" stroke-width="0.5"/>
+
+    <text x="96" y="222" font-size="11" letter-spacing="3" fill="#c9a35c" font-weight="600">ABOUT</text>
+    <text x="96" y="266" font-size="28" font-weight="500" fill="#ece3d4" letter-spacing="-0.4">Architecture rooted in</text>
+    <text x="96" y="298" font-size="28" font-weight="500" fill="#ece3d4" letter-spacing="-0.4">the people who use it.</text>
+
+    <g transform="translate(96, 326)">
+      <rect width="120" height="120" fill="#3a3a40" rx="60"/>
+      <circle cx="60" cy="45" r="22" fill="none" stroke="#c9a35c" stroke-width="0.5" opacity="0.5"/>
+      <path d="M22 110 Q60 80 98 110" fill="none" stroke="#c9a35c" stroke-width="0.5" opacity="0.5"/>
+    </g>
+    <g transform="translate(238, 336)" font-size="12" fill="#b8b8b3">
+      <text x="0" y="0">Maya Chen is an architect based in Oakland, working</text>
+      <text x="0" y="18">at the intersection of civic infrastructure, public-interest</text>
+      <text x="0" y="36">design, and community engagement. Her practice grew</text>
+      <text x="0" y="54">out of a conviction that buildings shaped by their users</text>
+      <text x="0" y="72">are more durable, more loved, and more honest than</text>
+      <text x="0" y="90">buildings designed for them.</text>
+    </g>
+
+    <line x1="96" y1="478" x2="724" y2="478" stroke="#34363a" stroke-width="0.5"/>
+
+    <text x="96" y="506" font-size="11" letter-spacing="3" fill="#c9a35c" font-weight="600">CREDENTIALS</text>
+    <g transform="translate(96, 528)" font-size="12">
+      <text x="0" y="0" fill="#ece3d4" font-weight="500">RA</text>
+      <text x="60" y="0" fill="#b8b8b3">California Architects Board</text>
+      <text x="290" y="0" fill="#82827d">#C-44321 · 2024</text>
+      <text x="0" y="22" fill="#ece3d4" font-weight="500">M.Arch</text>
+      <text x="60" y="22" fill="#b8b8b3">UC Berkeley, College of Environmental Design</text>
+      <text x="290" y="22" fill="#82827d">2022</text>
+      <text x="0" y="44" fill="#ece3d4" font-weight="500">B.A.</text>
+      <text x="60" y="44" fill="#b8b8b3">Urban Studies, Stanford University</text>
+      <text x="290" y="44" fill="#82827d">2019</text>
+    </g>
+
+    <text x="96" y="624" font-size="11" letter-spacing="3" fill="#c9a35c" font-weight="600">FIRM HISTORY</text>
+    <g transform="translate(96, 646)" font-size="12">
+      <text x="0" y="0" fill="#ece3d4" font-weight="500">Maya Chen Studio</text>
+      <text x="220" y="0" fill="#b8b8b3">Principal</text>
+      <text x="0" y="18" fill="#82827d">2025 — current</text>
+      <text x="0" y="46" fill="#ece3d4" font-weight="500">Greenline Civic Architects</text>
+      <text x="220" y="46" fill="#b8b8b3">Project Architect</text>
+      <text x="0" y="64" fill="#82827d">2022 — 2025</text>
+      <text x="0" y="92" fill="#ece3d4" font-weight="500">Bayfront Community Design Center</text>
+      <text x="220" y="92" fill="#b8b8b3">Design Fellow (academic)</text>
+      <text x="0" y="110" fill="#82827d">2020 — 2022</text>
+    </g>
+
+    <line x1="96" y1="800" x2="724" y2="800" stroke="#34363a" stroke-width="0.5"/>
+    <text x="96" y="822" font-size="11" fill="#82827d" letter-spacing="0.3">© 2026 Maya Chen, RA</text>
+    <text x="724" y="822" text-anchor="end" font-size="11" fill="#82827d" letter-spacing="0.3">Oakland, CA · mayachen.design</text>
+  </g>
+
+  <text x="60" y="876" font-size="11" letter-spacing="3" fill="#7a6a55" font-weight="600">ABOUT · BIO + CREDENTIALS + FIRMS TIMELINE</text>
+
+  <rect x="840" y="100" width="700" height="740" rx="14" fill="#1c1d20" stroke="#34363a" stroke-width="1"/>
+  <g>
+    <text x="876" y="148" font-size="18" font-weight="500" fill="#ece3d4" letter-spacing="0.3">Maya Chen<tspan font-size="14" fill="#c9a35c">, RA</tspan></text>
+    <g transform="translate(1320, 148)" font-size="12" fill="#ece3d4" letter-spacing="0.5">
+      <text x="0">Work</text>
+      <text x="48" fill="#c9a35c">Community</text>
+      <text x="138">About</text>
+      <text x="186">Contact</text>
+    </g>
+    <line x1="876" y1="178" x2="1504" y2="178" stroke="#34363a" stroke-width="0.5"/>
+
+    <text x="876" y="222" font-size="11" letter-spacing="3" fill="#c9a35c" font-weight="600">COMMUNITY PRACTICE</text>
+    <text x="876" y="270" font-size="30" font-weight="500" fill="#ece3d4" letter-spacing="-0.4">A civic building's first move</text>
+    <text x="876" y="306" font-size="30" font-weight="500" fill="#ece3d4" letter-spacing="-0.4">is the conversation that</text>
+    <text x="876" y="342" font-size="30" font-weight="500" fill="#ece3d4" letter-spacing="-0.4">produces it.</text>
+
+    <line x1="876" y1="378" x2="1504" y2="378" stroke="#34363a" stroke-width="0.5"/>
+    <g transform="translate(876, 404)">
+      <text x="0" y="0" font-size="11" letter-spacing="3" fill="#c9a35c" font-weight="600">§01</text>
+      <text x="50" y="0" font-size="14" font-weight="500" fill="#ece3d4">Engagement Approach</text>
+      <text x="0" y="24" font-size="12" fill="#b8b8b3">Every project begins with listening sessions before a single line</text>
+      <text x="0" y="42" font-size="12" fill="#b8b8b3">is drawn. The output of that first phase is not a program. It is</text>
+      <text x="0" y="60" font-size="12" fill="#b8b8b3">a shared vocabulary about what the project is trying to do.</text>
+    </g>
+
+    <line x1="876" y1="498" x2="1504" y2="498" stroke="#34363a" stroke-width="0.5"/>
+    <g transform="translate(876, 524)">
+      <text x="0" y="0" font-size="11" letter-spacing="3" fill="#c9a35c" font-weight="600">§02</text>
+      <text x="50" y="0" font-size="14" font-weight="500" fill="#ece3d4">Partner Organizations</text>
+      <text x="0" y="24" font-size="12" fill="#b8b8b3">— East Oakland Youth Development Center</text>
+      <text x="0" y="42" font-size="12" fill="#b8b8b3">— West Contra Costa Public Library Foundation</text>
+      <text x="0" y="60" font-size="12" fill="#b8b8b3">— Fruitvale Neighborhood Improvement Association</text>
+    </g>
+
+    <line x1="876" y1="618" x2="1504" y2="618" stroke="#34363a" stroke-width="0.5"/>
+    <g transform="translate(876, 644)">
+      <text x="0" y="0" font-size="11" letter-spacing="3" fill="#c9a35c" font-weight="600">§03</text>
+      <text x="50" y="0" font-size="14" font-weight="500" fill="#ece3d4">Pro Bono Practice</text>
+      <text x="0" y="24" font-size="12" fill="#b8b8b3">~15% of annual capacity reserved for mission-aligned</text>
+      <text x="0" y="42" font-size="12" fill="#b8b8b3">community organizations. Pre-design feasibility, schematic</text>
+      <text x="0" y="60" font-size="12" fill="#b8b8b3">options for grant applications, facilitation services.</text>
+    </g>
+
+    <line x1="876" y1="738" x2="1504" y2="738" stroke="#34363a" stroke-width="0.5"/>
+    <g transform="translate(876, 762)" font-size="11" letter-spacing="3" fill="#82827d" font-weight="600">
+      <text x="0" y="0">§04 · FEATURED WORK</text>
+      <text x="0" y="22">§05 · WRITING &amp; SPEAKING</text>
+    </g>
+
+    <line x1="876" y1="800" x2="1504" y2="800" stroke="#34363a" stroke-width="0.5"/>
+    <text x="876" y="822" font-size="11" fill="#82827d" letter-spacing="0.3">© 2026 Maya Chen, RA</text>
+    <text x="1504" y="822" text-anchor="end" font-size="11" fill="#82827d" letter-spacing="0.3">Oakland, CA · mayachen.design</text>
+  </g>
+
+  <text x="840" y="876" font-size="11" letter-spacing="3" fill="#7a6a55" font-weight="600">PILLAR · WHAT YOUR PRACTICE IS ABOUT</text>
+
+</svg>

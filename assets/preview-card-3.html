@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Card 3 — Project detail + All-Projects index (warm neutral light)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+    --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+    /* warm neutral LIGHT palette — same family as Card 1 */
+    --bg:         #f4ede1;   /* page warm sand */
+    --panel:      #faf9f6;   /* card cream */
+    --panel-2:    #ece3d0;   /* sunken tile */
+    --panel-3:    #d8c8a8;   /* deeper tile */
+    --rule:       #d6c9ad;
+    --rule-soft:  #e3d9c4;
+    --ink:        #26221d;   /* deep brown */
+    --ink-soft:   #5a5048;
+    --ink-mute:   #937e62;   /* warm muted */
+    --ink-faint:  #b0a187;
+    --accent:     #26221d;   /* primary text-on-bg */
+    --accent-2:   #937e62;   /* warm accent */
+  }
+
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  body { padding: 28px 24px 80px; }
+
+  .doc-head {
+    max-width: 1600px; margin: 0 auto 24px;
+  }
+  .doc-head h1 {
+    font-size: 28px; font-weight: 600; letter-spacing: -0.4px; color: var(--ink);
+  }
+  .doc-head p {
+    font-size: 14px; color: var(--ink-mute); margin-top: 4px;
+  }
+
+  .card {
+    max-width: 1600px; margin: 0 auto;
+  }
+
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .panel {
+    background: var(--panel);
+    border-radius: 14px;
+    border: 1px solid var(--rule);
+    padding: 26px 32px 22px;
+    position: relative;
+    min-height: 760px;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .panel-label {
+    margin-top: 8px;
+    font-size: 11px; letter-spacing: 3px; color: var(--ink-mute); font-weight: 600;
+    padding-left: 6px;
+  }
+
+  /* === Site chrome === */
+  .site-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-bottom: 14px; border-bottom: 0.5px solid var(--rule);
+  }
+  .wordmark { font-size: 17px; font-weight: 500; color: var(--ink); letter-spacing: 0.3px; }
+  .wordmark-credential { font-size: 13px; color: var(--ink-mute); margin-left: 2px; }
+  .nav { display: flex; gap: 24px; font-size: 12px; color: var(--ink); letter-spacing: 0.4px; }
+  .nav .active { color: var(--ink); font-weight: 500; border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
+  .nav span:not(.active) { color: var(--ink-mute); }
+
+  .site-foot {
+    margin-top: auto;
+    padding-top: 14px; border-top: 0.5px solid var(--rule);
+    display: flex; justify-content: space-between;
+    font-size: 11px; color: var(--ink-mute);
+  }
+
+  .eyebrow {
+    font-size: 11px; letter-spacing: 3px; color: var(--ink-mute);
+    font-weight: 600;
+  }
+
+  /* === Project detail page === */
+  .breadcrumb {
+    font-size: 11px; letter-spacing: 2px; color: var(--ink-mute);
+    padding-top: 16px;
+  }
+  .proj-title {
+    font-size: 30px; font-weight: 500; color: var(--ink);
+    letter-spacing: -0.4px; margin-top: 8px; line-height: 1.1;
+  }
+  .proj-lede {
+    font-size: 14px; color: var(--ink-soft); margin-top: 8px;
+  }
+  .metric-strip {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;
+    border-top: 0.5px solid var(--rule); border-bottom: 0.5px solid var(--rule);
+    padding: 12px 0; margin-top: 16px;
+  }
+  .metric-strip .label { font-size: 10px; letter-spacing: 2px; color: var(--ink-mute); font-weight: 600; }
+  .metric-strip .value { font-size: 13px; color: var(--ink); margin-top: 4px; font-weight: 500; }
+
+  .hero-img {
+    width: 100%; aspect-ratio: 16/5;
+    background: var(--panel-3); border-radius: 4px;
+    margin-top: 16px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .narrative-block {
+    margin-top: 18px;
+  }
+  .narrative-block p {
+    font-size: 13px; color: var(--ink-soft); line-height: 1.55;
+    margin-top: 8px;
+  }
+
+  /* === All projects index === */
+  .filter-row {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    padding: 12px 0 18px;
+    border-bottom: 0.5px solid var(--rule);
+  }
+  .chip {
+    font-size: 11px; padding: 5px 12px; border-radius: 13px;
+    border: 0.5px solid var(--rule); color: var(--ink-mute);
+  }
+  .chip.on {
+    background: var(--ink); color: var(--bg);
+    border-color: var(--ink); font-weight: 500;
+  }
+  .proj-grid {
+    margin-top: 14px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+  }
+  .proj-card { display: flex; flex-direction: column; gap: 4px; }
+  .proj-card .thumb {
+    aspect-ratio: 4/3; background: var(--panel-3); border-radius: 3px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .proj-card .thumb.dim { background: var(--panel-2); }
+  .proj-card .t { font-size: 12px; color: var(--ink); margin-top: 6px; font-weight: 500; }
+  .proj-card .s { font-size: 11px; color: var(--ink-mute); }
+
+  /* === Gallery (project detail) === */
+  .gallery {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    margin-top: 12px;
+  }
+  .gal { display: flex; flex-direction: column; gap: 4px; }
+  .gal .img {
+    aspect-ratio: 5/3; background: var(--panel-3); border-radius: 3px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .gal .img.dim { background: var(--panel-2); }
+  .gal .lab { font-size: 10px; letter-spacing: 1.5px; color: var(--ink-mute); margin-top: 2px; font-weight: 600; }
+
+  /* Architectural line illustrations inside thumbs */
+  .ill { width: 80%; height: 80%; stroke: var(--ink); stroke-width: 0.8; fill: none; opacity: 0.4; }
+</style>
+</head>
+<body>
+
+<div class="doc-head">
+  <h1>Per-project page and the project index.</h1>
+  <p>Title · metric strip · hero · narrative · gallery — plus a filterable index of every project.</p>
+</div>
+
+<div class="card">
+  <div class="pair">
+
+    <!-- ============================================================ -->
+    <!-- LEFT: PROJECT DETAIL — top of page -->
+    <!-- ============================================================ -->
+    <div class="panel">
+      <div class="site-head">
+        <div class="wordmark">Maya Chen<span class="wordmark-credential">, RA</span></div>
+        <div class="nav"><span class="active">Work</span><span>Community</span><span>About</span><span>Contact</span></div>
+      </div>
+
+      <div class="breadcrumb">WORK / WESTWOOD BRANCH LIBRARY</div>
+      <h1 class="proj-title">Westwood Branch Library Renovation</h1>
+      <div class="proj-lede">A 1968 single-story library reworked for the West Oakland neighborhood it serves.</div>
+
+      <div class="metric-strip">
+        <div><div class="label">TYPOLOGY</div><div class="value">Civic</div></div>
+        <div><div class="label">SCOPE</div><div class="value">8,400 gsf</div></div>
+        <div><div class="label">COMPLETED</div><div class="value">2024</div></div>
+        <div><div class="label">OWNER</div><div class="value">City of Oakland</div></div>
+        <div><div class="label">FIRM AT TIME</div><div class="value">Greenline Civic</div></div>
+      </div>
+
+      <div class="hero-img">
+        <svg viewBox="0 0 600 180" width="92%" height="92%" class="ill" preserveAspectRatio="xMidYMid meet">
+          <line x1="60" y1="40" x2="540" y2="40"/>
+          <line x1="60" y1="80" x2="540" y2="80"/>
+          <line x1="60" y1="120" x2="540" y2="120"/>
+          <line x1="60" y1="160" x2="540" y2="160"/>
+          <rect x="80" y="22" width="36" height="144"/>
+          <rect x="130" y="22" width="36" height="144"/>
+          <rect x="180" y="22" width="36" height="144"/>
+          <rect x="230" y="22" width="36" height="144"/>
+          <rect x="280" y="22" width="36" height="144"/>
+          <rect x="330" y="22" width="36" height="144"/>
+          <rect x="380" y="22" width="36" height="144"/>
+          <rect x="430" y="22" width="36" height="144"/>
+          <rect x="480" y="22" width="36" height="144"/>
+        </svg>
+      </div>
+
+      <div class="narrative-block">
+        <div class="eyebrow">§01 · THE PROJECT</div>
+        <p>The Westwood Branch Library Renovation reworked a 1968 single-story library in a West Oakland residential neighborhood that had been underused for nearly two decades. The brief was framed as a programmatic re-grounding of the building in its neighborhood.</p>
+      </div>
+
+      <div class="site-foot">
+        <span>© 2026 Maya Chen, RA</span>
+        <span>Oakland, CA · mayachen.design</span>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- RIGHT: ALL PROJECTS INDEX -->
+    <!-- ============================================================ -->
+    <div class="panel">
+      <div class="site-head">
+        <div class="wordmark">Maya Chen<span class="wordmark-credential">, RA</span></div>
+        <div class="nav"><span class="active">Work</span><span>Community</span><span>About</span><span>Contact</span></div>
+      </div>
+
+      <div style="padding-top: 24px;">
+        <div class="eyebrow">ALL PROJECTS · 18</div>
+        <h1 class="proj-title" style="margin-top: 10px;">A complete index of project experience.</h1>
+      </div>
+
+      <div class="filter-row" style="margin-top: 16px;">
+        <span class="chip on">All · 18</span>
+        <span class="chip">Civic · 7</span>
+        <span class="chip">Education · 4</span>
+        <span class="chip">Interiors · 3</span>
+        <span class="chip">Academic · 2</span>
+        <span class="chip">Competition · 2</span>
+      </div>
+
+      <div class="proj-grid">
+        <div class="proj-card">
+          <div class="thumb">
+            <svg viewBox="0 0 200 150" width="80%" height="80%" class="ill">
+              <rect x="30" y="20" width="20" height="110"/>
+              <rect x="55" y="20" width="20" height="110"/>
+              <rect x="80" y="20" width="20" height="110"/>
+              <rect x="105" y="20" width="20" height="110"/>
+              <rect x="130" y="20" width="20" height="110"/>
+              <rect x="155" y="20" width="20" height="110"/>
+            </svg>
+          </div>
+          <div class="t">Westwood Branch Library</div>
+          <div class="s">Civic · 2024</div>
+        </div>
+        <div class="proj-card">
+          <div class="thumb dim">
+            <svg viewBox="0 0 200 150" width="80%" height="80%" class="ill">
+              <polygon points="20,130 60,60 110,90 160,45 190,130"/>
+              <line x1="20" y1="130" x2="190" y2="130"/>
+            </svg>
+          </div>
+          <div class="t">San Leandro Youth Center</div>
+          <div class="s">Civic · 2025</div>
+        </div>
+        <div class="proj-card">
+          <div class="thumb">
+            <svg viewBox="0 0 200 150" width="80%" height="80%" class="ill">
+              <circle cx="100" cy="65" r="26"/>
+              <line x1="20" y1="130" x2="180" y2="130"/>
+            </svg>
+          </div>
+          <div class="t">Stockton Riverfront</div>
+          <div class="s">Competition · 2024</div>
+        </div>
+        <div class="proj-card">
+          <div class="thumb dim">
+            <svg viewBox="0 0 200 150" width="80%" height="80%" class="ill">
+              <rect x="20" y="20" width="160" height="110"/>
+              <line x1="20" y1="75" x2="180" y2="75"/>
+            </svg>
+          </div>
+          <div class="t">UC Berkeley Thesis</div>
+          <div class="s">Academic · 2022</div>
+        </div>
+        <div class="proj-card">
+          <div class="thumb">
+            <svg viewBox="0 0 200 150" width="80%" height="80%" class="ill">
+              <line x1="20" y1="20" x2="180" y2="130"/>
+              <line x1="180" y1="20" x2="20" y2="130"/>
+            </svg>
+          </div>
+          <div class="t">East Oakland Resource Center</div>
+          <div class="s">Civic · in design</div>
+        </div>
+        <div class="proj-card">
+          <div class="thumb dim">
+            <svg viewBox="0 0 200 150" width="80%" height="80%" class="ill">
+              <rect x="35" y="20" width="20" height="110"/>
+              <rect x="65" y="20" width="20" height="110"/>
+              <rect x="95" y="20" width="20" height="110"/>
+              <rect x="125" y="20" width="20" height="110"/>
+            </svg>
+          </div>
+          <div class="t">Fruitvale Library Expansion</div>
+          <div class="s">Civic · 2023</div>
+        </div>
+      </div>
+
+      <div class="site-foot">
+        <span>© 2026 Maya Chen, RA</span>
+        <span>Oakland, CA · mayachen.design</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+    <div class="panel-label">PROJECT DETAIL · TOP OF PAGE</div>
+    <div class="panel-label">ALL PROJECTS · FILTERABLE INDEX</div>
+  </div>
+</div>
+
+</body>
+</html>
